@@ -789,6 +789,8 @@
             font-size: 0.88rem;
             font-weight: 800;
             color: var(--text);
+            white-space: normal;
+            overflow: visible;
         }
         .mobile-food-price {
             font-size: 0.8rem;
@@ -911,7 +913,7 @@
             box-shadow: var(--shadow-md);
         }
         .mobile-receipt-code {
-            font-size: 2.5rem;
+            font-size: 1.75rem;
             font-weight: 900;
             color: var(--primary);
             background: var(--primary-soft);
@@ -1562,7 +1564,7 @@
 
         const receiptHtml = mobileState.lastReceipt ? `
             <div class="mobile-receipt-card">
-                <div style="font-size:0.85rem;font-weight:800;color:var(--success);text-transform:uppercase;">✅ Pre-Orden Lista</div>
+                <div style="font-size:0.85rem;font-weight:800;color:var(--success);text-transform:uppercase;">Código de pre-orden</div>
                 <div style="font-size:0.95rem;margin-top:4px;">Cliente: <strong>${mobileState.lastReceipt.cliente}</strong></div>
                 <div class="mobile-receipt-code">${mobileState.lastReceipt.codigo}</div>
                 <div style="font-size:0.84rem;color:#374151;line-height:1.4;">
@@ -1683,7 +1685,7 @@
                     </div>
                     <input type="text" id="mobileNotesInput" class="mobile-notes-input" placeholder="Observaciones (ej: sin queso, poca salsa)..." value="${mobileState.notes.replace(/"/g, '&quot;')}">
                     <button type="button" class="btn-add-main" style="margin-top:10px;padding:12px;font-size:0.9rem;" ${canAddPasta ? '' : 'disabled'} onclick="mobileAddPastaToCart()">
-                        + AGREGAR PASTA ${canAddPasta ? `(${mobileState.rate > 0 ? `Bs. ${(currentBuildUSD * mobileState.rate).toFixed(2)} · ` : ''}$ ${currentBuildUSD.toFixed(2)})` : ''}
+                        AGREGAR
                     </button>
                 </div>
                 <div class="mobile-step-card">
@@ -1695,7 +1697,7 @@
                 </div>
                 <div class="mobile-step-card">
                     <div class="mobile-step-header">
-                        <span class="mobile-step-title">Tu Pre-Orden (${mobileState.cart.length})</span>
+                        <span class="mobile-step-title">Código de pre-orden</span>
                         <span class="mobile-step-badge">${mobileState.rate > 0 ? `Bs. ${cartTotalBS.toFixed(2)}` : `$ ${cartTotalUSD.toFixed(2)}`}</span>
                     </div>
                     ${cartHtml}
@@ -1719,7 +1721,7 @@
     }
 
     function openPreOrdersModal() {
-        document.getElementById('cashModalTitle').innerText = '📱 Pre-Órdenes del Día';
+        document.getElementById('cashModalTitle').innerText = 'Código de pre-orden';
         document.getElementById('cashModalBody').innerHTML = `
             <div class="admin-form-group">
                 <label for="preOrderSearchInput">Buscar por código (ej: PRE-001 o 001) o nombre</label>
@@ -1770,12 +1772,16 @@
     function renderPreOrdersCashList(orders) {
         const box = document.getElementById('preOrderListContainer');
         if (!box) return;
-        if (!orders || orders.length === 0) {
+        const visibleOrders = (orders || []).filter(po => {
+            const st = String(po.estado || 'pendiente').trim().toLowerCase();
+            return st !== 'eliminada';
+        });
+        if (visibleOrders.length === 0) {
             box.innerHTML = `<div class="admin-result-card" style="color:#6B7280;">No hay pre-órdenes para mostrar.</div>`;
             return;
         }
 
-        box.innerHTML = orders.map((po, idx) => {
+        box.innerHTML = visibleOrders.map((po, idx) => {
             window.__preOrdersCache = window.__preOrdersCache || [];
             window.__preOrdersCache[idx] = po;
             const itemsText = formatOrderItemsSummary(po.items || []);
@@ -1807,7 +1813,7 @@
         }).join('');
     }
 
-    function loadPreOrderIntoCash(cacheIndex) {
+    async function loadPreOrderIntoCash(cacheIndex) {
         const po = (window.__preOrdersCache || [])[cacheIndex];
         if (!po) return;
 
@@ -1831,6 +1837,23 @@
         }));
 
         activePreOrderRef = { id: po.id, codigo: po.codigo };
+        if (window.__preOrdersCache) window.__preOrdersCache.splice(cacheIndex, 1);
+
+        try {
+            await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'updateStatus',
+                    id: po.id,
+                    estado: 'eliminada',
+                    ordenCajaId: ''
+                })
+            });
+        } catch (e) {
+            console.warn('No se pudo actualizar estado de pre-orden al cargar:', e);
+        }
+
         recalcAll();
         closeCashModal();
         alert(`Pre-orden ${po.codigo} de ${po.cliente} cargada en caja. Puedes agregar o quitar ítems antes de cobrar.`);
@@ -2892,7 +2915,7 @@
                 if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty;
                 if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) {
                     it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; });
-                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[it.sauce] || 0) + qty;
+                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[s] || 0) + qty;
             });
         });
 
