@@ -1030,6 +1030,7 @@
                     </div>
                 </div>
                 <button class="btn-pay" onclick="openCheckoutPaymentModal()">💳 COBRAR</button>
+                <button type="button" class="btn-management" onclick="openPreOrdersModal()">📱 Pre-Órdenes</button>
                 <button class="btn-admin-main" onclick="openAdminMenuModal()">📊 Administrativo</button>
             </div>
         </div>
@@ -1052,6 +1053,7 @@
     let pendingOrdersQueue = [];
     let activeDirectoryHandle = null;
     let activeLookupWorkbook = null;
+    let activePreOrderRef = null;
     let selectedPaymentMethod = 'Efectivo Bs.';
     let splitDraft = {
         method1: 'Pago Móvil',
@@ -1131,6 +1133,7 @@
 
     async function syncConfigToCloud() {
         if (!APPS_SCRIPT_URL) return;
+        if (!pricesUSD || !pricesUSD.sauces || Object.keys(pricesUSD.sauces).length === 0) return;
         try {
             localStorage.setItem(STORAGE_PRICES_KEY, JSON.stringify(pricesUSD));
             const payload = {
@@ -1715,6 +1718,144 @@
         `;
     }
 
+    function openPreOrdersModal() {
+        document.getElementById('cashModalTitle').innerText = '📱 Pre-Órdenes del Día';
+        document.getElementById('cashModalBody').innerHTML = `
+            <div class="admin-form-group">
+                <label for="preOrderSearchInput">Buscar por código (ej: PRE-001 o 001) o nombre</label>
+                <div style="display:flex;gap:6px;">
+                    <input type="text" id="preOrderSearchInput" placeholder="Nombre o código..." style="flex:1;" onkeydown="if(event.key==='Enter')searchPreOrdersInCash()">
+                    <button type="button" class="btn-excel-reload" style="padding:6px 12px;" onclick="searchPreOrdersInCash()">Buscar</button>
+                    <button type="button" class="status-search-clear" style="color:#111;background:#E5E7EB;border-color:#CBD5E1;" onclick="loadPendingPreOrdersInCash()">Pendientes</button>
+                </div>
+            </div>
+            <div id="preOrderListContainer" style="margin-top:8px;">Cargando pre-órdenes...</div>
+        `;
+        document.getElementById('cashModal').classList.add('open');
+        loadPendingPreOrdersInCash();
+    }
+
+    async function loadPendingPreOrdersInCash() {
+        const box = document.getElementById('preOrderListContainer');
+        if (box) box.innerHTML = `<div style="color:#6B7280;font-size:0.82rem;">Consultando pre-órdenes pendientes...</div>`;
+        try {
+            const url = `${APPS_SCRIPT_URL}?action=listPending&dateKey=${encodeURIComponent(getDateKey())}&t=${Date.now()}`;
+            const res = await fetch(url);
+            const data = await res.json();
+            if (!data || !data.ok) throw new Error((data && data.error) || 'Error al consultar');
+            renderPreOrdersCashList(data.orders || []);
+        } catch (err) {
+            if (box) box.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">No se pudieron cargar las pre-órdenes: ${err.message}</div>`;
+        }
+    }
+
+    async function searchPreOrdersInCash() {
+        const input = document.getElementById('preOrderSearchInput');
+        const q = input ? input.value.trim() : '';
+        if (!q) return loadPendingPreOrdersInCash();
+
+        const box = document.getElementById('preOrderListContainer');
+        if (box) box.innerHTML = `<div style="color:#6B7280;font-size:0.82rem;">Buscando "${q}"...</div>`;
+        try {
+            const url = `${APPS_SCRIPT_URL}?action=findOrder&dateKey=${encodeURIComponent(getDateKey())}&query=${encodeURIComponent(q)}&t=${Date.now()}`;
+            const res = await fetch(url);
+            const data = await res.json();
+            if (!data || !data.ok) throw new Error((data && data.error) || 'Error en búsqueda');
+            renderPreOrdersCashList(data.orders || []);
+        } catch (err) {
+            if (box) box.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">Error buscando pre-orden: ${err.message}</div>`;
+        }
+    }
+
+    function renderPreOrdersCashList(orders) {
+        const box = document.getElementById('preOrderListContainer');
+        if (!box) return;
+        if (!orders || orders.length === 0) {
+            box.innerHTML = `<div class="admin-result-card" style="color:#6B7280;">No hay pre-órdenes para mostrar.</div>`;
+            return;
+        }
+
+        box.innerHTML = orders.map((po, idx) => {
+            window.__preOrdersCache = window.__preOrdersCache || [];
+            window.__preOrdersCache[idx] = po;
+            const itemsText = formatOrderItemsSummary(po.items || []);
+            const isPending = (po.estado || 'pendiente') === 'pendiente';
+            const statusColor = isPending ? '#B45309' : '#15803D';
+
+            return `
+                <div class="admin-result-card" style="margin-top:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div>
+                            <strong style="color:var(--primary);font-size:0.95rem;">${po.codigo}</strong> · <strong>${po.cliente}</strong>
+                            ${po.telefono ? `<span style="color:#6B7280;">(${po.telefono})</span>` : ''}
+                        </div>
+                        <span style="font-size:0.72rem;font-weight:800;color:${statusColor};text-transform:uppercase;">${po.estado || 'pendiente'}</span>
+                    </div>
+                    <div style="font-size:0.78rem;color:#374151;margin:6px 0;">${itemsText || 'Sin ítems'}</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+                        <div style="font-weight:800;font-size:0.82rem;">
+                            Bs. ${Number(po.totalBS || 0).toFixed(2)} · $ ${Number(po.totalUSD || 0).toFixed(2)}
+                        </div>
+                        <div style="display:flex;gap:6px;">
+                            ${isPending
+                                ? `<button type="button" class="btn-add-main" style="width:auto;padding:5px 10px;font-size:0.75rem;" onclick="loadPreOrderIntoCash(${idx})">Cargar en Caja</button>`
+                                : `<span style="font-size:0.74rem;color:#6B7280;font-weight:700;">Ya procesada</span>`}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function loadPreOrderIntoCash(cacheIndex) {
+        const po = (window.__preOrdersCache || [])[cacheIndex];
+        if (!po) return;
+
+        if (currentOrder.length > 0 && !confirm(`Ya tienes ítems en la orden actual de caja. ¿Reemplazarlos con la pre-orden ${po.codigo}?`)) {
+            return;
+        }
+
+        if (Number(po.tasa) > 0 && getRate() <= 0) {
+            document.getElementById('exchangeRate').value = Number(po.tasa);
+            saveRateToStorage();
+        }
+
+        document.getElementById('clientName').value = po.cliente || '';
+        document.getElementById('clientPhone').value = po.telefono || '';
+
+        currentOrder = (po.items || []).map((it, i) => ({
+            ...it,
+            id: it.id || (Date.now() + i),
+            priceUSD: Number(it.priceUSD || 0),
+            qty: Number(it.qty || 1)
+        }));
+
+        activePreOrderRef = { id: po.id, codigo: po.codigo };
+        recalcAll();
+        closeCashModal();
+        alert(`Pre-orden ${po.codigo} de ${po.cliente} cargada en caja. Puedes agregar o quitar ítems antes de cobrar.`);
+    }
+
+    async function markActivePreOrderAuthorized(ordenCajaId) {
+        if (!activePreOrderRef || !activePreOrderRef.id) return;
+        const ref = { ...activePreOrderRef };
+        activePreOrderRef = null;
+        try {
+            await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'updateStatus',
+                    id: ref.id,
+                    estado: 'autorizada',
+                    ordenCajaId: ordenCajaId || ''
+                })
+            });
+        } catch (e) {
+            console.warn('No se pudo actualizar estado de pre-orden en la nube:', e);
+        }
+    }
+
     function isOrderVoid(record) { return record && record.status === 'void'; }
     function isOrderActiveForTotals(record) { return record && record.status !== 'void'; }
     function normalizePaymentMethod(method) {
@@ -2219,6 +2360,7 @@
             status: 'preparing', kitchenDoneAt: null, deliveredAt: null
         };
         const log = getSalesLog(); log.push(record); saveSalesLog(log);
+        markActivePreOrderAuthorized(orderId);
         splitDraft.amount1 = ''; splitDraft.amount2 = ''; splitDraft.lastEdited = 1;
         closeCashModal();
 
