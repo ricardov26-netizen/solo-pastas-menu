@@ -345,21 +345,23 @@
         .qty-ctrl {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 2px 6px;
+            border-radius: 6px;
+            padding: 1px 4px;
             background: #F8FAFC;
         }
 
         .btn-sm {
             border: 1px solid var(--border);
             background: #FFFFFF;
-            border-radius: 6px;
-            width: 24px;
-            height: 24px;
+            border-radius: 5px;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
             font-weight: 800;
             cursor: pointer;
+            line-height: 1;
         }
 
         .toggle-opt {
@@ -898,23 +900,24 @@
         .btn-ready { background: #F59E0B; color: #111827; }
         .btn-deliver { background: #10B981; color: #06281E; }
 
-        /* Pre-Orden Móvil: mismo diseño visual, tamaño ajustado al teléfono */
+        /* Pre-Orden Móvil: escala compacta real para celular */
         body.preorder-mode {
             background: var(--bg);
             width: 100%;
             max-width: 100%;
             overflow-x: hidden;
-            padding-bottom: 66px;
+            padding-bottom: 54px;
+            font-size: 13px;
         }
 
         .mobile-preorder-shell {
             width: 100%;
             max-width: 100%;
             margin: 0 auto;
-            padding: 8px;
+            padding: 6px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             overflow-x: hidden;
             min-width: 0;
         }
@@ -922,8 +925,8 @@
         .mobile-header-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 10px;
+            border-radius: 8px;
+            padding: 6px 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -933,14 +936,14 @@
 
         .mobile-header-card h1 {
             margin: 0;
-            font-size: 0.92rem;
+            font-size: 0.82rem;
             font-weight: 900;
             color: var(--primary);
-            line-height: 1.15;
+            line-height: 1.1;
         }
 
         .mobile-header-sub {
-            font-size: 0.68rem;
+            font-size: 0.6rem;
             color: #64748B;
             margin-top: 1px;
         }
@@ -950,8 +953,8 @@
             color: var(--primary);
             border: 1px solid #F3D1D6;
             border-radius: 999px;
-            padding: 3px 7px;
-            font-size: 0.68rem;
+            padding: 2px 6px;
+            font-size: 0.6rem;
             font-weight: 800;
             white-space: nowrap;
             flex-shrink: 0;
@@ -960,8 +963,8 @@
         .mobile-step-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px;
+            border-radius: 8px;
+            padding: 6px;
             width: 100%;
             max-width: 100%;
             min-width: 0;
@@ -972,23 +975,23 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            margin-bottom: 6px;
+            gap: 4px;
+            margin-bottom: 5px;
             min-width: 0;
         }
 
         .mobile-step-title {
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             font-weight: 800;
             color: var(--text);
         }
 
         .mobile-step-badge {
-            font-size: 0.66rem;
+            font-size: 0.58rem;
             font-weight: 700;
             color: var(--primary);
             background: var(--primary-soft);
-            padding: 2px 6px;
+            padding: 1px 5px;
             border-radius: 999px;
             max-width: 50%;
             overflow: hidden;
@@ -1000,13 +1003,13 @@
         .mobile-visual-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
+            gap: 5px;
             width: 100%;
         }
 
         .mobile-food-card {
             border: 1.5px solid var(--border);
-            border-radius: 8px;
+            border-radius: 7px;
             overflow: hidden;
             background: #FFFFFF;
             cursor: pointer;
@@ -1015,13 +1018,13 @@
 
         .mobile-food-card.selected {
             border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(114, 47, 55, 0.16);
+            box-shadow: 0 0 0 1.5px rgba(114, 47, 55, 0.2);
         }
 
         .mobile-food-img-wrap {
             position: relative;
             width: 100%;
-            height: 68px;
+            height: 48px;
             background: #F1F5F9;
             overflow: hidden;
         }
@@ -1035,26 +1038,26 @@
 
         .mobile-food-tag {
             position: absolute;
-            bottom: 3px;
-            left: 3px;
+            bottom: 2px;
+            left: 2px;
             background: rgba(15, 23, 42, 0.72);
             color: #FFFFFF;
-            font-size: 0.58rem;
+            font-size: 0.5rem;
             font-weight: 700;
-            padding: 1px 4px;
-            border-radius: 4px;
+            padding: 1px 3px;
+            border-radius: 3px;
         }
 
         .mobile-food-check {
             position: absolute;
-            top: 3px;
-            right: 3px;
-            width: 15px;
-            height: 15px;
+            top: 2px;
+            right: 2px;
+            width: 13px;
+            height: 13px;
             border-radius: 50%;
             background: var(--primary);
             color: #FFFFFF;
-            font-size: 0.6rem;
+            font-size: 0.52rem;
             font-weight: 900;
             display: none;
             align-items: center;
@@ -1066,11 +1069,11 @@
         }
 
         .mobile-food-info {
-            padding: 4px 6px;
+            padding: 3px 5px;
         }
 
         .mobile-food-name {
-            font-size: 0.72rem;
+            font-size: 0.64rem;
             font-weight: 800;
             color: var(--text);
             white-space: nowrap;
@@ -1079,7 +1082,7 @@
         }
 
         .mobile-food-price {
-            font-size: 0.66rem;
+            font-size: 0.58rem;
             font-weight: 700;
             color: var(--primary);
             margin-top: 1px;
@@ -1096,21 +1099,24 @@
         .mobile-extras-row {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
-            margin-top: 6px;
+            gap: 5px;
+            margin-top: 5px;
         }
 
         .mobile-toggle-pill {
             border: 1px solid var(--border);
             background: #F8FAFC;
-            border-radius: 8px;
-            padding: 6px 5px;
-            font-size: 0.68rem;
+            border-radius: 7px;
+            padding: 5px 4px;
+            font-size: 0.6rem;
             font-weight: 700;
             text-align: center;
             cursor: pointer;
-            line-height: 1.15;
+            line-height: 1.1;
             min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .mobile-toggle-pill.active {
@@ -1122,15 +1128,15 @@
         .mobile-drinks-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 6px;
+            gap: 5px;
             width: 100%;
         }
 
         .mobile-drink-btn {
             background: #F0F9FF;
             border: 1.5px solid #BAE6FD;
-            border-radius: 8px;
-            padding: 6px 4px;
+            border-radius: 7px;
+            padding: 5px 3px;
             text-align: center;
             cursor: pointer;
             display: flex;
@@ -1140,7 +1146,7 @@
         }
 
         .mobile-drink-title {
-            font-size: 0.7rem;
+            font-size: 0.62rem;
             font-weight: 800;
             color: #0369A1;
             white-space: nowrap;
@@ -1149,7 +1155,7 @@
         }
 
         .mobile-drink-price {
-            font-size: 0.66rem;
+            font-size: 0.58rem;
             font-weight: 700;
             color: var(--text);
             white-space: nowrap;
@@ -1164,20 +1170,20 @@
             gap: 6px;
             background: #F8FAFC;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 6px 8px;
-            margin-top: 6px;
+            border-radius: 7px;
+            padding: 4px 6px;
+            margin-top: 5px;
         }
 
         .mobile-notes-input {
             width: 100%;
             max-width: 100%;
-            margin-top: 6px;
-            padding: 7px 8px;
+            margin-top: 5px;
+            padding: 5px 7px;
             border: 1px solid #CBD5E1;
-            border-radius: 8px;
+            border-radius: 7px;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.68rem;
             outline: none;
         }
 
@@ -1189,13 +1195,13 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 6px;
-            padding: 6px 8px;
+            gap: 5px;
+            padding: 5px 6px;
             border: 1px solid var(--border);
             border-left: 3px solid var(--primary);
-            border-radius: 8px;
+            border-radius: 7px;
             background: #F8FAFC;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             min-width: 0;
             max-width: 100%;
         }
@@ -1210,7 +1216,7 @@
             background: var(--surface);
             border-top: 1px solid var(--border);
             box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
-            padding: 7px 8px;
+            padding: 5px 6px;
             z-index: 900;
         }
 
@@ -1221,15 +1227,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
             min-width: 0;
         }
 
         .mobile-receipt-card {
             background: var(--surface);
             border: 2px solid var(--success);
-            border-radius: 12px;
-            padding: 10px;
+            border-radius: 10px;
+            padding: 8px;
             text-align: center;
             box-shadow: var(--shadow-md);
             width: 100%;
@@ -1239,15 +1245,15 @@
         }
 
         .mobile-receipt-code {
-            font-size: clamp(1rem, 4.8vw, 1.3rem);
+            font-size: clamp(0.88rem, 4vw, 1.08rem);
             font-weight: 900;
             color: var(--primary);
             background: var(--primary-soft);
             border: 2px dashed var(--primary);
-            border-radius: 8px;
-            padding: 6px 8px;
-            margin: 8px 0;
-            letter-spacing: 0.5px;
+            border-radius: 7px;
+            padding: 5px 6px;
+            margin: 6px 0;
+            letter-spacing: 0.4px;
             max-width: 100%;
             word-break: break-word;
             overflow-wrap: anywhere;
@@ -1348,7 +1354,7 @@
                 <div class="top-controls">
                     <div class="qty-ctrl">
                         <button class="btn-sm" onclick="changeQty(-1)">-</button>
-                        <span id="qtyDisplay" style="font-weight:bold; width:18px; text-align:center;">1</span>
+                        <span id="qtyDisplay" style="font-weight:bold; width:14px; text-align:center; font-size:0.75rem;">1</span>
                         <button class="btn-sm" onclick="changeQty(1)">+</button>
                     </div>
                     <div class="toggle-opt" id="cheeseBtn" onclick="toggleExtra('cheese')">🧀 Extra Queso</div>
@@ -1902,16 +1908,16 @@
 
         const receiptHtml = mobileState.lastReceipt ? `
             <div class="mobile-receipt-card">
-                <div style="font-size:0.72rem;font-weight:800;color:var(--success);text-transform:uppercase;">Código de pre-orden</div>
-                <div style="font-size:0.8rem;margin-top:3px;word-break:break-word;">Cliente: <strong>${mobileState.lastReceipt.cliente}</strong></div>
+                <div style="font-size:0.64rem;font-weight:800;color:var(--success);text-transform:uppercase;">Código de pre-orden</div>
+                <div style="font-size:0.72rem;margin-top:2px;word-break:break-word;">Cliente: <strong>${mobileState.lastReceipt.cliente}</strong></div>
                 <div class="mobile-receipt-code">${mobileState.lastReceipt.codigo}</div>
-                <div style="font-size:0.72rem;color:#374151;line-height:1.3;">
+                <div style="font-size:0.64rem;color:#374151;line-height:1.25;">
                     Indica este código y tu nombre al llegar a caja para verificar y autorizar tu pedido.
                 </div>
-                <div style="margin-top:6px;font-weight:800;color:var(--primary);font-size:0.8rem;word-break:break-word;">
+                <div style="margin-top:5px;font-weight:800;color:var(--primary);font-size:0.72rem;word-break:break-word;">
                     Total: ${mobileState.lastReceipt.totalBS > 0 ? `Bs. ${Number(mobileState.lastReceipt.totalBS).toFixed(2)} · ` : ''}$ ${Number(mobileState.lastReceipt.totalUSD || 0).toFixed(2)}
                 </div>
-                <button type="button" class="btn-management" style="margin-top:8px;padding:6px 8px;font-size:0.76rem;" onclick="mobileStartNewPreOrder()">Hacer otra pre-orden</button>
+                <button type="button" class="btn-management" style="margin-top:6px;padding:5px 7px;font-size:0.68rem;" onclick="mobileStartNewPreOrder()">Hacer otra pre-orden</button>
             </div>
         ` : '';
 
@@ -1935,7 +1941,7 @@
             const isSel = mobileState.mixto ? mobileState.mixtoSauces.includes(s.name) : mobileState.singleSauce === s.name;
             const sPrice = Number((pricesUSD.sauces && pricesUSD.sauces[s.name]) || 0);
             const spanStyle = idx === SAUCE_CATALOG.length - 1 ? 'style="grid-column: span 2;"' : '';
-            const wrapStyle = idx === SAUCE_CATALOG.length - 1 ? 'style="height: 54px;"' : '';
+            const wrapStyle = idx === SAUCE_CATALOG.length - 1 ? 'style="height: 40px;"' : '';
             return `
                 <div class="mobile-food-card ${isSel ? 'selected' : ''}" ${spanStyle} onclick="mobileSelectSauce('${s.name}')">
                     <div class="mobile-food-img-wrap" ${wrapStyle}>
@@ -1957,13 +1963,13 @@
                 <div class="mobile-drink-btn" onclick="mobileAddDrinkToCart('${d.name}')">
                     <div class="mobile-drink-title">🥤 ${d.label}</div>
                     <div class="mobile-drink-price">${mobileState.rate > 0 ? `Bs. ${(dPrice * mobileState.rate).toFixed(2)}` : `$ ${dPrice.toFixed(2)}`}</div>
-                    <div style="font-size:0.6rem;color:#6B7280;">${mobileState.rate > 0 ? `$ ${dPrice.toFixed(2)}` : '+ Agregar'}</div>
+                    <div style="font-size:0.54rem;color:#6B7280;">${mobileState.rate > 0 ? `$ ${dPrice.toFixed(2)}` : '+ Agregar'}</div>
                 </div>
             `;
         }).join('');
 
         const cartHtml = mobileState.cart.length === 0
-            ? `<div style="text-align:center;color:#6B7280;font-size:0.74rem;padding:6px 0;">Aún no has agregado platos o bebidas a tu pre-orden.</div>`
+            ? `<div style="text-align:center;color:#6B7280;font-size:0.66rem;padding:4px 0;">Aún no has agregado platos o bebidas a tu pre-orden.</div>`
             : mobileState.cart.map((it, idx) => {
                 const itBs = Number(it.priceUSD || 0) * Number(mobileState.rate || 0);
                 const title = it.type === 'drink'
@@ -1972,13 +1978,13 @@
                 return `
                     <div class="mobile-cart-item">
                         <div style="min-width:0;flex:1;">
-                            <div style="font-weight:800;font-size:0.74rem;word-break:break-word;">${title}</div>
-                            ${it.notes ? `<div style="font-size:0.68rem;color:#B45309;margin-top:2px;word-break:break-word;">Nota: ${it.notes}</div>` : ''}
-                            <div style="font-size:0.7rem;font-weight:700;color:var(--primary);margin-top:2px;">
+                            <div style="font-weight:800;font-size:0.66rem;word-break:break-word;">${title}</div>
+                            ${it.notes ? `<div style="font-size:0.6rem;color:#B45309;margin-top:1px;word-break:break-word;">Nota: ${it.notes}</div>` : ''}
+                            <div style="font-size:0.62rem;font-weight:700;color:var(--primary);margin-top:1px;">
                                 ${mobileState.rate > 0 ? `Bs. ${itBs.toFixed(2)} · ` : ''}$ ${Number(it.priceUSD || 0).toFixed(2)}
                             </div>
                         </div>
-                        <button type="button" class="btn-void-order" style="padding:2px 6px;font-size:0.68rem;flex-shrink:0;" onclick="mobileRemoveCartItem(${idx})">✕</button>
+                        <button type="button" class="btn-void-order" style="padding:2px 5px;font-size:0.6rem;flex-shrink:0;" onclick="mobileRemoveCartItem(${idx})">✕</button>
                     </div>
                 `;
             }).join('');
@@ -2015,15 +2021,15 @@
                         </div>
                     </div>
                     <div class="mobile-qty-bar">
-                        <span style="font-size:0.74rem;font-weight:700;">Cantidad de platos:</span>
+                        <span style="font-size:0.66rem;font-weight:700;">Cantidad de platos:</span>
                         <div class="qty-ctrl">
                             <button type="button" class="btn-sm" onclick="mobileChangeQty(-1)">-</button>
-                            <span style="font-weight:900;width:18px;text-align:center;font-size:0.78rem;">${mobileState.qty}</span>
+                            <span style="font-weight:900;width:14px;text-align:center;font-size:0.7rem;">${mobileState.qty}</span>
                             <button type="button" class="btn-sm" onclick="mobileChangeQty(1)">+</button>
                         </div>
                     </div>
                     <input type="text" id="mobileNotesInput" class="mobile-notes-input" placeholder="Observaciones (ej: sin queso, poca salsa)..." value="${mobileState.notes.replace(/"/g, '&quot;')}">
-                    <button type="button" class="btn-add-main" style="margin-top:6px;padding:8px;font-size:0.8rem;" ${canAddPasta ? '' : 'disabled'} onclick="mobileAddPastaToCart()">
+                    <button type="button" class="btn-add-main" style="margin-top:5px;padding:6px;font-size:0.72rem;" ${canAddPasta ? '' : 'disabled'} onclick="mobileAddPastaToCart()">
                         AGREGAR
                     </button>
                 </div>
@@ -2045,13 +2051,13 @@
             <div class="mobile-sticky-bar">
                 <div class="mobile-sticky-inner">
                     <div style="min-width:0;flex:1;">
-                        <div style="font-size:0.64rem;color:#64748B;font-weight:700;">Total Pre-Orden</div>
-                        <div style="font-size:0.84rem;font-weight:900;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        <div style="font-size:0.56rem;color:#64748B;font-weight:700;">Total Pre-Orden</div>
+                        <div style="font-size:0.74rem;font-weight:900;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                             ${mobileState.rate > 0 ? `Bs. ${cartTotalBS.toFixed(2)}` : `$ ${cartTotalUSD.toFixed(2)}`}
-                            ${mobileState.rate > 0 ? `<span style="font-size:0.68rem;color:#64748B;font-weight:700;"> · $${cartTotalUSD.toFixed(2)}</span>` : ''}
+                            ${mobileState.rate > 0 ? `<span style="font-size:0.6rem;color:#64748B;font-weight:700;"> · $${cartTotalUSD.toFixed(2)}</span>` : ''}
                         </div>
                     </div>
-                    <button type="button" class="btn-pay" style="width:auto;flex-shrink:0;margin:0;padding:8px 10px;font-size:0.76rem;white-space:nowrap;" ${mobileState.cart.length === 0 ? 'disabled' : ''} onclick="openMobileConfirmModal()">
+                    <button type="button" class="btn-pay" style="width:auto;flex-shrink:0;margin:0;padding:6px 8px;font-size:0.68rem;white-space:nowrap;" ${mobileState.cart.length === 0 ? 'disabled' : ''} onclick="openMobileConfirmModal()">
                         Enviar Pre-Orden →
                     </button>
                 </div>
@@ -3254,7 +3260,7 @@
                 if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty;
                 if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) {
                     it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; });
-                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[s] || 0) + qty;
+                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[it.sauce] || 0) + qty;
             });
         });
 
