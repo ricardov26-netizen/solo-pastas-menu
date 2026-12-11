@@ -6,6 +6,12 @@
     <title>SOLO PASTAS - POS y Pre-Órdenes</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <style>
+        /* =========================================================================
+           CONFIGURACIÓN INDEPENDIENTE DE TAMAÑO DE LETRA POR MÓDULO
+           - POS / Caja: --font-size-pos (base 11px)
+           - Cocina:     --font-size-kitchen (base 11px)
+           - Pre-Orden:  --font-size-preorder (base 22px, solo en body.preorder-mode)
+           ========================================================================= */
         :root {
             --primary: #722F37;
             --primary-soft: #FDF4F5;
@@ -19,6 +25,22 @@
             --status-prep: #EF4444;
             --status-ready: #F59E0B;
             --status-done: #10B981;
+
+            /* [AJUSTE AQUÍ - MÓDULO POS / CAJA] Tamaño base en px del módulo POS/Caja (por defecto 11px).
+               Afecta a los elementos del POS que usan rem o heredan font-size de body:not(.preorder-mode)
+               (títulos de sección, botones de pastas/salsas/refrescos, subtotal, lista de orden y modales). */
+            --font-size-pos: 11px;
+
+            /* [AJUSTE AQUÍ - MÓDULO COCINA] Tamaño base en px del módulo Cocina (por defecto 11px).
+               Afecta a los elementos dentro de .kitchen-view que usan rem o heredan de .kitchen-view
+               (encabezado "SOLO PASTAS", reloj, columnas "POR PREPARAR / LISTO / ENTREGADO", código ORD,
+               cronómetro, hora/cliente, ítems de pasta/refresco, notas y botones "LISTO / ENTREGADO"). */
+            --font-size-kitchen: 11px;
+
+            /* [AJUSTE AQUÍ - MÓDULO PRE-ORDEN MÓVIL] Tamaño base en px del modo pre-orden (por defecto 22px).
+               Afecta únicamente a body.preorder-mode (encabezado "SOLO PASTAS", pasos "1. Elige tu Pasta",
+               "2. Elige tu Salsa", "3. Bebidas", "Código de pre-orden", tarjetas, precios, notas y barra inferior). */
+            --font-size-preorder: 22px;
         }
 
         * {
@@ -32,6 +54,12 @@
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+        }
+
+        /* [AJUSTE AQUÍ - MÓDULO POS / CAJA] Aplica el tamaño base de 11px solo cuando NO es pre-orden móvil.
+           Afecta a los textos generales de Caja/POS y modales que dependen del tamaño base del cuerpo. */
+        body:not(.preorder-mode) {
+            font-size: var(--font-size-pos);
         }
 
         .loading-overlay {
@@ -57,6 +85,7 @@
             position: relative;
         }
 
+        /* [AJUSTE AQUÍ - POS / TASA] Afecta a la etiqueta "Tasa:", al input numérico y al botón de recarga "📄". */
         .rate-input-container {
             position: fixed;
             top: 8px;
@@ -103,6 +132,7 @@
             flex-direction: column;
         }
 
+        /* [AJUSTE AQUÍ - POS / MARCA] Afecta al título principal "SOLO PASTAS" en el panel izquierdo. */
         .brand-title {
             text-align: center;
             font-weight: 900;
@@ -116,6 +146,7 @@
             color: var(--secondary);
         }
 
+        /* [AJUSTE AQUÍ - POS / ESTATUS] Afecta al encabezado "ESTATUS DE ÓRDENES". */
         .status-section-title {
             font-size: 0.78rem;
             font-weight: 800;
@@ -130,6 +161,7 @@
             margin-bottom: 8px;
         }
 
+        /* [AJUSTE AQUÍ - POS / BUSCADOR] Afecta al texto escrito y placeholder "Buscar nombre o teléfono...". */
         .status-search-input {
             flex: 1;
             padding: 6px 8px;
@@ -147,6 +179,7 @@
             font-weight: 700;
         }
 
+        /* [AJUSTE AQUÍ - POS / TABLA ESTATUS] Afecta a filas de órdenes ("Orden", "Hora", "Cliente", "Total", "Estatus"). */
         .live-status-list {
             flex: 1;
             overflow-y: auto;
@@ -187,6 +220,7 @@
             text-decoration: line-through;
         }
 
+        /* [AJUSTE AQUÍ - POS / BADGE ESTATUS] Afecta a etiquetas "PREPARANDO", "LISTO", "ENTREGADO", "ANULADA". */
         .badge-status {
             display: inline-block;
             padding: 2px 5px;
@@ -217,6 +251,7 @@
             gap: 8px;
         }
 
+        /* [AJUSTE AQUÍ - POS / CLIENTE] Afecta a los campos "Nombre Cliente" y "Teléfono". */
         .client-footer input {
             padding: 8px 10px;
             border: 1px solid var(--border);
@@ -262,6 +297,7 @@
             object-fit: cover;
         }
 
+        /* [AJUSTE AQUÍ - POS / ETIQUETA FOTO] Afecta a las etiquetas sobre las imágenes "Pasta" y "Salsa". */
         .img-label {
             position: absolute;
             bottom: 4px;
@@ -281,6 +317,7 @@
             padding: 8px 10px;
         }
 
+        /* [AJUSTE AQUÍ - POS / TÍTULOS DE GRUPO] Afecta a "PASTAS", "SALSAS", "MEZCLAR SALSAS" y "REFRESCOS". */
         .group-title {
             display: block;
             font-size: 0.75rem;
@@ -299,6 +336,8 @@
             gap: 6px;
         }
 
+        /* [AJUSTE AQUÍ - POS / BOTONES MENÚ] Afecta al texto de pastas ("Espagueti", "Fettuccine", "Penne", "Rigatoni"),
+           salsas ("Bolognesa", "Napolitana", "Carbonara", "Pollo & Crema", "Pesto Criollo") y refrescos ("1 Litro", "1.5 L", "2 Litros"). */
         .mini-btn {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -364,6 +403,7 @@
             line-height: 1;
         }
 
+        /* [AJUSTE AQUÍ - POS / EXTRAS] Afecta a los botones "🧀 Extra Queso" y "🎨 Mixto de Salsa". */
         .toggle-opt {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -380,6 +420,7 @@
             border-color: var(--secondary);
         }
 
+        /* [AJUSTE AQUÍ - POS / SUBTOTAL] Afecta al subtotal en Bs. y su subtexto en "$". */
         .live-subtotal {
             margin-left: auto;
             font-weight: 900;
@@ -399,6 +440,7 @@
             font-weight: 700;
         }
 
+        /* [AJUSTE AQUÍ - POS / DESGLOSE] Afecta a las líneas de desglose de salsas, queso, refrescos y "TOTAL". */
         .breakdown-box {
             display: none;
             border-top: 1px dashed var(--border);
@@ -442,6 +484,7 @@
             margin-top: 4px;
         }
 
+        /* [AJUSTE AQUÍ - POS / BOTÓN AGREGAR] Afecta al botón "AGREGAR". */
         .btn-add-main {
             width: 100%;
             background: var(--primary);
@@ -459,6 +502,7 @@
             cursor: not-allowed;
         }
 
+        /* [AJUSTE AQUÍ - POS / OBSERVACIONES] Afecta al textarea "Observaciones...". */
         .notes-area textarea {
             width: 100%;
             height: 52px;
@@ -490,6 +534,7 @@
             margin-bottom: 10px;
         }
 
+        /* [AJUSTE AQUÍ - POS / ÍTEM DE ORDEN] Afecta a cada plato o bebida agregado en la orden actual. */
         .order-item {
             position: relative;
             background: #FFFFFF;
@@ -515,6 +560,7 @@
             gap: 6px;
         }
 
+        /* [AJUSTE AQUÍ - POS / BOTÓN COBRAR] Afecta al botón "💳 COBRAR". */
         .btn-pay {
             width: 100%;
             background: var(--success);
@@ -532,6 +578,7 @@
             cursor: not-allowed;
         }
 
+        /* [AJUSTE AQUÍ - POS / BOTONES GESTIÓN] Afecta a "📱 Pre-Órdenes", "📊 Administrativo" y acciones internas. */
         .btn-management,
         .btn-admin-main,
         .admin-action-btn {
@@ -785,6 +832,7 @@
             display: none;
         }
 
+        /* [AJUSTE AQUÍ - TICKET IMPRESO] Afecta al recibo impreso en impresora térmica (58mm). */
         @media print {
             body > *:not(#printableTicket) {
                 display: none !important;
@@ -802,12 +850,17 @@
             .ticket-extra { font-size: 10px; padding-left: 6px; }
         }
 
-        /* Vista Cocina */
+        /* =========================================================================
+           VISTA COCINA (CONFIGURACIÓN INDEPENDIENTE EN 11px BASE)
+           ========================================================================= */
+        /* [AJUSTE AQUÍ - MÓDULO COCINA] Contenedor principal de cocina: define font-size: var(--font-size-kitchen) (11px).
+           Afecta a todos los textos de la vista de cocina que usan unidades rem. */
         .kitchen-view {
             min-height: 100vh;
             background: #0F172A;
             color: #F8FAFC;
             padding: 16px;
+            font-size: var(--font-size-kitchen);
         }
 
         .kitchen-header {
@@ -817,12 +870,14 @@
             margin-bottom: 16px;
         }
 
+        /* [AJUSTE AQUÍ - COCINA / MARCA] Afecta al título "🍝 SOLO PASTAS" en el encabezado de cocina. */
         .kitchen-brand {
             margin: 0;
             font-size: 1.5rem;
             color: #FBBF24;
         }
 
+        /* [AJUSTE AQUÍ - COCINA / RELOJ] Afecta al reloj en vivo de cocina. */
         .kitchen-clock-center {
             font-size: 1.25rem;
             font-weight: 800;
@@ -841,11 +896,13 @@
             min-height: 75vh;
         }
 
+        /* [AJUSTE AQUÍ - COCINA / TÍTULO COLUMNA] Afecta a los títulos de columna en cocina ("POR PREPARAR", "LISTO", "ENTREGADO"). */
         .col-title {
             font-weight: 900;
             margin-bottom: 10px;
         }
 
+        /* [AJUSTE AQUÍ - COCINA / BOTÓN LIMPIAR] Afecta al botón "🧹 LIMPIAR ENTREGADAS". */
         .btn-clear-delivered {
             width: 100%;
             margin-bottom: 10px;
@@ -856,6 +913,7 @@
             color: #F8FAFC;
             font-weight: 700;
             cursor: pointer;
+            font-size: 1rem;
         }
 
         .kitchen-card {
@@ -875,6 +933,8 @@
             font-weight: 800;
         }
 
+        /* [AJUSTE AQUÍ - COCINA / TARJETA] Afecta al número de orden ("ORD-001"), cronómetro ("min / ALERTA"),
+           hora y cliente, platos/refrescos ("🍝 / 🥤") y notas ("⚠️"). */
         .kitchen-id { color: #FBBF24; font-size: 1.05rem; }
         .kitchen-timer.timer-warn { color: #FBBF24; }
         .kitchen-timer.timer-alert { color: #F87171; }
@@ -888,6 +948,7 @@
             gap: 6px;
         }
 
+        /* [AJUSTE AQUÍ - COCINA / BOTONES ESTADO] Afecta a los botones "✅ LISTO" y "🚚 ENTREGADO". */
         .btn-k-action {
             flex: 1;
             padding: 8px;
@@ -895,13 +956,18 @@
             border-radius: 8px;
             font-weight: 800;
             cursor: pointer;
+            font-size: 1rem;
         }
 
         .btn-ready { background: #F59E0B; color: #111827; }
         .btn-deliver { background: #10B981; color: #06281E; }
 
-        /* Pre-Orden Móvil: escala compacta real para celular */
-        html,
+        /* =========================================================================
+           PRE-ORDEN MÓVIL (CONFIGURACIÓN INDEPENDIENTE EN 22px SOLO EN preorder-mode)
+           Nota: NO se aplica a `html` para no alterar POS ni Cocina.
+           ========================================================================= */
+        /* [AJUSTE AQUÍ - MÓDULO PRE-ORDEN MÓVIL] Aplica font-size: var(--font-size-preorder) (22px)
+           únicamente al modo pre-orden móvil. Afecta a todos los textos/rem del flujo móvil de pre-orden. */
         body.preorder-mode {
             background: var(--bg);
             width: 100% !important;
@@ -909,7 +975,7 @@
             overflow-x: hidden !important;
             margin: 0 !important;
             padding: 0 0 46px 0 !important;
-            font-size: 22px !important;
+            font-size: var(--font-size-preorder) !important;
         }
 
         body.preorder-mode .mobile-preorder-shell {
@@ -945,6 +1011,7 @@
             gap: 6px;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / ENCABEZADO] Afecta a "🍝 SOLO PASTAS", subtítulo "Arma tu pre-orden..." y tasa/moneda. */
         body.preorder-mode .mobile-header-card h1 {
             margin: 0;
             font-size: 0.78rem !important;
@@ -980,6 +1047,8 @@
             min-width: 0;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / PASOS] Afecta a "1. Elige tu Pasta", "2. Elige tu Salsa", "3. Bebidas",
+           "Código de pre-orden" y sus badges ("4 opciones", "5 opciones", "Toque rápido", totales). */
         body.preorder-mode .mobile-step-title {
             font-size: 0.68rem !important;
             font-weight: 800;
@@ -1077,6 +1146,7 @@
             padding: 2px 4px !important;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / TARJETAS] Afecta a nombres de pasta/salsa y precios en Bs. / $. */
         body.preorder-mode .mobile-food-name {
             font-size: 0.6rem !important;
             font-weight: 800;
@@ -1108,6 +1178,7 @@
             margin-top: 4px;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / EXTRAS] Afecta a "🧀 Extra Queso" y "🎨 Mixto Salsa". */
         body.preorder-mode .mobile-toggle-pill {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -1150,6 +1221,7 @@
             min-width: 0 !important;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / BEBIDAS] Afecta a "🥤 1 Litro / 1.5 Litros / 2 Litros" y sus precios. */
         body.preorder-mode .mobile-drink-title {
             font-size: 0.58rem !important;
             font-weight: 800;
@@ -1168,6 +1240,7 @@
             text-overflow: ellipsis;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / CANTIDAD Y NOTAS] Afecta a "Cantidad de platos:" y "Observaciones...". */
         body.preorder-mode .mobile-qty-bar {
             display: flex;
             justify-content: space-between;
@@ -1252,6 +1325,7 @@
             overflow: hidden;
         }
 
+        /* [AJUSTE AQUÍ - PRE-ORDEN / CÓDIGO GENERADO] Afecta al código de pre-orden destacado (ej. PRE-001). */
         body.preorder-mode .mobile-receipt-code {
             font-size: clamp(0.88rem, 4vw, 1.08rem);
             font-weight: 900;
@@ -3268,7 +3342,7 @@
                 if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty;
                 if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) {
                     it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; });
-                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[s] || 0) + qty;
+                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[it.sauce] || 0) + qty;
             });
         });
 
