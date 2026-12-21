@@ -403,7 +403,7 @@
             line-height: 1;
         }
 
-        /* [AJUSTE AQUÍ - POS / EXTRAS] Afecta a los botones "🧀 Extra Queso" y "🎨 Mixto de Salsa". */
+        /* [AJUSTE AQUÍ - POS / EXTRAS] Afecta a los botones "🧀 Extra Queso", "🌽 Maíz" y "🎨 Mixto de Salsa". */
         .toggle-opt {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -440,7 +440,7 @@
             font-weight: 700;
         }
 
-        /* [AJUSTE AQUÍ - POS / DESGLOSE] Afecta a las líneas de desglose de salsas, queso, refrescos y "TOTAL". */
+        /* [AJUSTE AQUÍ - POS / DESGLOSE] Afecta a las líneas de desglose de salsas, queso, maíz, refrescos y "TOTAL". */
         .breakdown-box {
             display: none;
             border-top: 1px dashed var(--border);
@@ -1440,6 +1440,7 @@
                         <button class="btn-sm" onclick="changeQty(1)">+</button>
                     </div>
                     <div class="toggle-opt" id="cheeseBtn" onclick="toggleExtra('cheese')">🧀 Extra Queso</div>
+                    <div class="toggle-opt" id="cornBtn" onclick="toggleExtra('corn')">🌽 Maíz</div>
                     <div class="toggle-opt" id="mixtoBtn" onclick="toggleMixtoMode()">🎨 Mixto de Salsa</div>
                     <div class="live-subtotal zero" id="liveSubtotal">Bs. 0.00<span class="usd">$ 0.00</span></div>
                 </div>
@@ -1475,11 +1476,11 @@
 <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwaHvu1-YnZI8wqiRADDiUriOdfNmH4NxVJ_zGjA8yfQqqayWG-rVPULyAlfqJL_ft0/exec';
 
-    let pricesUSD = { sauces: {}, cheese: 0, mixto: 0, drinks: {} };
+    let pricesUSD = { sauces: {}, cheese: 0, corn: 0, mixto: 0, drinks: {} };
     let currentOrder = [];
     let pendingDrinks = [];
     let orderCount = 1;
-    let state = { pasta: null, pastaImg: null, mode: 'single', singleSauce: null, sauceImg: null, mixtoSauces: [], mixtoImgs: [], cheese: false, qty: 1 };
+    let state = { pasta: null, pastaImg: null, mode: 'single', singleSauce: null, sauceImg: null, mixtoSauces: [], mixtoImgs: [], cheese: false, corn: false, qty: 1 };
     let pendingOrdersQueue = [];
     let activeDirectoryHandle = null;
     let activeLookupWorkbook = null;
@@ -1708,7 +1709,7 @@
         };
         pricesUSD.sauces['Bolognesa'] = getVal('H9'); pricesUSD.sauces['Napolitana'] = getVal('H10');
         pricesUSD.sauces['Carbonara'] = getVal('H11'); pricesUSD.sauces['Pollo & Crema'] = getVal('H12');
-        pricesUSD.sauces['Pesto'] = getVal('H13'); pricesUSD.cheese = getVal('H16'); pricesUSD.mixto = getVal('H17');
+        pricesUSD.sauces['Pesto'] = getVal('H13'); pricesUSD.cheese = getVal('H16'); pricesUSD.corn = getVal('H21'); pricesUSD.mixto = getVal('H17');
         pricesUSD.drinks['Refresco 1L'] = getVal('H18'); pricesUSD.drinks['Refresco 1.5L'] = getVal('H19');
         pricesUSD.drinks['Refresco 2L'] = getVal('H20');
         if (shouldSync) syncConfigToCloud();
@@ -2416,7 +2417,10 @@
         } else { state.mixtoSauces.push(name); state.mixtoImgs.push(img); }
         updateVisuals(); validateAndCalc();
     }
-    function toggleExtra(t) { if(t==='cheese'){ state.cheese=!state.cheese; document.getElementById('cheeseBtn').classList.toggle('active'); validateAndCalc(); } }
+    function toggleExtra(t) {
+        if(t==='cheese'){ state.cheese=!state.cheese; document.getElementById('cheeseBtn').classList.toggle('active'); validateAndCalc(); }
+        if(t==='corn'){ state.corn=!state.corn; document.getElementById('cornBtn').classList.toggle('active'); validateAndCalc(); }
+    }
     function changeQty(d) { if(state.qty+d>0){ state.qty+=d; document.getElementById('qtyDisplay').innerText=state.qty; validateAndCalc(); } }
 
     function updateVisuals() {
@@ -2472,7 +2476,7 @@
         if (!breakdownBox || !subtotalEl || !btnAdd) return;
 
         let isValid = false; const rate = getRate();
-        let sauceCost = 0, mixtoCost = 0, cheeseCost = 0;
+        let sauceCost = 0, mixtoCost = 0, cheeseCost = 0, cornCost = 0;
         if (state.pasta) {
             if (state.mode === 'single') {
                 if (state.singleSauce && pricesUSD.sauces[state.singleSauce]) { sauceCost = pricesUSD.sauces[state.singleSauce]; isValid = true; }
@@ -2483,12 +2487,13 @@
                 }
             }
             if (isValid && state.cheese) cheeseCost = pricesUSD.cheese;
+            if (isValid && state.corn) cornCost = pricesUSD.corn;
         }
         let drinkTotalUSD = 0;
         pendingDrinks.forEach(item => drinkTotalUSD += item.priceUSD * item.qty);
         if (pendingDrinks.length > 0) isValid = true;
 
-        const pastaTotalUSD = (sauceCost + mixtoCost + cheeseCost) * state.qty;
+        const pastaTotalUSD = (sauceCost + mixtoCost + cheeseCost + cornCost) * state.qty;
         const unitTotalUSD = pastaTotalUSD + drinkTotalUSD;
         const unitTotalBS = unitTotalUSD * rate;
 
@@ -2502,6 +2507,10 @@
             if (state.cheese) {
                 const cBS = cheeseCost * rate * state.qty; const cUSD = cheeseCost * state.qty;
                 html += `<div class="breakdown-row"><span>+ Extra Queso</span><span>Bs.${cBS.toFixed(2)} ($${cUSD.toFixed(2)})</span></div>`;
+            }
+            if (state.corn) {
+                const mBS = cornCost * rate * state.qty; const mUSD = cornCost * state.qty;
+                html += `<div class="breakdown-row"><span>+ Maíz</span><span>Bs.${mBS.toFixed(2)} ($${mUSD.toFixed(2)})</span></div>`;
             }
             pendingDrinks.forEach((item, idx) => {
                 const dUSD = item.priceUSD * item.qty; const dBS = dUSD * rate;
@@ -2526,6 +2535,7 @@
             if(item.type !== 'drink') {
                 if(item.mode==='single') desc+=` (${item.sauce})`; else desc+=` (MIXTO: ${item.mixtoList.join('+')})`;
                 if(item.cheese) desc+=" +Queso";
+                if(item.corn) desc+=" +Maíz";
             }
             list.innerHTML += `<div class="order-item"><div class="delete-icon" onclick="removeItem(${i})">✕</div><strong>${desc}</strong>${item.notes?`<div style="font-size:0.7rem;color:#d35400;">⚠️ ${item.notes}</div>`:''}<div style="text-align:right;font-size:0.75rem;">Bs. ${itemBS.toFixed(2)} <br><span style="color:#777;">$ ${item.priceUSD.toFixed(2)}</span></div></div>`;
         });
@@ -2542,15 +2552,16 @@
         if (state.pasta && state.mode === 'mixto' && state.mixtoSauces.length < 2) return alert("Min 2 salsas para mixto");
 
         if (state.pasta) {
-            let sauceCost = 0, mixtoCost = 0, cheeseCost = 0;
+            let sauceCost = 0, mixtoCost = 0, cheeseCost = 0, cornCost = 0;
             if (state.mode === 'single') sauceCost = pricesUSD.sauces[state.singleSauce];
             else { sauceCost = pricesUSD.sauces[state.mixtoSauces[0]] || 0; mixtoCost = pricesUSD.mixto; }
             if (state.cheese) cheeseCost = pricesUSD.cheese;
+            if (state.corn) cornCost = pricesUSD.corn;
             currentOrder.push({
                 id: Date.now(), type: 'pasta', pasta: state.pasta, mode: state.mode,
                 sauce: state.singleSauce, mixtoList: [...state.mixtoSauces],
-                cheese: state.cheese, qty: state.qty, notes: document.getElementById('notes').value,
-                priceUSD: (sauceCost + mixtoCost + cheeseCost) * state.qty
+                cheese: state.cheese, corn: state.corn, qty: state.qty, notes: document.getElementById('notes').value,
+                priceUSD: (sauceCost + mixtoCost + cheeseCost + cornCost) * state.qty
             });
         }
         pendingDrinks.forEach(d => {
@@ -2562,10 +2573,11 @@
 
     function resetForm() {
         pendingDrinks = []; state.singleSauce=null; state.sauceImg=null; state.mixtoSauces=[]; state.mixtoImgs=[];
-        state.cheese=false; state.qty=1; state.pasta = null; state.pastaImg = null;
+        state.cheese=false; state.corn=false; state.qty=1; state.pasta = null; state.pastaImg = null;
         const notes = document.getElementById('notes'); if(notes) notes.value="";
         const qty = document.getElementById('qtyDisplay'); if(qty) qty.innerText="1";
         const cheeseBtn = document.getElementById('cheeseBtn'); if(cheeseBtn) cheeseBtn.classList.remove('active');
+        const cornBtn = document.getElementById('cornBtn'); if(cornBtn) cornBtn.classList.remove('active');
         document.querySelectorAll('.group-section:first-child .mini-btn, #singleSauceSection .mini-btn, .mixto-opt').forEach(e => e.classList.remove('selected'));
         if(state.mode==='mixto') toggleMixtoMode();
         updateVisuals(); validateAndCalc();
@@ -2587,11 +2599,13 @@
                 html += `<div class="ticket-line"><span>${item.qty}x ${item.drink}</span><span>Bs.${(item.priceUSD*rate).toFixed(2)}</span></div>`;
             } else {
                 const cheeseCostUSD = item.cheese ? (pricesUSD.cheese || 0) * item.qty : 0;
-                const basePriceUSD = item.priceUSD - cheeseCostUSD;
+                const cornCostUSD = item.corn ? (pricesUSD.corn || 0) * item.qty : 0;
+                const basePriceUSD = item.priceUSD - cheeseCostUSD - cornCostUSD;
                 html += `<div class="ticket-line"><span>${item.qty}x ${item.pasta}</span><span>Bs.${(basePriceUSD*rate).toFixed(2)}</span></div>`;
                 if(item.mode === 'single') html += `<div class="ticket-extra">↳ Salsa: ${item.sauce}</div>`;
                 else html += `<div class="ticket-extra" style="font-weight:bold;">↳ MIXTO: ${item.mixtoList.join('+')}</div>`;
                 if(item.cheese) html += `<div class="ticket-extra">↳ + Extra Queso: Bs.${(cheeseCostUSD*rate).toFixed(2)}</div>`;
+                if(item.corn) html += `<div class="ticket-extra">↳ + Maíz: Bs.${(cornCostUSD*rate).toFixed(2)}</div>`;
             }
             if(item.notes) html += `<div class="ticket-extra" style="color:red;font-weight:bold;">NOTA: ${item.notes}</div>`;
             html += `<br>`;
@@ -2871,8 +2885,9 @@
             if (it.type === 'drink') return `${it.qty}x ${it.drink}`;
             const salsa = it.mode === 'mixto' ? `MIXTO(${(it.mixtoList || []).join('+')})` : it.sauce;
             const queso = it.cheese ? ' +QUESO' : '';
+            const maiz = it.corn ? ' +MAÍZ' : '';
             const note = it.notes ? ` [Nota: ${it.notes}]` : '';
-            return `${it.qty}x ${it.pasta} (${salsa})${queso}${note}`;
+            return `${it.qty}x ${it.pasta} (${salsa})${queso}${maiz}${note}`;
         }).join(' | ');
     }
 
@@ -2887,6 +2902,7 @@
             else {
                 desc = it.mode === 'mixto' ? `🍝 ${it.qty}x ${it.pasta} (MIXTO(${it.mixtoList.join('+')}))` : `🍝 ${it.qty}x ${it.pasta} (${it.sauce})`;
                 if (it.cheese) desc += ' +QUESO';
+                if (it.corn) desc += ' +MAÍZ';
             }
             itemsHtml += `<li style="padding:5px 0;border-bottom:1px solid #eee;">${desc}</li>`;
             if (it.notes) itemsHtml += `<li style="color:red; font-size:0.7rem;">⚠️ ${it.notes}</li>`;
@@ -3437,7 +3453,8 @@
                 if (it.type === 'drink') return `<div class="kitchen-item">🥤 ${it.qty}x ${it.drink}</div>`;
                 const salsa = it.mode === 'single' ? it.sauce : `MIXTO(${it.mixtoList.join('+')})`;
                 const queso = it.cheese ? ' +QUESO' : '';
-                return `<div class="kitchen-item">🍝 ${it.qty}x ${it.pasta} <span style="color:#aaa;">(${salsa})</span>${queso}</div>`;
+                const maiz = it.corn ? ' +MAÍZ' : '';
+                return `<div class="kitchen-item">🍝 ${it.qty}x ${it.pasta} <span style="color:#aaa;">(${salsa})</span>${queso}${maiz}</div>`;
             }).join('');
             const notes = s.items.some(i => i.notes) ? `<div class="kitchen-note">⚠️ ${s.items.map(i=>i.notes).filter(n=>n).join(', ')}</div>` : '';
             const card = `<div class="kitchen-card ${timerLevelClass}"><div class="kitchen-top-row"><div class="kitchen-id">${s.orderId}</div><div class="kitchen-timer ${timerLevelClass}">${alertText}</div></div><div class="kitchen-time">${s.date.split(',')[1] || s.date} · ${s.client}</div>${itemsHtml}${notes}<div class="kitchen-btn-group">${getKitchenButtons(s)}</div></div>`;
@@ -3470,3 +3487,6 @@
 </script>
 </body>
 </html>
+    
+
+   
