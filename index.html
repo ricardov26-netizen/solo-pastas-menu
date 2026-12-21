@@ -679,6 +679,17 @@
             grid-column: span 2;
         }
 
+        .exoneration-box {
+            border: 1px solid #F59E0B;
+            border-radius: 8px;
+            padding: 10px;
+            background: #FFFBEB;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
         .split-payment-box {
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -1486,6 +1497,7 @@
     let activeLookupWorkbook = null;
     let activePreOrderRef = null;
     let selectedPaymentMethod = 'Efectivo Bs.';
+    let exonerationReasonDraft = '';
     let splitDraft = {
         method1: 'Pago Móvil',
         method2: 'Efectivo Bs.',
@@ -1496,6 +1508,7 @@
 
     const PAYMENT_METHODS = ['Efectivo Bs.', 'Efectivo $', 'Pago Móvil', 'Punto de Venta'];
     const COMBINED_PAYMENT_LABEL = 'Pago Combinado';
+    const EXONERATED_PAYMENT_LABEL = 'Exonerada';
     const KITCHEN_WARN_MINUTES = 10;
     const KITCHEN_ALERT_MINUTES = 15;
 
@@ -2321,8 +2334,15 @@
     }
 
     function isOrderVoid(record) { return record && record.status === 'void'; }
+    function isOrderExonerated(record) { return Boolean(record && record.paymentMethod === EXONERATED_PAYMENT_LABEL); }
     function isOrderActiveForTotals(record) { return record && record.status !== 'void'; }
+    function isOrderPaidForCashTotals(record) { return isOrderActiveForTotals(record) && !isOrderExonerated(record); }
+    function getOrderExoneratedAmounts(record) {
+        if (!isOrderExonerated(record)) return { bs: 0, usd: 0 };
+        return { bs: Number(record.totalBS || 0), usd: Number(record.totalUSD || 0) };
+    }
     function normalizePaymentMethod(method) {
+        if (method === EXONERATED_PAYMENT_LABEL) return EXONERATED_PAYMENT_LABEL;
         if (method === COMBINED_PAYMENT_LABEL) return COMBINED_PAYMENT_LABEL;
         return PAYMENT_METHODS.includes(method) ? method : 'Efectivo Bs.';
     }
@@ -2340,6 +2360,10 @@
         return [{ method: normalizePaymentMethod(record.paymentMethod), bs: totalBS, usd: totalUSD }];
     }
     function formatOrderPaymentLabel(record) {
+        if (isOrderExonerated(record)) {
+            const reason = String(record.exonerationReason || '').trim();
+            return reason ? `${EXONERATED_PAYMENT_LABEL} (${reason})` : EXONERATED_PAYMENT_LABEL;
+        }
         const shares = getOrderPaymentShares(record);
         if (shares.length === 2) {
             const s1 = getMethodCurrency(shares[0].method) === 'USD' ? `$ ${shares[0].usd.toFixed(2)}` : `Bs. ${shares[0].bs.toFixed(2)}`;
@@ -2351,7 +2375,7 @@
     function summarizePaymentsByMethod(orders) {
         const totals = {};
         PAYMENT_METHODS.forEach(m => { totals[m] = { count: 0, bs: 0, usd: 0 }; });
-        (orders || []).filter(isOrderActiveForTotals).forEach(r => {
+        (orders || []).filter(isOrderPaidForCashTotals).forEach(r => {
             const shares = getOrderPaymentShares(r);
             if (shares.length === 2) {
                 shares.forEach(sh => {
@@ -2360,10 +2384,19 @@
                 });
             } else {
                 const m = normalizePaymentMethod(shares[0].method);
-                totals[m].count += 1; totals[m].bs += Number(shares[0].bs || 0); totals[m].usd += Number(shares[0].usd || 0);
+                if (totals[m]) { totals[m].count += 1; totals[m].bs += Number(shares[0].bs || 0); totals[m].usd += Number(shares[0].usd || 0); }
             }
         });
         return totals;
+    }
+    function summarizeExonerations(orders) {
+        const active = (orders || []).filter(isOrderActiveForTotals);
+        const exonerated = active.filter(isOrderExonerated);
+        return {
+            count: exonerated.length,
+            bs: exonerated.reduce((acc, r) => acc + Number(r.totalBS || 0), 0),
+            usd: exonerated.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0)
+        };
     }
 
     function getDateKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
@@ -2597,12 +2630,15 @@
     }
     function removeItem(i){ currentOrder.splice(i,1); recalcAll(); }
 
-    function buildTicketHtml({ orderId, client, date, rate, paymentMethod, paymentBreakdown, items, totalUSD, totalBS }) {
-        const recordLike = { paymentMethod, paymentBreakdown, totalBS, totalUSD };
+    function buildTicketHtml({ orderId, client, date, rate, paymentMethod, paymentBreakdown, exonerationReason, items, totalUSD, totalBS }) {
+        const recordLike = { paymentMethod, paymentBreakdown, exonerationReason, totalBS, totalUSD };
         const shares = getOrderPaymentShares(recordLike);
-        const payLabel = shares.length === 2 ? COMBINED_PAYMENT_LABEL : normalizePaymentMethod(paymentMethod);
+        const isExon = isOrderExonerated(recordLike);
+        const payLabel = isExon ? EXONERATED_PAYMENT_LABEL : (shares.length === 2 ? COMBINED_PAYMENT_LABEL : normalizePaymentMethod(paymentMethod));
         let paymentBlockHtml = `<div>Pago: ${payLabel}</div>`;
-        if (shares.length === 2) {
+        if (isExon) {
+            paymentBlockHtml += `<div class="ticket-extra">↳ Motivo: ${exonerationReason || '-'}</div>`;
+        } else if (shares.length === 2) {
             paymentBlockHtml += `<div class="ticket-extra">↳ ${shares[0].method}: Bs. ${shares[0].bs.toFixed(2)} ($ ${shares[0].usd.toFixed(2)})</div>`;
             paymentBlockHtml += `<div class="ticket-extra">↳ ${shares[1].method}: Bs. ${shares[1].bs.toFixed(2)} ($ ${shares[1].usd.toFixed(2)})</div>`;
         }
@@ -2623,7 +2659,11 @@
             if(item.notes) html += `<div class="ticket-extra" style="color:red;font-weight:bold;">NOTA: ${item.notes}</div>`;
             html += `<br>`;
         });
-        html += `<div class="ticket-divider"></div><div class="ticket-line" style="font-weight:bold;font-size:14px;"><span>TOTAL BS</span><span>Bs. ${totalBS.toFixed(2)}</span></div><div class="ticket-line" style="font-size:11px;margin-top:2px;"><span>TOTAL USD</span><span>$ ${totalUSD.toFixed(2)}</span></div><div class="ticket-center" style="margin-top:15px;font-size:12px;">¡Gracias!</div>`;
+        html += `<div class="ticket-divider"></div><div class="ticket-line" style="font-weight:bold;font-size:14px;"><span>TOTAL BS</span><span>Bs. ${totalBS.toFixed(2)}</span></div><div class="ticket-line" style="font-size:11px;margin-top:2px;"><span>TOTAL USD</span><span>$ ${totalUSD.toFixed(2)}</span></div>`;
+        if (isExon) {
+            html += `<div class="ticket-line" style="font-size:11px;margin-top:2px;"><span>EXONERADA</span><span>-Bs. ${totalBS.toFixed(2)} (-$ ${totalUSD.toFixed(2)})</span></div>`;
+        }
+        html += `<div class="ticket-center" style="margin-top:15px;font-size:12px;">¡Gracias!</div>`;
         return html;
     }
 
@@ -2692,6 +2732,18 @@
     }
 
     function renderSplitPaymentBoxHtml() {
+        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) {
+            const { totalUSD, totalBS } = getCurrentOrderTotals();
+            return `
+                <div class="exoneration-box" id="exonerationBox">
+                    <div class="split-payment-field">
+                        <label for="exonerationReasonInput">Motivo de exoneración (obligatorio)</label>
+                        <input type="text" id="exonerationReasonInput" value="${exonerationReasonDraft.replace(/"/g, '&quot;')}" placeholder="Ej: Cortesía, Prueba, Aliado, Gerencia..." oninput="exonerationReasonDraft = this.value">
+                    </div>
+                    <div class="split-equiv-hint">Se debitará en Excel: Exonerada Bs. ${totalBS.toFixed(2)} · Exonerada $ ${totalUSD.toFixed(2)} (conservando el monto total de referencia).</div>
+                </div>
+            `;
+        }
         if (selectedPaymentMethod !== COMBINED_PAYMENT_LABEL) return '';
         const split = computeSplitPaymentState();
         const p1 = split.parts[0]; const p2 = split.parts[1];
@@ -2793,12 +2845,19 @@
             </div>
             <div class="payment-method-grid" id="paymentMethodGrid">
                 ${PAYMENT_METHODS.map(method => `<button type="button" class="payment-method-btn ${selectedPaymentMethod === method ? 'active' : ''}" onclick="selectCheckoutPaymentMethod('${method}', this)">${method}</button>`).join('')}
-                <button type="button" class="payment-method-btn combined-btn ${selectedPaymentMethod === COMBINED_PAYMENT_LABEL ? 'active' : ''}" onclick="selectCheckoutPaymentMethod('${COMBINED_PAYMENT_LABEL}', this)">🔀 ${COMBINED_PAYMENT_LABEL} (2 métodos)</button>
+                <button type="button" class="payment-method-btn ${selectedPaymentMethod === EXONERATED_PAYMENT_LABEL ? 'active' : ''}" onclick="selectCheckoutPaymentMethod('${EXONERATED_PAYMENT_LABEL}', this)">🎁 ${EXONERATED_PAYMENT_LABEL}</button>
+                <button type="button" class="payment-method-btn ${selectedPaymentMethod === COMBINED_PAYMENT_LABEL ? 'active' : ''}" onclick="selectCheckoutPaymentMethod('${COMBINED_PAYMENT_LABEL}', this)">🔀 ${COMBINED_PAYMENT_LABEL} (2 métodos)</button>
             </div>
             <div id="splitPaymentContainer">${renderSplitPaymentBoxHtml()}</div>
             <button type="button" class="btn-pay" style="margin:0;" onclick="checkout()">Confirmar y cobrar</button>
         `;
         document.getElementById('cashModal').classList.add('open');
+        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) {
+            setTimeout(() => {
+                const inp = document.getElementById('exonerationReasonInput');
+                if (inp) inp.focus();
+            }, 80);
+        }
     }
 
     function selectCheckoutPaymentMethod(method, btnEl) {
@@ -2811,6 +2870,12 @@
         }
         const splitContainer = document.getElementById('splitPaymentContainer');
         if (splitContainer) splitContainer.innerHTML = renderSplitPaymentBoxHtml();
+        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) {
+            setTimeout(() => {
+                const inp = document.getElementById('exonerationReasonInput');
+                if (inp) inp.focus();
+            }, 60);
+        }
     }
 
     function checkout() {
@@ -2824,7 +2889,17 @@
         const totalBS = totalUSD * rate;
 
         let paymentBreakdown = null;
-        if (paymentMethod === COMBINED_PAYMENT_LABEL) {
+        let exonerationReason = '';
+
+        if (paymentMethod === EXONERATED_PAYMENT_LABEL) {
+            const reasonEl = document.getElementById('exonerationReasonInput');
+            exonerationReason = (reasonEl ? reasonEl.value : exonerationReasonDraft || '').trim();
+            if (!exonerationReason) {
+                alert('Debes indicar el motivo de exoneración para confirmar.');
+                if (reasonEl) reasonEl.focus();
+                return;
+            }
+        } else if (paymentMethod === COMBINED_PAYMENT_LABEL) {
             const split = computeSplitPaymentState();
             if (!split.valid) return alert(split.errorMsg || 'Verifica los montos del pago combinado.');
             paymentBreakdown = { parts: split.parts.map(p => ({ method: p.method, bs: p.bs, usd: p.usd })) };
@@ -2832,17 +2907,18 @@
 
         const record = {
             id: `${Date.now()}-${orderId}`, orderId, dateKey: getDateKey(now), monthKey: getMonthKey(now),
-            createdAtMs: now.getTime(), paymentMethod, paymentBreakdown,
+            createdAtMs: now.getTime(), paymentMethod, paymentBreakdown, exonerationReason,
             date, client, phone, rate, totalUSD, totalBS, items: JSON.parse(JSON.stringify(currentOrder)),
             status: 'preparing', kitchenDoneAt: null, deliveredAt: null
         };
         const log = getSalesLog(); log.push(record); saveSalesLog(log);
         markActivePreOrderAuthorized(orderId);
+        exonerationReasonDraft = '';
         splitDraft.amount1 = ''; splitDraft.amount2 = ''; splitDraft.lastEdited = 1;
         closeCashModal();
 
         const ticketEl = document.getElementById('printableTicket');
-        ticketEl.innerHTML = buildTicketHtml({ orderId, client, date, rate, paymentMethod, paymentBreakdown, items: currentOrder, totalUSD, totalBS });
+        ticketEl.innerHTML = buildTicketHtml({ orderId, client, date, rate, paymentMethod, paymentBreakdown, exonerationReason, items: currentOrder, totalUSD, totalBS });
         void ticketEl.offsetWidth; setTimeout(() => { window.print(); }, 200);
 
         setTimeout(()=>{
@@ -2888,7 +2964,8 @@
             else if (r.status === 'ready') { badgeClass = 'st-ready'; badgeText = 'LISTO'; }
             else if (r.status === 'delivered') { badgeClass = 'st-done'; badgeText = 'ENTREGADO'; }
             const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
-            html += `<div class="${rowClass}" onclick="showOrderDetail('${r.id}')"><div style="font-weight:bold;">${r.orderId}</div><div>${timeOnly}</div><div>${r.client}</div><div>Bs.${Number(r.totalBS).toFixed(0)}</div><div><span class="badge-status ${badgeClass}">${badgeText}</span></div></div>`;
+            const totalLabel = isOrderExonerated(r) ? 'EXON.' : `Bs.${Number(r.totalBS).toFixed(0)}`;
+            html += `<div class="${rowClass}" onclick="showOrderDetail('${r.id}')"><div style="font-weight:bold;">${r.orderId}</div><div>${timeOnly}</div><div>${r.client}</div><div>${totalLabel}</div><div><span class="badge-status ${badgeClass}">${badgeText}</span></div></div>`;
         });
         container.innerHTML = html;
     }
@@ -2926,17 +3003,22 @@
             ? `<span style="font-size:0.78rem;font-weight:700;color:#6B7280;">Orden anulada</span>`
             : `<button type="button" class="btn-void-order" onclick="voidOrder('${record.id}')">🚫 Anular orden</button>`;
 
+        const isExon = isOrderExonerated(record);
         const shares = getOrderPaymentShares(record);
-        const splitDetailHtml = shares.length === 2
+        const splitDetailHtml = shares.length === 2 && !isExon
             ? `<div style="font-size:0.78rem;color:#374151;padding-left:8px;margin:2px 0 6px 0;">• ${shares[0].method}: Bs. ${shares[0].bs.toFixed(2)} · $ ${shares[0].usd.toFixed(2)}<br>• ${shares[1].method}: Bs. ${shares[1].bs.toFixed(2)} · $ ${shares[1].usd.toFixed(2)}</div>`
+            : '';
+        const exonDetailHtml = isExon
+            ? `<div style="font-size:0.78rem;color:#B45309;padding-left:8px;margin:2px 0 6px 0;">• Motivo: <strong>${record.exonerationReason || '-'}</strong><br>• Exonerado: Bs. ${Number(record.totalBS || 0).toFixed(2)} · $ ${Number(record.totalUSD || 0).toFixed(2)}</div>`
             : '';
 
         document.getElementById('cashModalBody').innerHTML = `
             <div><strong>Cliente:</strong> ${record.client} ${record.phone ? `(${record.phone})` : ''}</div>
-            <div><strong>Método de pago:</strong> ${shares.length === 2 ? COMBINED_PAYMENT_LABEL : shares[0].method}</div>
+            <div><strong>Método de pago:</strong> ${isExon ? EXONERATED_PAYMENT_LABEL : (shares.length === 2 ? COMBINED_PAYMENT_LABEL : shares[0].method)}</div>
             ${splitDetailHtml}
+            ${exonDetailHtml}
             <div><strong>Estado:</strong> ${statusLabel}</div>
-            <div><strong>Monto:</strong> Bs. ${Number(record.totalBS || 0).toFixed(2)} · $ ${Number(record.totalUSD || 0).toFixed(2)}</div>
+            <div><strong>Monto referencia:</strong> Bs. ${Number(record.totalBS || 0).toFixed(2)} · $ ${Number(record.totalUSD || 0).toFixed(2)}</div>
             ${itemsHtml}
             <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
                 ${voidBtnHtml}
@@ -2960,6 +3042,7 @@
 
     function buildPaymentBreakdownHtml(orders) {
         const summary = summarizePaymentsByMethod(orders);
+        const exon = summarizeExonerations(orders);
         return `
             <div class="admin-result-card" style="margin-top:8px;margin-bottom:10px;">
                 <div style="font-weight:800;margin-bottom:6px;color:var(--primary);">Desglose por método de pago</div>
@@ -2967,6 +3050,7 @@
                     const countText = Number.isInteger(summary[m].count) ? summary[m].count : summary[m].count.toFixed(1);
                     return `<div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:2px 0;"><span>${m} (${countText})</span><span><strong>Bs. ${summary[m].bs.toFixed(2)}</strong> · $ ${summary[m].usd.toFixed(2)}</span></div>`;
                 }).join('')}
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:4px 0 0 0;margin-top:4px;border-top:1px dashed #CBD5E1;color:#B45309;"><span>${EXONERATED_PAYMENT_LABEL} (${exon.count})</span><span><strong>-Bs. ${exon.bs.toFixed(2)}</strong> · -$ ${exon.usd.toFixed(2)}</span></div>
             </div>
         `;
     }
@@ -2976,8 +3060,12 @@
         const displayToday = formatDdMmYyyyFromKey(todayKey);
         const daySales = getSalesLog().filter(r => r.dateKey === todayKey);
         const activeDaySales = daySales.filter(isOrderActiveForTotals);
-        const dayUSD = activeDaySales.reduce((a, r) => a + Number(r.totalUSD || 0), 0);
-        const dayBS = activeDaySales.reduce((a, r) => a + Number(r.totalBS || 0), 0);
+        const paidDaySales = activeDaySales.filter(isOrderPaidForCashTotals);
+        const dayGrossUSD = activeDaySales.reduce((a, r) => a + Number(r.totalUSD || 0), 0);
+        const dayGrossBS = activeDaySales.reduce((a, r) => a + Number(r.totalBS || 0), 0);
+        const exonDay = summarizeExonerations(activeDaySales);
+        const dayNetUSD = Math.max(0, dayGrossUSD - exonDay.usd);
+        const dayNetBS = Math.max(0, dayGrossBS - exonDay.bs);
 
         const dayBreakdownHtml = daySales.length === 0
             ? `<div style="color:#777;font-size:0.82rem;margin:6px 0 10px 0;">No hay órdenes registradas en el día (${displayToday}).</div>`
@@ -2992,7 +3080,7 @@
         document.getElementById('cashModalTitle').innerText = `📋 Flujo de Órdenes del Día (${displayToday})`;
         document.getElementById('cashModalBody').innerHTML = `
             <div style="padding:4px;">
-                <p style="margin:4px 0 8px 0;font-size:0.85rem;">Día <strong>${displayToday}</strong> · <strong>${activeDaySales.length}</strong> órdenes válidas · <strong>Bs. ${dayBS.toFixed(2)}</strong> · <strong>$ ${dayUSD.toFixed(2)}</strong></p>
+                <p style="margin:4px 0 8px 0;font-size:0.85rem;">Día <strong>${displayToday}</strong> · <strong>${activeDaySales.length}</strong> órdenes válidas (${paidDaySales.length} cobradas, ${exonDay.count} exoneradas) · Neto: <strong>Bs. ${dayNetBS.toFixed(2)}</strong> · <strong>$ ${dayNetUSD.toFixed(2)}</strong></p>
                 ${dayBreakdownHtml}
                 ${buildPaymentBreakdownHtml(activeDaySales)}
                 <div class="admin-menu-list">
@@ -3085,19 +3173,46 @@
 
     function buildStyledDaySheet(dayKey, dayOrders, monthTotalBS, monthTotalUSD) {
         const activeOrders = (dayOrders || []).filter(isOrderActiveForTotals);
-        const dayTotalBS = activeOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
-        const dayTotalUSD = activeOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+        const dayGrossBS = activeOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
+        const dayGrossUSD = activeOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+        const dayExon = summarizeExonerations(activeOrders);
+        const dayNetBS = Math.max(0, dayGrossBS - dayExon.bs);
+        const dayNetUSD = Math.max(0, dayGrossUSD - dayExon.usd);
+
         const rateSample = activeOrders.length > 0 ? Number(activeOrders[0].rate || getRate() || 0) : Number(getRate() || 0);
         const displayDay = formatDdMmYyyyFromKey(dayKey);
         const paySummary = summarizePaymentsByMethod(activeOrders);
 
+        const totalCols = 13;
+        const lastColIdx = totalCols - 1;
+
         const titleText = `SOLO PASTAS — ÓRDENES DÍA ${displayDay}`;
         const subtitleText = `Día: ${displayDay}   |   Tasa de referencia: Bs. ${rateSample.toFixed(2)}   |   Órdenes del día: ${activeOrders.length}`;
-        const headers = ['Orden', 'Hora', 'Cliente', 'Teléfono', 'Detalle de Pedido', 'Método de Pago', 'Tasa (Bs.)', 'Total Bs.', 'Total $'];
+        const headers = [
+            'Orden', 'Hora', 'Cliente', 'Teléfono', 'Detalle de Pedido', 'Método de Pago',
+            'Tasa (Bs.)', 'Total Bs.', 'Total $', 'Exonerada Bs.', 'Exonerada $',
+            'Motivo de Exoneración', 'Estado'
+        ];
 
         const dataRows = activeOrders.map(r => {
             const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
-            return [r.orderId, timeOnly, r.client || 'Cliente General', r.phone || '', formatOrderItemsSummary(r.items), formatOrderPaymentLabel(r), Number(r.rate || 0), Number(r.totalBS || 0), Number(r.totalUSD || 0)];
+            const exonAmts = getOrderExoneratedAmounts(r);
+            const stateLabel = (r.status || 'preparing').toUpperCase();
+            return [
+                r.orderId,
+                timeOnly,
+                r.client || 'Cliente General',
+                r.phone || '',
+                formatOrderItemsSummary(r.items),
+                formatOrderPaymentLabel(r),
+                Number(r.rate || 0),
+                Number(r.totalBS || 0),
+                Number(r.totalUSD || 0),
+                Number(exonAmts.bs.toFixed(2)),
+                Number(exonAmts.usd.toFixed(2)),
+                isOrderExonerated(r) ? (r.exonerationReason || '') : '',
+                stateLabel
+            ];
         });
 
         const headerRowIdx = 3;
@@ -3109,25 +3224,45 @@
 
         const paymentRows = PAYMENT_METHODS.map(m => [
             m, `${Number.isInteger(paySummary[m].count) ? paySummary[m].count : paySummary[m].count.toFixed(1)} orden(es)`,
-            '', '', '', '', 0, Number(paySummary[m].bs.toFixed(2)), Number(paySummary[m].usd.toFixed(2))
+            '', '', '', '', 0, Number(paySummary[m].bs.toFixed(2)), Number(paySummary[m].usd.toFixed(2)), 0, 0, '', ''
+        ]);
+        paymentRows.push([
+            EXONERATED_PAYMENT_LABEL, `${dayExon.count} orden(es)`,
+            '', '', '', '', 0, Number(dayGrossBS.toFixed(2)), Number(dayGrossUSD.toFixed(2)),
+            Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)), 'Débito por exoneración', ''
         ]);
 
+        const emptyRow = new Array(totalCols).fill('');
         const aoa = [
-            [titleText, '', '', '', '', '', '', '', ''],
-            [subtitleText, '', '', '', '', '', '', '', ''],
-            ['', '', '', '', '', '', '', '', ''],
-            headers, ...dataRows, ['', '', '', '', '', '', '', '', ''],
-            ['TOTAL GENERAL DEL DÍA', '', '', '', `${activeOrders.length} orden(es)`, '', '', Number(dayTotalBS.toFixed(2)), Number(dayTotalUSD.toFixed(2))],
-            ['TOTAL GENERAL DEL MES', '', '', '', '', '', '', Number(monthTotalBS.toFixed(2)), Number(monthTotalUSD.toFixed(2))],
-            ['', '', '', '', '', '', '', '', ''],
-            ['DESGLOSE POR MÉTODO DE PAGO', 'CANTIDAD', '', '', '', '', '', 'TOTAL BS.', 'TOTAL $'],
+            [titleText, ...new Array(lastColIdx).fill('')],
+            [subtitleText, ...new Array(lastColIdx).fill('')],
+            emptyRow,
+            headers,
+            ...dataRows,
+            emptyRow,
+            [
+                'TOTAL NETO DEL DÍA', '', '', '', `${activeOrders.length} orden(es)`, '', '',
+                Number(dayNetBS.toFixed(2)), Number(dayNetUSD.toFixed(2)),
+                Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)),
+                `Bruto: Bs. ${dayGrossBS.toFixed(2)} / $ ${dayGrossUSD.toFixed(2)}`, ''
+            ],
+            [
+                'TOTAL GENERAL DEL MES', '', '', '', '', '', '',
+                Number(monthTotalBS.toFixed(2)), Number(monthTotalUSD.toFixed(2)),
+                0, 0, '', ''
+            ],
+            emptyRow,
+            [
+                'DESGLOSE POR MÉTODO DE PAGO', 'CANTIDAD', '', '', '', '', '',
+                'TOTAL BS.', 'TOTAL $', 'EXONERADA BS.', 'EXONERADA $', 'MOTIVO / NOTA', ''
+            ],
             ...paymentRows
         ];
 
         const ws = XLSX.utils.aoa_to_sheet(aoa);
         ws['!merges'] = [
-            { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
-            { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } },
+            { s: { r: 0, c: 0 }, e: { r: 0, c: lastColIdx } },
+            { s: { r: 1, c: 0 }, e: { r: 1, c: lastColIdx } },
             { s: { r: dayTotalRowIdx, c: 0 }, e: { r: dayTotalRowIdx, c: 3 } },
             { s: { r: monthTotalRowIdx, c: 0 }, e: { r: monthTotalRowIdx, c: 3 } }
         ];
@@ -3139,46 +3274,47 @@
             right: { style: 'thin', color: { rgb: 'CBD5E1' } }
         };
 
-        for (let c = 0; c < 9; c++) {
+        for (let c = 0; c < totalCols; c++) {
             styleSheetCell(ws, 0, c, { font: { name: 'Calibri', sz: 14, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '722F37' } }, alignment: { horizontal: 'left', vertical: 'center' } });
             styleSheetCell(ws, 1, c, { font: { name: 'Calibri', sz: 10, italic: true, color: { rgb: '374151' } }, fill: { fgColor: { rgb: 'FDF4F5' } }, alignment: { horizontal: 'left', vertical: 'center' } });
-            styleSheetCell(ws, headerRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1F2937' } }, border: thinBorder, alignment: { horizontal: c === 1 ? 'center' : (c >= 6 && c <= 8 ? 'right' : 'left'), vertical: 'center' } });
+            styleSheetCell(ws, headerRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1F2937' } }, border: thinBorder, alignment: { horizontal: c === 1 || c === 12 ? 'center' : ((c >= 6 && c <= 10) ? 'right' : 'left'), vertical: 'center' } });
         }
 
         for (let r = firstDataRowIdx; r <= lastDataRowIdx; r++) {
             const rowFill = (r - firstDataRowIdx) % 2 === 1 ? 'F8FAFC' : 'FFFFFF';
-            for (let c = 0; c < 9; c++) {
-                const align = c === 1 ? 'center' : (c >= 6 && c <= 8 ? 'right' : 'left');
-                const numFmt = c === 6 || c === 7 ? '#,##0.00' : (c === 8 ? '"$"#,##0.00' : undefined);
-                styleSheetCell(ws, r, c, { font: { name: 'Calibri', sz: 10, bold: c === 0, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: rowFill } }, border: thinBorder, alignment: { horizontal: align, vertical: 'center', wrapText: c === 4 || c === 5 }, numFmt });
+            for (let c = 0; c < totalCols; c++) {
+                const align = c === 1 || c === 12 ? 'center' : ((c >= 6 && c <= 10) ? 'right' : 'left');
+                const numFmt = (c === 6 || c === 7 || c === 9) ? '#,##0.00' : ((c === 8 || c === 10) ? '"$"#,##0.00' : undefined);
+                styleSheetCell(ws, r, c, { font: { name: 'Calibri', sz: 10, bold: c === 0, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: rowFill } }, border: thinBorder, alignment: { horizontal: align, vertical: 'center', wrapText: c === 4 || c === 5 || c === 11 }, numFmt });
             }
         }
 
         const totalBorder = { top: { style: 'medium', color: { rgb: '722F37' } }, bottom: { style: 'medium', color: { rgb: '722F37' } }, left: { style: 'thin', color: { rgb: 'CBD5E1' } }, right: { style: 'thin', color: { rgb: 'CBD5E1' } } };
-        for (let c = 0; c < 9; c++) {
-            styleSheetCell(ws, dayTotalRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '722F37' } }, fill: { fgColor: { rgb: 'FFFBEB' } }, border: totalBorder, alignment: { horizontal: c >= 7 && c <= 8 ? 'right' : 'left', vertical: 'center' }, numFmt: c === 7 ? '#,##0.00' : (c === 8 ? '"$"#,##0.00' : undefined) });
-            styleSheetCell(ws, monthTotalRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: 'F1F5F9' } }, border: totalBorder, alignment: { horizontal: c >= 7 && c <= 8 ? 'right' : 'left', vertical: 'center' }, numFmt: c === 7 ? '#,##0.00' : (c === 8 ? '"$"#,##0.00' : undefined) });
-            styleSheetCell(ws, paymentHeaderRowIdx, c, { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '722F37' } }, border: thinBorder, alignment: { horizontal: c >= 7 ? 'right' : 'left', vertical: 'center' } });
+        for (let c = 0; c < totalCols; c++) {
+            styleSheetCell(ws, dayTotalRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '722F37' } }, fill: { fgColor: { rgb: 'FFFBEB' } }, border: totalBorder, alignment: { horizontal: (c >= 7 && c <= 10) ? 'right' : 'left', vertical: 'center' }, numFmt: (c === 7 || c === 9) ? '#,##0.00' : ((c === 8 || c === 10) ? '"$"#,##0.00' : undefined) });
+            styleSheetCell(ws, monthTotalRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: 'F1F5F9' } }, border: totalBorder, alignment: { horizontal: (c >= 7 && c <= 10) ? 'right' : 'left', vertical: 'center' }, numFmt: (c === 7 || c === 9) ? '#,##0.00' : ((c === 8 || c === 10) ? '"$"#,##0.00' : undefined) });
+            styleSheetCell(ws, paymentHeaderRowIdx, c, { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '722F37' } }, border: thinBorder, alignment: { horizontal: (c >= 7 && c <= 10) ? 'right' : 'left', vertical: 'center' } });
         }
 
         for (let i = 0; i < paymentRows.length; i++) {
             const pr = paymentHeaderRowIdx + 1 + i;
-            for (let c = 0; c < 9; c++) {
-                const numFmt = c === 7 ? '#,##0.00' : (c === 8 ? '"$"#,##0.00' : undefined);
-                styleSheetCell(ws, pr, c, { font: { name: 'Calibri', sz: 10, bold: c === 0, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: i % 2 === 0 ? 'FFFFFF' : 'F8FAFC' } }, border: thinBorder, alignment: { horizontal: c >= 7 ? 'right' : 'left', vertical: 'center' }, numFmt });
+            for (let c = 0; c < totalCols; c++) {
+                const numFmt = (c === 7 || c === 9) ? '#,##0.00' : ((c === 8 || c === 10) ? '"$"#,##0.00' : undefined);
+                styleSheetCell(ws, pr, c, { font: { name: 'Calibri', sz: 10, bold: c === 0, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: i % 2 === 0 ? 'FFFFFF' : 'F8FAFC' } }, border: thinBorder, alignment: { horizontal: (c >= 7 && c <= 10) ? 'right' : 'left', vertical: 'center' }, numFmt });
             }
         }
 
-        const colWidths = [12, 12, 22, 15, 44, 26, 14, 15, 14];
+        const colWidths = [12, 12, 22, 15, 44, 26, 14, 15, 14, 15, 14, 28, 14];
         dataRows.forEach(row => {
             colWidths[2] = Math.max(colWidths[2], String(row[2] || '').length + 4);
             colWidths[4] = Math.min(68, Math.max(colWidths[4], String(row[4] || '').length + 4));
             colWidths[5] = Math.min(44, Math.max(colWidths[5], String(row[5] || '').length + 4));
+            colWidths[11] = Math.min(44, Math.max(colWidths[11], String(row[11] || '').length + 4));
         });
         ws['!cols'] = colWidths.map(wch => ({ wch }));
         ws['!rows'] = [
             { hpt: 28 }, { hpt: 20 }, { hpt: 10 }, { hpt: 24 },
-            ...dataRows.map(row => ({ hpt: Math.max(22, Math.ceil(Math.max(String(row[4] || '').length / 50, String(row[5] || '').length / 32)) * 16 + 6) })),
+            ...dataRows.map(row => ({ hpt: Math.max(22, Math.ceil(Math.max(String(row[4] || '').length / 50, String(row[5] || '').length / 32, String(row[11] || '').length / 28)) * 16 + 6) })),
             { hpt: 10 }, { hpt: 24 }, { hpt: 24 }, { hpt: 10 }, { hpt: 22 },
             ...paymentRows.map(() => ({ hpt: 20 }))
         ];
@@ -3187,8 +3323,12 @@
 
     function writeStyledDaySheetsToWorkbook(wb, monthKey, monthOrders) {
         const activeMonthOrders = (monthOrders || []).filter(isOrderActiveForTotals);
-        const monthTotalBS = activeMonthOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
-        const monthTotalUSD = activeMonthOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+        const monthGrossBS = activeMonthOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
+        const monthGrossUSD = activeMonthOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+        const monthExon = summarizeExonerations(activeMonthOrders);
+        const monthNetBS = Math.max(0, monthGrossBS - monthExon.bs);
+        const monthNetUSD = Math.max(0, monthGrossUSD - monthExon.usd);
+
         const ordersByDay = {};
         activeMonthOrders.forEach(r => {
             const dk = r.dateKey || getDateKey();
@@ -3197,7 +3337,7 @@
         });
         Object.keys(ordersByDay).sort().forEach(dayKey => {
             const sheetName = formatDdMmYyyyFromKey(dayKey).slice(0, 31);
-            const ws = buildStyledDaySheet(dayKey, ordersByDay[dayKey], monthTotalBS, monthTotalUSD);
+            const ws = buildStyledDaySheet(dayKey, ordersByDay[dayKey], monthNetBS, monthNetUSD);
             if (wb.SheetNames.indexOf(sheetName) !== -1) wb.Sheets[sheetName] = ws;
             else XLSX.utils.book_append_sheet(wb, ws, sheetName);
         });
@@ -3214,16 +3354,22 @@
         });
         const sortedDays = Object.keys(ordersByDay).sort();
         const monthTotalOrders = monthOrders.length;
-        const monthTotalBS = monthOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
-        const monthTotalUSD = monthOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+        const monthGrossBS = monthOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
+        const monthGrossUSD = monthOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+        const monthExon = summarizeExonerations(monthOrders);
+        const monthNetBS = Math.max(0, monthGrossBS - monthExon.bs);
+        const monthNetUSD = Math.max(0, monthGrossUSD - monthExon.usd);
 
         const dayRowsHtml = sortedDays.length === 0
             ? `<div style="color:#777;font-size:0.82rem;margin:8px 0;">No hay órdenes registradas en el mes ${displayMonth}.</div>`
             : sortedDays.map(dk => {
                 const list = ordersByDay[dk];
-                const dBS = list.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
-                const dUSD = list.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
-                return `<div class="month-summary-day-row"><div><strong>día ${formatDdMmYyyyFromKey(dk)}</strong></div><div>${list.length} órdenes · Bs. ${dBS.toFixed(2)} · $ ${dUSD.toFixed(2)}</div></div>`;
+                const dGrossBS = list.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
+                const dGrossUSD = list.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+                const dExon = summarizeExonerations(list);
+                const dNetBS = Math.max(0, dGrossBS - dExon.bs);
+                const dNetUSD = Math.max(0, dGrossUSD - dExon.usd);
+                return `<div class="month-summary-day-row"><div><strong>día ${formatDdMmYyyyFromKey(dk)}</strong></div><div>${list.length} órdenes · Neto: Bs. ${dNetBS.toFixed(2)} · $ ${dNetUSD.toFixed(2)}</div></div>`;
             }).join('');
 
         document.getElementById('cashModalTitle').innerText = `📅 Resumen del Mes (${displayMonth})`;
@@ -3231,7 +3377,7 @@
             <div>
                 ${dayRowsHtml}
                 ${buildPaymentBreakdownHtml(monthOrders)}
-                <div class="month-summary-total">Total acumulado del mes (${displayMonth}): ${monthTotalOrders} órdenes · Bs. ${monthTotalBS.toFixed(2)} · $ ${monthTotalUSD.toFixed(2)}</div>
+                <div class="month-summary-total">Total neto del mes (${displayMonth}): ${monthTotalOrders} órdenes · Bs. ${monthNetBS.toFixed(2)} · $ ${monthNetUSD.toFixed(2)} (Exonerado: -Bs. ${monthExon.bs.toFixed(2)} · -$ ${monthExon.usd.toFixed(2)})</div>
                 <button type="button" class="btn-management" style="margin-top:10px;" onclick="openAdminMenuModal()">← Volver a Administrativo</button>
             </div>
         `;
@@ -3323,6 +3469,9 @@
                 <div><strong>Método de pago:</strong> ${foundRow[5] || '-'}</div>
                 <div><strong>Tasa:</strong> Bs. ${Number(foundRow[6] || 0).toFixed(2)}</div>
                 <div><strong>Total:</strong> Bs. ${Number(foundRow[7] || 0).toFixed(2)} | $ ${Number(foundRow[8] || 0).toFixed(2)}</div>
+                <div><strong>Exonerada:</strong> Bs. ${Number(foundRow[9] || 0).toFixed(2)} | $ ${Number(foundRow[10] || 0).toFixed(2)}</div>
+                <div><strong>Motivo de Exoneración:</strong> ${foundRow[11] || '-'}</div>
+                <div><strong>Estado:</strong> ${foundRow[12] || '-'}</div>
             </div>
         `;
     }
