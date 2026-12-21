@@ -1173,12 +1173,12 @@
 
         body.preorder-mode .mobile-extras-row {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 4px;
             margin-top: 4px;
         }
 
-        /* [AJUSTE AQUÍ - PRE-ORDEN / EXTRAS] Afecta a "🧀 Extra Queso" y "🎨 Mixto Salsa". */
+        /* [AJUSTE AQUÍ - PRE-ORDEN / EXTRAS] Afecta a "🧀 Extra Queso", "🌽 Maíz" y "🎨 Mixto Salsa". */
         body.preorder-mode .mobile-toggle-pill {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -1540,6 +1540,7 @@
         singleSauce: null,
         mixtoSauces: [],
         cheese: false,
+        corn: false,
         qty: 1,
         notes: '',
         cart: [],
@@ -1773,7 +1774,7 @@
 
     function getMobileCurrentPastaUnitUSD() {
         if (!mobileState.pasta) return 0;
-        let sauceCost = 0, mixtoCost = 0, cheeseCost = 0;
+        let sauceCost = 0, mixtoCost = 0, cheeseCost = 0, cornCost = 0;
         if (mobileState.mixto) {
             if (mobileState.mixtoSauces.length === 0) return 0;
             sauceCost = Number(pricesUSD.sauces[mobileState.mixtoSauces[0]] || 0);
@@ -1783,7 +1784,8 @@
             sauceCost = Number(pricesUSD.sauces[mobileState.singleSauce] || 0);
         }
         if (mobileState.cheese) cheeseCost = Number(pricesUSD.cheese || 0);
-        return sauceCost + mixtoCost + cheeseCost;
+        if (mobileState.corn) cornCost = Number(pricesUSD.corn || 0);
+        return sauceCost + mixtoCost + cheeseCost + cornCost;
     }
 
     function mobileSelectPasta(pastaName) {
@@ -1816,6 +1818,11 @@
         renderMobilePreOrderScreen();
     }
 
+    function mobileToggleCorn() {
+        mobileState.corn = !mobileState.corn;
+        renderMobilePreOrderScreen();
+    }
+
     function mobileChangeQty(delta) {
         if (mobileState.qty + delta >= 1) {
             mobileState.qty += delta;
@@ -1840,6 +1847,7 @@
             sauce: mobileState.mixto ? null : mobileState.singleSauce,
             mixtoList: mobileState.mixto ? [...mobileState.mixtoSauces] : [],
             cheese: mobileState.cheese,
+            corn: mobileState.corn,
             qty: mobileState.qty,
             notes: notesVal,
             priceUSD: Number((unitUSD * mobileState.qty).toFixed(2))
@@ -1850,6 +1858,7 @@
         mobileState.mixtoSauces = [];
         mobileState.mixto = false;
         mobileState.cheese = false;
+        mobileState.corn = false;
         mobileState.qty = 1;
         mobileState.notes = '';
         renderMobilePreOrderScreen();
@@ -1979,6 +1988,7 @@
 
         const rateText = mobileState.rate > 0 ? `Tasa: Bs. ${mobileState.rate.toFixed(2)}` : 'Precios en $';
         const cheesePrice = Number(pricesUSD.cheese || 0);
+        const cornPrice = Number(pricesUSD.corn || 0);
         const mixtoPrice = Number(pricesUSD.mixto || 0);
 
         const canAddPasta = Boolean(
@@ -2057,7 +2067,7 @@
                 const itBs = Number(it.priceUSD || 0) * Number(mobileState.rate || 0);
                 const title = it.type === 'drink'
                     ? `🥤 ${it.qty}x ${it.drink}`
-                    : `🍝 ${it.qty}x ${it.pasta} (${it.mode === 'mixto' ? `Mixto: ${it.mixtoList.join(' + ')}` : it.sauce})${it.cheese ? ' + Queso' : ''}`;
+                    : `🍝 ${it.qty}x ${it.pasta} (${it.mode === 'mixto' ? `Mixto: ${it.mixtoList.join(' + ')}` : it.sauce})${it.cheese ? ' + Queso' : ''}${it.corn ? ' + Maíz' : ''}`;
                 return `
                     <div class="mobile-cart-item">
                         <div style="min-width:0;flex:1;">
@@ -2098,6 +2108,9 @@
                     <div class="mobile-extras-row">
                         <div class="mobile-toggle-pill ${mobileState.cheese ? 'active' : ''}" onclick="mobileToggleCheese()">
                             🧀 Extra Queso (+$${cheesePrice.toFixed(2)})
+                        </div>
+                        <div class="mobile-toggle-pill ${mobileState.corn ? 'active' : ''}" onclick="mobileToggleCorn()">
+                            🌽 Maíz (+$${cornPrice.toFixed(2)})
                         </div>
                         <div class="mobile-toggle-pill ${mobileState.mixto ? 'active' : ''}" onclick="mobileToggleMixto()">
                             🎨 Mixto Salsa (+$${mixtoPrice.toFixed(2)})
@@ -3487,6 +3500,3 @@
 </script>
 </body>
 </html>
-    
-
-   
