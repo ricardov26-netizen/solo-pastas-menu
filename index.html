@@ -3228,7 +3228,7 @@
         ]);
         paymentRows.push([
             EXONERATED_PAYMENT_LABEL, `${dayExon.count} orden(es)`,
-            '', '', '', '', 0, Number(dayGrossBS.toFixed(2)), Number(dayGrossUSD.toFixed(2)),
+            '', '', '', '', 0, 0, 0,
             Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)), 'Débito por exoneración', ''
         ]);
 
@@ -3520,7 +3520,7 @@
                 if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty;
                 if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) {
                     it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; });
-                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[it.sauce] || 0) + qty;
+                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[s] || 0) + qty;
             });
         });
 
