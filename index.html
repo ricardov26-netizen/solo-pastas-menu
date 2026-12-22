@@ -26,26 +26,12 @@
             --status-ready: #F59E0B;
             --status-done: #10B981;
 
-            /* [AJUSTE AQUÍ - MÓDULO POS / CAJA] Tamaño base en px del módulo POS/Caja (por defecto 11px).
-               Afecta a los elementos del POS que usan rem o heredan font-size de body:not(.preorder-mode)
-               (títulos de sección, botones de pastas/salsas/refrescos, subtotal, lista de orden y modales). */
             --font-size-pos: 11px;
-
-            /* [AJUSTE AQUÍ - MÓDULO COCINA] Tamaño base en px del módulo Cocina (por defecto 11px).
-               Afecta a los elementos dentro de .kitchen-view que usan rem o heredan de .kitchen-view
-               (encabezado "SOLO PASTAS", reloj, columnas "POR PREPARAR / LISTO / ENTREGADO", código ORD,
-               cronómetro, hora/cliente, ítems de pasta/refresco, notas y botones "LISTO / ENTREGADO"). */
             --font-size-kitchen: 11px;
-
-            /* [AJUSTE AQUÍ - MÓDULO PRE-ORDEN MÓVIL] Tamaño base en px del modo pre-orden (por defecto 22px).
-               Afecta únicamente a body.preorder-mode (encabezado "SOLO PASTAS", pasos "1. Elige tu Pasta",
-               "2. Elige tu Salsa", "3. Bebidas", "Código de pre-orden", tarjetas, precios, notas y barra inferior). */
             --font-size-preorder: 22px;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -56,11 +42,7 @@
             min-height: 100vh;
         }
 
-        /* [AJUSTE AQUÍ - MÓDULO POS / CAJA] Aplica el tamaño base de 11px solo cuando NO es pre-orden móvil.
-           Afecta a los textos generales de Caja/POS y modales que dependen del tamaño base del cuerpo. */
-        body:not(.preorder-mode) {
-            font-size: var(--font-size-pos);
-        }
+        body:not(.preorder-mode) { font-size: var(--font-size-pos); }
 
         .loading-overlay {
             position: fixed;
@@ -74,9 +56,7 @@
             font-weight: 700;
         }
 
-        #lookupWorkbookLoader {
-            display: none;
-        }
+        #lookupWorkbookLoader { display: none; }
 
         #posInterface {
             display: flex;
@@ -85,7 +65,6 @@
             position: relative;
         }
 
-        /* [AJUSTE AQUÍ - POS / TASA] Afecta a la etiqueta "Tasa:", al input numérico y al botón de recarga "📄". */
         .rate-input-container {
             position: fixed;
             top: 8px;
@@ -132,7 +111,6 @@
             flex-direction: column;
         }
 
-        /* [AJUSTE AQUÍ - POS / MARCA] Afecta al título principal "SOLO PASTAS" en el panel izquierdo. */
         .brand-title {
             text-align: center;
             font-weight: 900;
@@ -142,11 +120,8 @@
             margin-bottom: 12px;
         }
 
-        .pasta-word {
-            color: var(--secondary);
-        }
+        .pasta-word { color: var(--secondary); }
 
-        /* [AJUSTE AQUÍ - POS / ESTATUS] Afecta al encabezado "ESTATUS DE ÓRDENES". */
         .status-section-title {
             font-size: 0.78rem;
             font-weight: 800;
@@ -155,13 +130,8 @@
             letter-spacing: 0.04em;
         }
 
-        .status-search-box {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 8px;
-        }
+        .status-search-box { display: flex; gap: 4px; margin-bottom: 8px; }
 
-        /* [AJUSTE AQUÍ - POS / BUSCADOR] Afecta al texto escrito y placeholder "Buscar nombre o teléfono...". */
         .status-search-input {
             flex: 1;
             padding: 6px 8px;
@@ -179,7 +149,6 @@
             font-weight: 700;
         }
 
-        /* [AJUSTE AQUÍ - POS / TABLA ESTATUS] Afecta a filas de órdenes ("Orden", "Hora", "Cliente", "Total", "Estatus"). */
         .live-status-list {
             flex: 1;
             overflow-y: auto;
@@ -189,8 +158,7 @@
             font-size: 0.75rem;
         }
 
-        .status-header,
-        .status-row {
+        .status-header, .status-row {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr 1.3fr 0.9fr 1.1fr;
             gap: 4px;
@@ -198,29 +166,11 @@
             align-items: center;
         }
 
-        .status-header {
-            background: #E2E8F0;
-            font-weight: 800;
-            position: sticky;
-            top: 0;
-        }
+        .status-header { background: #E2E8F0; font-weight: 800; position: sticky; top: 0; }
+        .status-row { border-bottom: 1px solid #E2E8F0; cursor: pointer; background: #FFFFFF; }
+        .status-row:hover { background: #FDF4F5; }
+        .status-row.is-void { opacity: 0.55; text-decoration: line-through; }
 
-        .status-row {
-            border-bottom: 1px solid #E2E8F0;
-            cursor: pointer;
-            background: #FFFFFF;
-        }
-
-        .status-row:hover {
-            background: #FDF4F5;
-        }
-
-        .status-row.is-void {
-            opacity: 0.55;
-            text-decoration: line-through;
-        }
-
-        /* [AJUSTE AQUÍ - POS / BADGE ESTATUS] Afecta a etiquetas "PREPARANDO", "LISTO", "ENTREGADO", "ANULADA". */
         .badge-status {
             display: inline-block;
             padding: 2px 5px;
@@ -245,28 +195,10 @@
             gap: 10px;
         }
 
-        .client-footer {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
+        .client-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .client-footer input { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; background: #FFFFFF; }
 
-        /* [AJUSTE AQUÍ - POS / CLIENTE] Afecta a los campos "Nombre Cliente" y "Teléfono". */
-        .client-footer input {
-            padding: 8px 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.85rem;
-            background: #FFFFFF;
-        }
-
-        .img-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            height: 120px;
-        }
-
+        .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 120px; }
         .img-container {
             position: relative;
             background: #FFFFFF;
@@ -278,26 +210,10 @@
             justify-content: center;
         }
 
-        .single-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .single-img { width: 100%; height: 100%; object-fit: cover; }
+        .mixto-grid { display: grid; width: 100%; height: 100%; gap: 2px; }
+        .mixto-img { width: 100%; height: 100%; object-fit: cover; }
 
-        .mixto-grid {
-            display: grid;
-            width: 100%;
-            height: 100%;
-            gap: 2px;
-        }
-
-        .mixto-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* [AJUSTE AQUÍ - POS / ETIQUETA FOTO] Afecta a las etiquetas sobre las imágenes "Pasta" y "Salsa". */
         .img-label {
             position: absolute;
             bottom: 4px;
@@ -310,34 +226,13 @@
             border-radius: 4px;
         }
 
-        .group-section {
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 10px;
-        }
-
-        /* [AJUSTE AQUÍ - POS / TÍTULOS DE GRUPO] Afecta a "PASTAS", "SALSAS", "MEZCLAR SALSAS" y "REFRESCOS". */
-        .group-title {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-            letter-spacing: 0.03em;
-        }
-
+        .group-section { background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+        .group-title { display: block; font-size: 0.75rem; font-weight: 800; margin-bottom: 6px; letter-spacing: 0.03em; }
         .t-pasta { color: var(--primary); }
         .t-red { color: #B91C1C; }
         .t-drinks { color: #0369A1; }
+        .mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
-        .mini-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-        }
-
-        /* [AJUSTE AQUÍ - POS / BOTONES MENÚ] Afecta al texto de pastas ("Espagueti", "Fettuccine", "Penne", "Rigatoni"),
-           salsas ("Bolognesa", "Napolitana", "Carbonara", "Pollo & Crema", "Pesto Criollo") y refrescos ("1 Litro", "1.5 L", "2 Litros"). */
         .mini-btn {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -350,46 +245,15 @@
             user-select: none;
         }
 
-        .mini-btn.selected {
-            background: var(--primary);
-            color: #FFFFFF;
-            border-color: var(--primary);
-        }
-
+        .mini-btn.selected { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
         .btn-salsa-roja.selected { background: #B91C1C; border-color: #B91C1C; color: #FFFFFF; }
         .btn-salsa-blanca.selected { background: #D97706; border-color: #D97706; color: #FFFFFF; }
         .btn-salsa-verde.selected { background: #15803D; border-color: #15803D; color: #FFFFFF; }
+        .drink-flash { background: #BAE6FD !important; }
 
-        .drink-flash {
-            background: #BAE6FD !important;
-        }
-
-        .action-bar {
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .top-controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .qty-ctrl {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 1px 4px;
-            background: #F8FAFC;
-        }
+        .action-bar { background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
+        .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .qty-ctrl { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--border); border-radius: 6px; padding: 1px 4px; background: #F8FAFC; }
 
         .btn-sm {
             border: 1px solid var(--border);
@@ -403,185 +267,34 @@
             line-height: 1;
         }
 
-        /* [AJUSTE AQUÍ - POS / EXTRAS] Afecta a los botones "🧀 Extra Queso", "🌽 Maíz" y "🎨 Mixto de Salsa". */
-        .toggle-opt {
-            border: 1px solid var(--border);
-            background: #F8FAFC;
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        .toggle-opt { border: 1px solid var(--border); background: #F8FAFC; border-radius: 8px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .toggle-opt.active { background: var(--secondary); color: #FFFFFF; border-color: var(--secondary); }
 
-        .toggle-opt.active {
-            background: var(--secondary);
-            color: #FFFFFF;
-            border-color: var(--secondary);
-        }
+        .live-subtotal { margin-left: auto; font-weight: 900; font-size: 0.9rem; color: var(--primary); text-align: right; }
+        .live-subtotal.zero { color: #64748B; }
+        .live-subtotal .usd { display: block; font-size: 0.75rem; color: #64748B; font-weight: 700; }
 
-        /* [AJUSTE AQUÍ - POS / SUBTOTAL] Afecta al subtotal en Bs. y su subtexto en "$". */
-        .live-subtotal {
-            margin-left: auto;
-            font-weight: 900;
-            font-size: 0.9rem;
-            color: var(--primary);
-            text-align: right;
-        }
+        .breakdown-box { display: none; border-top: 1px dashed var(--border); padding-top: 6px; font-size: 0.76rem; }
+        .breakdown-row { display: flex; justify-content: space-between; margin-bottom: 3px; }
+        .breakdown-drink-actions { display: inline-flex; gap: 4px; margin-left: 6px; }
+        .drink-ctrl-btn { border: 1px solid #94A3B8; background: #FFFFFF; border-radius: 4px; padding: 0 5px; font-size: 0.7rem; cursor: pointer; font-weight: 700; }
+        .drink-ctrl-del { color: #B91C1C; border-color: #FCA5A5; }
+        .breakdown-total { display: flex; justify-content: space-between; font-weight: 800; border-top: 1px solid var(--border); padding-top: 4px; margin-top: 4px; }
 
-        .live-subtotal.zero {
-            color: #64748B;
-        }
+        .btn-add-main { width: 100%; background: var(--primary); color: #FFFFFF; border: none; border-radius: 8px; padding: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+        .btn-add-main:disabled { background: #94A3B8; cursor: not-allowed; }
+        .notes-area textarea { width: 100%; height: 52px; border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-family: inherit; font-size: 0.82rem; resize: none; }
 
-        .live-subtotal .usd {
-            display: block;
-            font-size: 0.75rem;
-            color: #64748B;
-            font-weight: 700;
-        }
+        .order-panel { width: 26%; min-width: 250px; background: #FFFFFF; border-left: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; }
+        .order-list { flex: 1; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #F8FAFC; margin-bottom: 10px; }
+        .order-item { position: relative; background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; padding: 8px 24px 8px 8px; margin-bottom: 8px; font-size: 0.8rem; }
+        .delete-icon { position: absolute; top: 6px; right: 8px; color: #B91C1C; font-weight: 900; cursor: pointer; }
+        .total-area { display: flex; flex-direction: column; gap: 6px; }
 
-        /* [AJUSTE AQUÍ - POS / DESGLOSE] Afecta a las líneas de desglose de salsas, queso, maíz, refrescos y "TOTAL". */
-        .breakdown-box {
-            display: none;
-            border-top: 1px dashed var(--border);
-            padding-top: 6px;
-            font-size: 0.76rem;
-        }
+        .btn-pay { width: 100%; background: var(--success); color: #FFFFFF; border: none; border-radius: 8px; padding: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+        .btn-pay:disabled { background: #94A3B8; cursor: not-allowed; }
 
-        .breakdown-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 3px;
-        }
-
-        .breakdown-drink-actions {
-            display: inline-flex;
-            gap: 4px;
-            margin-left: 6px;
-        }
-
-        .drink-ctrl-btn {
-            border: 1px solid #94A3B8;
-            background: #FFFFFF;
-            border-radius: 4px;
-            padding: 0 5px;
-            font-size: 0.7rem;
-            cursor: pointer;
-            font-weight: 700;
-        }
-
-        .drink-ctrl-del {
-            color: #B91C1C;
-            border-color: #FCA5A5;
-        }
-
-        .breakdown-total {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 800;
-            border-top: 1px solid var(--border);
-            padding-top: 4px;
-            margin-top: 4px;
-        }
-
-        /* [AJUSTE AQUÍ - POS / BOTÓN AGREGAR] Afecta al botón "AGREGAR". */
-        .btn-add-main {
-            width: 100%;
-            background: var(--primary);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 8px;
-            padding: 10px;
-            font-weight: 800;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-
-        .btn-add-main:disabled {
-            background: #94A3B8;
-            cursor: not-allowed;
-        }
-
-        /* [AJUSTE AQUÍ - POS / OBSERVACIONES] Afecta al textarea "Observaciones...". */
-        .notes-area textarea {
-            width: 100%;
-            height: 52px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px;
-            font-family: inherit;
-            font-size: 0.82rem;
-            resize: none;
-        }
-
-        .order-panel {
-            width: 26%;
-            min-width: 250px;
-            background: #FFFFFF;
-            border-left: 1px solid var(--border);
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .order-list {
-            flex: 1;
-            overflow-y: auto;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px;
-            background: #F8FAFC;
-            margin-bottom: 10px;
-        }
-
-        /* [AJUSTE AQUÍ - POS / ÍTEM DE ORDEN] Afecta a cada plato o bebida agregado en la orden actual. */
-        .order-item {
-            position: relative;
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 24px 8px 8px;
-            margin-bottom: 8px;
-            font-size: 0.8rem;
-        }
-
-        .delete-icon {
-            position: absolute;
-            top: 6px;
-            right: 8px;
-            color: #B91C1C;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .total-area {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        /* [AJUSTE AQUÍ - POS / BOTÓN COBRAR] Afecta al botón "💳 COBRAR". */
-        .btn-pay {
-            width: 100%;
-            background: var(--success);
-            color: #FFFFFF;
-            border: none;
-            border-radius: 8px;
-            padding: 10px;
-            font-weight: 800;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-
-        .btn-pay:disabled {
-            background: #94A3B8;
-            cursor: not-allowed;
-        }
-
-        /* [AJUSTE AQUÍ - POS / BOTONES GESTIÓN] Afecta a "📱 Pre-Órdenes", "📊 Administrativo" y acciones internas. */
-        .btn-management,
-        .btn-admin-main,
-        .admin-action-btn {
+        .btn-management, .btn-admin-main, .admin-action-btn {
             width: 100%;
             background: #F8FAFC;
             color: var(--text);
@@ -594,11 +307,7 @@
             text-align: center;
         }
 
-        .btn-management:hover,
-        .btn-admin-main:hover,
-        .admin-action-btn:hover {
-            background: #E2E8F0;
-        }
+        .btn-management:hover, .btn-admin-main:hover, .admin-action-btn:hover { background: #E2E8F0; }
 
         .modal-backdrop {
             display: none;
@@ -611,9 +320,7 @@
             padding: 12px;
         }
 
-        .modal-backdrop.open {
-            display: flex;
-        }
+        .modal-backdrop.open { display: flex; }
 
         .modal-card {
             background: #FFFFFF;
@@ -627,18 +334,8 @@
             overflow: hidden;
         }
 
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            font-weight: 800;
-        }
-
-        .modal-body {
-            padding: 14px 16px;
-        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 800; }
+        .modal-body { padding: 14px 16px; }
 
         .checkout-total-banner {
             display: flex;
@@ -652,77 +349,17 @@
             font-size: 0.86rem;
         }
 
-        .payment-method-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
+        .payment-method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .payment-method-btn { border: 1px solid var(--border); background: #F8FAFC; border-radius: 8px; padding: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .payment-method-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+        .payment-method-btn.combined-btn { grid-column: span 2; }
 
-        .payment-method-btn {
-            border: 1px solid var(--border);
-            background: #F8FAFC;
-            border-radius: 8px;
-            padding: 8px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
+        .exoneration-box { border: 1px solid #F59E0B; border-radius: 8px; padding: 10px; background: #FFFBEB; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .split-payment-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #F8FAFC; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .split-row-card { display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px; }
+        .split-payment-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: 700; }
 
-        .payment-method-btn.active {
-            background: var(--primary);
-            color: #FFFFFF;
-            border-color: var(--primary);
-        }
-
-        .payment-method-btn.combined-btn {
-            grid-column: span 2;
-        }
-
-        .exoneration-box {
-            border: 1px solid #F59E0B;
-            border-radius: 8px;
-            padding: 10px;
-            background: #FFFBEB;
-            margin-bottom: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .split-payment-box {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
-            background: #F8FAFC;
-            margin-bottom: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .split-row-card {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            padding: 8px;
-        }
-
-        .split-payment-field {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        .split-payment-field input,
-        .split-payment-field select,
-        .admin-form-group input,
-        .admin-form-group select {
+        .split-payment-field input, .split-payment-field select, .admin-form-group input, .admin-form-group select {
             padding: 7px 9px;
             border: 1px solid var(--border);
             border-radius: 6px;
@@ -730,190 +367,38 @@
             font-family: inherit;
         }
 
-        .split-equiv-hint {
-            font-size: 0.74rem;
-            color: #475569;
-        }
+        .split-equiv-hint { font-size: 0.74rem; color: #475569; }
+        .split-error { color: #B91C1C; font-size: 0.78rem; font-weight: 700; }
+        .admin-menu-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .admin-form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700; }
+        .admin-result-card, .admin-stat-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #F8FAFC; font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; }
+        .close-order-list { max-height: 200px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 6px; margin-bottom: 8px; background: #F8FAFC; }
+        .close-order-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #E2E8F0; font-size: 0.78rem; }
+        .close-order-link { background: none; border: none; color: var(--primary); font-weight: 800; cursor: pointer; padding: 0; text-decoration: underline; }
+        .btn-void-order { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; border-radius: 6px; padding: 6px 10px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+        .confirm-close-box { margin-top: 10px; background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 8px; padding: 10px; font-size: 0.8rem; }
+        .month-summary-day-row { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; font-size: 0.8rem; }
+        .month-summary-total { margin-top: 8px; padding: 8px 10px; background: var(--primary-soft); border: 1px solid #F3D1D6; border-radius: 8px; font-weight: 800; font-size: 0.82rem; color: var(--primary); }
 
-        .split-error {
-            color: #B91C1C;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
+        #printableTicket { display: none; }
 
-        .admin-menu-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .admin-form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            margin-bottom: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .admin-result-card,
-        .admin-stat-box {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
-            background: #F8FAFC;
-            font-size: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .close-order-list {
-            max-height: 200px;
-            overflow-y: auto;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 6px;
-            margin-bottom: 8px;
-            background: #F8FAFC;
-        }
-
-        .close-order-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 4px;
-            border-bottom: 1px solid #E2E8F0;
-            font-size: 0.78rem;
-        }
-
-        .close-order-link {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-weight: 800;
-            cursor: pointer;
-            padding: 0;
-            text-decoration: underline;
-        }
-
-        .btn-void-order {
-            background: #FEE2E2;
-            color: #991B1B;
-            border: 1px solid #FCA5A5;
-            border-radius: 6px;
-            padding: 6px 10px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            cursor: pointer;
-        }
-
-        .confirm-close-box {
-            margin-top: 10px;
-            background: #FEF3C7;
-            border: 1px solid #F59E0B;
-            border-radius: 8px;
-            padding: 10px;
-            font-size: 0.8rem;
-        }
-
-        .month-summary-day-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 6px 8px;
-            border-bottom: 1px solid #E2E8F0;
-            font-size: 0.8rem;
-        }
-
-        .month-summary-total {
-            margin-top: 8px;
-            padding: 8px 10px;
-            background: var(--primary-soft);
-            border: 1px solid #F3D1D6;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 0.82rem;
-            color: var(--primary);
-        }
-
-        #printableTicket {
-            display: none;
-        }
-
-        /* [AJUSTE AQUÍ - TICKET IMPRESO] Afecta al recibo impreso en impresora térmica (58mm). */
         @media print {
-            body > *:not(#printableTicket) {
-                display: none !important;
-            }
-            #printableTicket {
-                display: block !important;
-                width: 58mm;
-                font-family: monospace;
-                font-size: 11px;
-                color: #000000;
-            }
+            body > *:not(#printableTicket) { display: none !important; }
+            #printableTicket { display: block !important; width: 58mm; font-family: monospace; font-size: 11px; color: #000000; }
             .ticket-center { text-align: center; font-weight: bold; }
             .ticket-divider { border-top: 1px dashed #000; margin: 6px 0; }
             .ticket-line { display: flex; justify-content: space-between; }
             .ticket-extra { font-size: 10px; padding-left: 6px; }
         }
 
-        /* =========================================================================
-           VISTA COCINA (CONFIGURACIÓN INDEPENDIENTE EN 11px BASE)
-           ========================================================================= */
-        /* [AJUSTE AQUÍ - MÓDULO COCINA] Contenedor principal de cocina: define font-size: var(--font-size-kitchen) (11px).
-           Afecta a todos los textos de la vista de cocina que usan unidades rem. */
-        .kitchen-view {
-            min-height: 100vh;
-            background: #0F172A;
-            color: #F8FAFC;
-            padding: 16px;
-            font-size: var(--font-size-kitchen);
-        }
+        .kitchen-view { min-height: 100vh; background: #0F172A; color: #F8FAFC; padding: 16px; font-size: var(--font-size-kitchen); }
+        .kitchen-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .kitchen-brand { margin: 0; font-size: 1.5rem; color: #FBBF24; }
+        .kitchen-clock-center { font-size: 1.25rem; font-weight: 800; }
+        .kitchen-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .kitchen-col { background: #1E293B; border-radius: 12px; padding: 12px; min-height: 75vh; }
+        .col-title { font-weight: 900; margin-bottom: 10px; }
 
-        .kitchen-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        /* [AJUSTE AQUÍ - COCINA / MARCA] Afecta al título "🍝 SOLO PASTAS" en el encabezado de cocina. */
-        .kitchen-brand {
-            margin: 0;
-            font-size: 1.5rem;
-            color: #FBBF24;
-        }
-
-        /* [AJUSTE AQUÍ - COCINA / RELOJ] Afecta al reloj en vivo de cocina. */
-        .kitchen-clock-center {
-            font-size: 1.25rem;
-            font-weight: 800;
-        }
-
-        .kitchen-board {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
-        .kitchen-col {
-            background: #1E293B;
-            border-radius: 12px;
-            padding: 12px;
-            min-height: 75vh;
-        }
-
-        /* [AJUSTE AQUÍ - COCINA / TÍTULO COLUMNA] Afecta a los títulos de columna en cocina ("POR PREPARAR", "LISTO", "ENTREGADO"). */
-        .col-title {
-            font-weight: 900;
-            margin-bottom: 10px;
-        }
-
-        /* [AJUSTE AQUÍ - COCINA / BOTÓN LIMPIAR] Afecta al botón "🧹 LIMPIAR ENTREGADAS". */
         .btn-clear-delivered {
             width: 100%;
             margin-bottom: 10px;
@@ -927,58 +412,21 @@
             font-size: 1rem;
         }
 
-        .kitchen-card {
-            background: #0F172A;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 10px;
-        }
-
+        .kitchen-card { background: #0F172A; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
         .kitchen-card.timer-warn { border-color: #F59E0B; }
         .kitchen-card.timer-alert { border-color: #EF4444; background: #2A0F14; }
-
-        .kitchen-top-row {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 800;
-        }
-
-        /* [AJUSTE AQUÍ - COCINA / TARJETA] Afecta al número de orden ("ORD-001"), cronómetro ("min / ALERTA"),
-           hora y cliente, platos/refrescos ("🍝 / 🥤") y notas ("⚠️"). */
+        .kitchen-top-row { display: flex; justify-content: space-between; font-weight: 800; }
         .kitchen-id { color: #FBBF24; font-size: 1.05rem; }
         .kitchen-timer.timer-warn { color: #FBBF24; }
         .kitchen-timer.timer-alert { color: #F87171; }
         .kitchen-time { font-size: 0.78rem; color: #94A3B8; margin: 4px 0 8px 0; }
         .kitchen-item { font-size: 0.9rem; margin-bottom: 4px; }
         .kitchen-note { color: #FCA5A5; font-size: 0.8rem; margin-top: 6px; font-weight: 700; }
-
-        .kitchen-btn-group {
-            margin-top: 8px;
-            display: flex;
-            gap: 6px;
-        }
-
-        /* [AJUSTE AQUÍ - COCINA / BOTONES ESTADO] Afecta a los botones "✅ LISTO" y "🚚 ENTREGADO". */
-        .btn-k-action {
-            flex: 1;
-            padding: 8px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 800;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
+        .kitchen-btn-group { margin-top: 8px; display: flex; gap: 6px; }
+        .btn-k-action { flex: 1; padding: 8px; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 1rem; }
         .btn-ready { background: #F59E0B; color: #111827; }
         .btn-deliver { background: #10B981; color: #06281E; }
 
-        /* =========================================================================
-           PRE-ORDEN MÓVIL (CONFIGURACIÓN INDEPENDIENTE EN 22px SOLO EN preorder-mode)
-           Nota: NO se aplica a `html` para no alterar POS ni Cocina.
-           ========================================================================= */
-        /* [AJUSTE AQUÍ - MÓDULO PRE-ORDEN MÓVIL] Aplica font-size: var(--font-size-preorder) (22px)
-           únicamente al modo pre-orden móvil. Afecta a todos los textos/rem del flujo móvil de pre-orden. */
         body.preorder-mode {
             background: var(--bg);
             width: 100% !important;
@@ -1002,8 +450,7 @@
             min-width: 0;
         }
 
-        body.preorder-mode .mobile-header-card,
-        body.preorder-mode .mobile-step-card {
+        body.preorder-mode .mobile-header-card, body.preorder-mode .mobile-step-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 6px !important;
@@ -1015,27 +462,9 @@
             overflow: hidden !important;
         }
 
-        body.preorder-mode .mobile-header-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
-
-        /* [AJUSTE AQUÍ - PRE-ORDEN / ENCABEZADO] Afecta a "🍝 SOLO PASTAS", subtítulo "Arma tu pre-orden..." y tasa/moneda. */
-        body.preorder-mode .mobile-header-card h1 {
-            margin: 0;
-            font-size: 0.78rem !important;
-            font-weight: 900;
-            color: var(--primary);
-            line-height: 1.1;
-        }
-
-        body.preorder-mode .mobile-header-sub {
-            font-size: 0.56rem !important;
-            color: #64748B;
-            margin-top: 1px;
-        }
+        body.preorder-mode .mobile-header-card { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        body.preorder-mode .mobile-header-card h1 { margin: 0; font-size: 0.78rem !important; font-weight: 900; color: var(--primary); line-height: 1.1; }
+        body.preorder-mode .mobile-header-sub { font-size: 0.56rem !important; color: #64748B; margin-top: 1px; }
 
         body.preorder-mode .mobile-rate-pill {
             background: var(--primary-soft);
@@ -1049,22 +478,8 @@
             flex-shrink: 0;
         }
 
-        body.preorder-mode .mobile-step-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
-            margin-bottom: 4px;
-            min-width: 0;
-        }
-
-        /* [AJUSTE AQUÍ - PRE-ORDEN / PASOS] Afecta a "1. Elige tu Pasta", "2. Elige tu Salsa", "3. Bebidas",
-           "Código de pre-orden" y sus badges ("4 opciones", "5 opciones", "Toque rápido", totales). */
-        body.preorder-mode .mobile-step-title {
-            font-size: 0.68rem !important;
-            font-weight: 800;
-            color: var(--text);
-        }
+        body.preorder-mode .mobile-step-header { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 4px; min-width: 0; }
+        body.preorder-mode .mobile-step-title { font-size: 0.68rem !important; font-weight: 800; color: var(--text); }
 
         body.preorder-mode .mobile-step-badge {
             font-size: 0.56rem !important;
@@ -1080,12 +495,7 @@
             flex-shrink: 0;
         }
 
-        body.preorder-mode .mobile-visual-grid {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 4px !important;
-            width: 100% !important;
-        }
+        body.preorder-mode .mobile-visual-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px !important; width: 100% !important; }
 
         body.preorder-mode .mobile-food-card {
             border: 1.5px solid var(--border);
@@ -1097,41 +507,10 @@
             max-width: 100% !important;
         }
 
-        body.preorder-mode .mobile-food-card.selected {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 1.5px rgba(114, 47, 55, 0.2);
-        }
-
-        body.preorder-mode .mobile-food-img-wrap {
-            position: relative;
-            width: 90% !important;
-            height: 65px !important;
-            min-height: 0 !important;
-            max-height: 65px !important;
-            background: #F1F5F9;
-            overflow: hidden !important;
-        }
-
-        body.preorder-mode .mobile-food-img-wrap img {
-            width: 100% !important;
-            height: 100% !important;
-            max-width: 100% !important;
-            max-height: 100% !important;
-            object-fit: cover;
-            display: block;
-        }
-
-        body.preorder-mode .mobile-food-tag {
-            position: absolute;
-            bottom: 2px;
-            left: 2px;
-            background: rgba(15, 23, 42, 0.72);
-            color: #FFFFFF;
-            font-size: 0.5rem;
-            font-weight: 700;
-            padding: 1px 3px;
-            border-radius: 3px;
-        }
+        body.preorder-mode .mobile-food-card.selected { border-color: var(--primary); box-shadow: 0 0 0 1.5px rgba(114, 47, 55, 0.2); }
+        body.preorder-mode .mobile-food-img-wrap { position: relative; width: 90% !important; height: 65px !important; min-height: 0 !important; max-height: 65px !important; background: #F1F5F9; overflow: hidden !important; }
+        body.preorder-mode .mobile-food-img-wrap img { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: cover; display: block; }
+        body.preorder-mode .mobile-food-tag { position: absolute; bottom: 2px; left: 2px; background: rgba(15, 23, 42, 0.72); color: #FFFFFF; font-size: 0.5rem; font-weight: 700; padding: 1px 3px; border-radius: 3px; }
 
         body.preorder-mode .mobile-food-check {
             position: absolute;
@@ -1149,47 +528,13 @@
             justify-content: center;
         }
 
-        body.preorder-mode .mobile-food-card.selected .mobile-food-check {
-            display: flex;
-        }
+        body.preorder-mode .mobile-food-card.selected .mobile-food-check { display: flex; }
+        body.preorder-mode .mobile-food-info { padding: 2px 4px !important; }
+        body.preorder-mode .mobile-food-name { font-size: 0.6rem !important; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        body.preorder-mode .mobile-food-price { font-size: 0.54rem !important; font-weight: 700; color: var(--primary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        body.preorder-mode .mobile-food-price span { color: #64748B; font-weight: 600; }
+        body.preorder-mode .mobile-extras-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
 
-        body.preorder-mode .mobile-food-info {
-            padding: 2px 4px !important;
-        }
-
-        /* [AJUSTE AQUÍ - PRE-ORDEN / TARJETAS] Afecta a nombres de pasta/salsa y precios en Bs. / $. */
-        body.preorder-mode .mobile-food-name {
-            font-size: 0.6rem !important;
-            font-weight: 800;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        body.preorder-mode .mobile-food-price {
-            font-size: 0.54rem !important;
-            font-weight: 700;
-            color: var(--primary);
-            margin-top: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        body.preorder-mode .mobile-food-price span {
-            color: #64748B;
-            font-weight: 600;
-        }
-
-        body.preorder-mode .mobile-extras-row {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 4px;
-            margin-top: 4px;
-        }
-
-        /* [AJUSTE AQUÍ - PRE-ORDEN / EXTRAS] Afecta a "🧀 Extra Queso", "🌽 Maíz" y "🎨 Mixto Salsa". */
         body.preorder-mode .mobile-toggle-pill {
             border: 1px solid var(--border);
             background: #F8FAFC;
@@ -1206,18 +551,8 @@
             text-overflow: ellipsis;
         }
 
-        body.preorder-mode .mobile-toggle-pill.active {
-            background: var(--secondary);
-            color: #FFFFFF;
-            border-color: var(--secondary);
-        }
-
-        body.preorder-mode .mobile-drinks-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 4px;
-            width: 100%;
-        }
+        body.preorder-mode .mobile-toggle-pill.active { background: var(--secondary); color: #FFFFFF; border-color: var(--secondary); }
+        body.preorder-mode .mobile-drinks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; }
 
         body.preorder-mode .mobile-drink-btn {
             background: #F0F9FF;
@@ -1232,26 +567,9 @@
             min-width: 0 !important;
         }
 
-        /* [AJUSTE AQUÍ - PRE-ORDEN / BEBIDAS] Afecta a "🥤 1 Litro / 1.5 Litros / 2 Litros" y sus precios. */
-        body.preorder-mode .mobile-drink-title {
-            font-size: 0.58rem !important;
-            font-weight: 800;
-            color: #0369A1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        body.preorder-mode .mobile-drink-title { font-size: 0.58rem !important; font-weight: 800; color: #0369A1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        body.preorder-mode .mobile-drink-price { font-size: 0.54rem !important; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        body.preorder-mode .mobile-drink-price {
-            font-size: 0.54rem !important;
-            font-weight: 700;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* [AJUSTE AQUÍ - PRE-ORDEN / CANTIDAD Y NOTAS] Afecta a "Cantidad de platos:" y "Observaciones...". */
         body.preorder-mode .mobile-qty-bar {
             display: flex;
             justify-content: space-between;
@@ -1278,9 +596,7 @@
             outline: none;
         }
 
-        body.preorder-mode .mobile-notes-input:focus {
-            border-color: var(--primary);
-        }
+        body.preorder-mode .mobile-notes-input:focus { border-color: var(--primary); }
 
         body.preorder-mode .mobile-cart-item {
             display: flex;
@@ -1312,16 +628,7 @@
             z-index: 900;
         }
 
-        body.preorder-mode .mobile-sticky-inner {
-            width: 100%;
-            max-width: 100%;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 5px;
-            min-width: 0;
-        }
+        body.preorder-mode .mobile-sticky-inner { width: 100%; max-width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 5px; min-width: 0; }
 
         body.preorder-mode .mobile-receipt-card {
             background: var(--surface);
@@ -1336,7 +643,6 @@
             overflow: hidden;
         }
 
-        /* [AJUSTE AQUÍ - PRE-ORDEN / CÓDIGO GENERADO] Afecta al código de pre-orden destacado (ej. PRE-001). */
         body.preorder-mode .mobile-receipt-code {
             font-size: clamp(0.88rem, 4vw, 1.08rem);
             font-weight: 900;
@@ -1353,14 +659,8 @@
         }
 
         @media (max-width: 900px) {
-            body:not(.preorder-mode) #posInterface {
-                flex-direction: column;
-            }
-            body:not(.preorder-mode) .visual-panel,
-            body:not(.preorder-mode) .order-panel {
-                width: 100%;
-                min-width: 0;
-            }
+            body:not(.preorder-mode) #posInterface { flex-direction: column; }
+            body:not(.preorder-mode) .visual-panel, body:not(.preorder-mode) .order-panel { width: 100%; min-width: 0; }
         }
     </style>
 </head>
@@ -1547,18 +847,8 @@
     const isKitchenMode = urlParams.get('modo') === 'cocina';
 
     let mobileState = {
-        rate: 0,
-        pasta: null,
-        mixto: false,
-        singleSauce: null,
-        mixtoSauces: [],
-        cheese: false,
-        corn: false,
-        qty: 1,
-        notes: '',
-        cart: [],
-        lastReceipt: null,
-        sending: false
+        rate: 0, pasta: null, mixto: false, singleSauce: null, mixtoSauces: [],
+        cheese: false, corn: false, qty: 1, notes: '', cart: [], lastReceipt: null, sending: false
     };
 
     let socket;
@@ -1569,9 +859,7 @@
             socket.onopen = () => console.log("✅ Conectado al servidor local");
             socket.onmessage = (event) => {
                 const data = JSON.parse(event.data);
-                if (!isMobile && !isPreOrderMode && data.type === 'NEW_ORDER') {
-                    pendingOrdersQueue.push(data.order);
-                }
+                if (!isMobile && !isPreOrderMode && data.type === 'NEW_ORDER') pendingOrdersQueue.push(data.order);
             };
         } catch (e) { console.log("Modo local: Sin WebSocket"); }
     }
@@ -1583,20 +871,14 @@
             localStorage.setItem(STORAGE_PRICES_KEY, JSON.stringify(pricesUSD));
             const payload = {
                 action: 'syncConfig',
-                config: {
-                    rate: getRate(),
-                    pricesUSD: pricesUSD,
-                    updatedAt: new Date().toISOString()
-                }
+                config: { rate: getRate(), pricesUSD: pricesUSD, updatedAt: new Date().toISOString() }
             };
             await fetch(APPS_SCRIPT_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             });
-        } catch (e) {
-            console.warn('No se pudo sincronizar precios/tasa con Apps Script:', e);
-        }
+        } catch (e) { console.warn('No se pudo sincronizar precios/tasa con Apps Script:', e); }
     }
 
     function openHandleDb() {
@@ -1650,23 +932,14 @@
             const stored = await loadDirectoryHandleFromDb();
             if (stored) {
                 const granted = await ensureFolderPermission(stored);
-                if (granted) {
-                    activeDirectoryHandle = granted;
-                    return granted;
-                }
+                if (granted) { activeDirectoryHandle = granted; return granted; }
             }
         }
         try {
             const picked = await window.showDirectoryPicker({ mode: 'readwrite' });
             const granted = await ensureFolderPermission(picked);
-            if (granted) {
-                activeDirectoryHandle = granted;
-                await saveDirectoryHandleToDb(granted);
-                return granted;
-            }
-        } catch (e) {
-            return null;
-        }
+            if (granted) { activeDirectoryHandle = granted; await saveDirectoryHandleToDb(granted); return granted; }
+        } catch (e) { return null; }
         return null;
     }
 
@@ -1765,9 +1038,7 @@
                     if (parsedPrices && parsedPrices.sauces) pricesUSD = parsedPrices;
                 }
             }
-        } catch (err) {
-            console.warn('Usando precios en caché:', err);
-        }
+        } catch (err) { console.warn('Usando precios en caché:', err); }
 
         try {
             const savedReceipt = JSON.parse(localStorage.getItem(STORAGE_LAST_PREORDER_KEY) || 'null');
@@ -1801,47 +1072,20 @@
         return sauceCost + mixtoCost + cheeseCost + cornCost;
     }
 
-    function mobileSelectPasta(pastaName) {
-        mobileState.pasta = mobileState.pasta === pastaName ? null : pastaName;
-        renderMobilePreOrderScreen();
-    }
-
-    function mobileToggleMixto() {
-        mobileState.mixto = !mobileState.mixto;
-        mobileState.singleSauce = null;
-        mobileState.mixtoSauces = [];
-        renderMobilePreOrderScreen();
-    }
+    function mobileSelectPasta(pastaName) { mobileState.pasta = mobileState.pasta === pastaName ? null : pastaName; renderMobilePreOrderScreen(); }
+    function mobileToggleMixto() { mobileState.mixto = !mobileState.mixto; mobileState.singleSauce = null; mobileState.mixtoSauces = []; renderMobilePreOrderScreen(); }
 
     function mobileSelectSauce(sauceName) {
         if (mobileState.mixto) {
-            if (mobileState.mixtoSauces.includes(sauceName)) {
-                mobileState.mixtoSauces = mobileState.mixtoSauces.filter(s => s !== sauceName);
-            } else {
-                mobileState.mixtoSauces.push(sauceName);
-            }
-        } else {
-            mobileState.singleSauce = mobileState.singleSauce === sauceName ? null : sauceName;
-        }
+            if (mobileState.mixtoSauces.includes(sauceName)) mobileState.mixtoSauces = mobileState.mixtoSauces.filter(s => s !== sauceName);
+            else mobileState.mixtoSauces.push(sauceName);
+        } else mobileState.singleSauce = mobileState.singleSauce === sauceName ? null : sauceName;
         renderMobilePreOrderScreen();
     }
 
-    function mobileToggleCheese() {
-        mobileState.cheese = !mobileState.cheese;
-        renderMobilePreOrderScreen();
-    }
-
-    function mobileToggleCorn() {
-        mobileState.corn = !mobileState.corn;
-        renderMobilePreOrderScreen();
-    }
-
-    function mobileChangeQty(delta) {
-        if (mobileState.qty + delta >= 1) {
-            mobileState.qty += delta;
-            renderMobilePreOrderScreen();
-        }
-    }
+    function mobileToggleCheese() { mobileState.cheese = !mobileState.cheese; renderMobilePreOrderScreen(); }
+    function mobileToggleCorn() { mobileState.corn = !mobileState.corn; renderMobilePreOrderScreen(); }
+    function mobileChangeQty(delta) { if (mobileState.qty + delta >= 1) { mobileState.qty += delta; renderMobilePreOrderScreen(); } }
 
     function mobileAddPastaToCart() {
         if (!mobileState.pasta) return alert('Por favor elige primero un tipo de pasta.');
@@ -1853,59 +1097,30 @@
         const notesVal = notesInput ? notesInput.value.trim() : mobileState.notes;
 
         mobileState.cart.push({
-            id: Date.now() + Math.random(),
-            type: 'pasta',
-            pasta: mobileState.pasta,
+            id: Date.now() + Math.random(), type: 'pasta', pasta: mobileState.pasta,
             mode: mobileState.mixto ? 'mixto' : 'single',
             sauce: mobileState.mixto ? null : mobileState.singleSauce,
             mixtoList: mobileState.mixto ? [...mobileState.mixtoSauces] : [],
-            cheese: mobileState.cheese,
-            corn: mobileState.corn,
-            qty: mobileState.qty,
-            notes: notesVal,
-            priceUSD: Number((unitUSD * mobileState.qty).toFixed(2))
+            cheese: mobileState.cheese, corn: mobileState.corn, qty: mobileState.qty,
+            notes: notesVal, priceUSD: Number((unitUSD * mobileState.qty).toFixed(2))
         });
 
-        mobileState.pasta = null;
-        mobileState.singleSauce = null;
-        mobileState.mixtoSauces = [];
-        mobileState.mixto = false;
-        mobileState.cheese = false;
-        mobileState.corn = false;
-        mobileState.qty = 1;
-        mobileState.notes = '';
+        mobileState.pasta = null; mobileState.singleSauce = null; mobileState.mixtoSauces = [];
+        mobileState.mixto = false; mobileState.cheese = false; mobileState.corn = false;
+        mobileState.qty = 1; mobileState.notes = '';
         renderMobilePreOrderScreen();
     }
 
     function mobileAddDrinkToCart(drinkName) {
         const unitPrice = Number((pricesUSD.drinks && pricesUSD.drinks[drinkName]) || 0);
         const existing = mobileState.cart.find(it => it.type === 'drink' && it.drink === drinkName);
-        if (existing) {
-            existing.qty += 1;
-            existing.priceUSD = Number((unitPrice * existing.qty).toFixed(2));
-        } else {
-            mobileState.cart.push({
-                id: Date.now() + Math.random(),
-                type: 'drink',
-                drink: drinkName,
-                qty: 1,
-                notes: '',
-                priceUSD: Number(unitPrice.toFixed(2))
-            });
-        }
+        if (existing) { existing.qty += 1; existing.priceUSD = Number((unitPrice * existing.qty).toFixed(2)); }
+        else mobileState.cart.push({ id: Date.now() + Math.random(), type: 'drink', drink: drinkName, qty: 1, notes: '', priceUSD: Number(unitPrice.toFixed(2)) });
         renderMobilePreOrderScreen();
     }
 
-    function mobileRemoveCartItem(index) {
-        mobileState.cart.splice(index, 1);
-        renderMobilePreOrderScreen();
-    }
-
-    function mobileStartNewPreOrder() {
-        mobileState.lastReceipt = null;
-        localStorage.removeItem(STORAGE_LAST_PREORDER_KEY);
-        renderMobilePreOrderScreen();
-    }
+    function mobileRemoveCartItem(index) { mobileState.cart.splice(index, 1); renderMobilePreOrderScreen(); }
+    function mobileStartNewPreOrder() { mobileState.lastReceipt = null; localStorage.removeItem(STORAGE_LAST_PREORDER_KEY); renderMobilePreOrderScreen(); }
 
     function openMobileConfirmModal() {
         if (mobileState.cart.length === 0) return alert('Agrega al menos un plato o bebida a tu pre-orden.');
@@ -1918,21 +1133,12 @@
                 <span>Total estimado:</span>
                 <strong>${mobileState.rate > 0 ? `Bs. ${totalBS.toFixed(2)} · ` : ''}$ ${totalUSD.toFixed(2)}</strong>
             </div>
-            <div class="admin-form-group">
-                <label for="mobileClientNameInput">Tu Nombre (obligatorio)</label>
-                <input type="text" id="mobileClientNameInput" placeholder="Ej: Carlos Pérez" autocomplete="name">
-            </div>
-            <div class="admin-form-group">
-                <label for="mobileClientPhoneInput">Teléfono (opcional)</label>
-                <input type="tel" id="mobileClientPhoneInput" placeholder="Ej: 0414-0000000" autocomplete="tel">
-            </div>
+            <div class="admin-form-group"><label for="mobileClientNameInput">Tu Nombre (obligatorio)</label><input type="text" id="mobileClientNameInput" placeholder="Ej: Carlos Pérez" autocomplete="name"></div>
+            <div class="admin-form-group"><label for="mobileClientPhoneInput">Teléfono (opcional)</label><input type="tel" id="mobileClientPhoneInput" placeholder="Ej: 0414-0000000" autocomplete="tel"></div>
             <button type="button" class="btn-pay" id="btnSubmitMobilePreOrder" style="margin:0;" onclick="submitMobilePreOrder()">✅ Generar mi Código de Pre-Orden</button>
         `;
         document.getElementById('cashModal').classList.add('open');
-        setTimeout(() => {
-            const inp = document.getElementById('mobileClientNameInput');
-            if (inp) inp.focus();
-        }, 100);
+        setTimeout(() => { const inp = document.getElementById('mobileClientNameInput'); if (inp) inp.focus(); }, 100);
     }
 
     async function submitMobilePreOrder() {
@@ -1941,7 +1147,6 @@
         const phoneEl = document.getElementById('mobileClientPhoneInput');
         const clientName = nameEl ? nameEl.value.trim() : '';
         const clientPhone = phoneEl ? phoneEl.value.trim() : '';
-
         if (clientName.length < 2) return alert('Por favor escribe tu nombre para identificarte en caja.');
 
         const totalUSD = Number(mobileState.cart.reduce((acc, it) => acc + Number(it.priceUSD || 0), 0).toFixed(2));
@@ -1955,21 +1160,11 @@
 
         try {
             const payload = {
-                action: 'createPreOrder',
-                fecha: now.toLocaleString('es-VE'),
-                dateKey: getDateKey(now),
-                cliente: clientName,
-                telefono: clientPhone,
-                items: mobileState.cart,
-                totalUSD,
-                totalBS,
-                tasa: rate
+                action: 'createPreOrder', fecha: now.toLocaleString('es-VE'), dateKey: getDateKey(now),
+                cliente: clientName, telefono: clientPhone, items: mobileState.cart, totalUSD, totalBS, tasa: rate
             };
-
             const res = await fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload)
             });
             const result = await res.json();
             if (!result || !result.ok || !result.preorder) throw new Error((result && result.error) || 'No se pudo registrar la pre-orden');
@@ -1983,18 +1178,12 @@
         } catch (err) {
             alert('Error al enviar la pre-orden: ' + err.message);
             if (btn) { btn.disabled = false; btn.innerText = '✅ Generar mi Código de Pre-Orden'; }
-        } finally {
-            mobileState.sending = false;
-        }
+        } finally { mobileState.sending = false; }
     }
 
     function renderMobilePreOrderScreen() {
         let root = document.getElementById('mobilePreOrderRoot');
-        if (!root) {
-            root = document.createElement('div');
-            root.id = 'mobilePreOrderRoot';
-            document.body.prepend(root);
-        }
+        if (!root) { root = document.createElement('div'); root.id = 'mobilePreOrderRoot'; document.body.prepend(root); }
 
         const notesEl = document.getElementById('mobileNotesInput');
         if (notesEl) mobileState.notes = notesEl.value;
@@ -2005,8 +1194,7 @@
         const mixtoPrice = Number(pricesUSD.mixto || 0);
 
         const canAddPasta = Boolean(
-            mobileState.pasta &&
-            ((!mobileState.mixto && mobileState.singleSauce) || (mobileState.mixto && mobileState.mixtoSauces.length >= 2))
+            mobileState.pasta && ((!mobileState.mixto && mobileState.singleSauce) || (mobileState.mixto && mobileState.mixtoSauces.length >= 2))
         );
 
         const cartTotalUSD = mobileState.cart.reduce((acc, it) => acc + Number(it.priceUSD || 0), 0);
@@ -2017,30 +1205,15 @@
                 <div style="font-size:0.64rem;font-weight:800;color:var(--success);text-transform:uppercase;">Código de pre-orden</div>
                 <div style="font-size:0.72rem;margin-top:2px;word-break:break-word;">Cliente: <strong>${mobileState.lastReceipt.cliente}</strong></div>
                 <div class="mobile-receipt-code">${mobileState.lastReceipt.codigo}</div>
-                <div style="font-size:0.64rem;color:#374151;line-height:1.25;">
-                    Indica este código y tu nombre al llegar a caja para verificar y autorizar tu pedido.
-                </div>
-                <div style="margin-top:5px;font-weight:800;color:var(--primary);font-size:0.72rem;word-break:break-word;">
-                    Total: ${mobileState.lastReceipt.totalBS > 0 ? `Bs. ${Number(mobileState.lastReceipt.totalBS).toFixed(2)} · ` : ''}$ ${Number(mobileState.lastReceipt.totalUSD || 0).toFixed(2)}
-                </div>
+                <div style="font-size:0.64rem;color:#374151;line-height:1.25;">Indica este código y tu nombre al llegar a caja para verificar y autorizar tu pedido.</div>
+                <div style="margin-top:5px;font-weight:800;color:var(--primary);font-size:0.72rem;word-break:break-word;">Total: ${mobileState.lastReceipt.totalBS > 0 ? `Bs. ${Number(mobileState.lastReceipt.totalBS).toFixed(2)} · ` : ''}$ ${Number(mobileState.lastReceipt.totalUSD || 0).toFixed(2)}</div>
                 <button type="button" class="btn-management" style="margin-top:6px;padding:5px 7px;font-size:0.68rem;" onclick="mobileStartNewPreOrder()">Hacer otra pre-orden</button>
             </div>
         ` : '';
 
         const pastasHtml = PASTA_CATALOG.map(p => {
             const isSel = mobileState.pasta === p.name;
-            return `
-                <div class="mobile-food-card ${isSel ? 'selected' : ''}" onclick="mobileSelectPasta('${p.name}')">
-                    <div class="mobile-food-img-wrap">
-                        <img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0.2'">
-                        <span class="mobile-food-tag">${p.typeLabel}</span>
-                        <span class="mobile-food-check">✓</span>
-                    </div>
-                    <div class="mobile-food-info">
-                        <div class="mobile-food-name">${p.name}</div>
-                    </div>
-                </div>
-            `;
+            return `<div class="mobile-food-card ${isSel ? 'selected' : ''}" onclick="mobileSelectPasta('${p.name}')"><div class="mobile-food-img-wrap"><img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0.2'"><span class="mobile-food-tag">${p.typeLabel}</span><span class="mobile-food-check">✓</span></div><div class="mobile-food-info"><div class="mobile-food-name">${p.name}</div></div></div>`;
         }).join('');
 
         const saucesHtml = SAUCE_CATALOG.map((s, idx) => {
@@ -2048,30 +1221,12 @@
             const sPrice = Number((pricesUSD.sauces && pricesUSD.sauces[s.name]) || 0);
             const spanStyle = idx === SAUCE_CATALOG.length - 1 ? 'style="grid-column: span 2;"' : '';
             const wrapStyle = idx === SAUCE_CATALOG.length - 1 ? 'style="height: 34px;"' : '';
-            return `
-                <div class="mobile-food-card ${isSel ? 'selected' : ''}" ${spanStyle} onclick="mobileSelectSauce('${s.name}')">
-                    <div class="mobile-food-img-wrap" ${wrapStyle}>
-                        <img src="${s.img}" alt="${s.label}" onerror="this.style.opacity='0.2'">
-                        <span class="mobile-food-tag">Salsa ${s.tone}</span>
-                        <span class="mobile-food-check">✓</span>
-                    </div>
-                    <div class="mobile-food-info">
-                        <div class="mobile-food-name">${s.label}</div>
-                        <div class="mobile-food-price">${formatMobilePricePair(sPrice)}</div>
-                    </div>
-                </div>
-            `;
+            return `<div class="mobile-food-card ${isSel ? 'selected' : ''}" ${spanStyle} onclick="mobileSelectSauce('${s.name}')"><div class="mobile-food-img-wrap" ${wrapStyle}><img src="${s.img}" alt="${s.label}" onerror="this.style.opacity='0.2'"><span class="mobile-food-tag">Salsa ${s.tone}</span><span class="mobile-food-check">✓</span></div><div class="mobile-food-info"><div class="mobile-food-name">${s.label}</div><div class="mobile-food-price">${formatMobilePricePair(sPrice)}</div></div></div>`;
         }).join('');
 
         const drinksHtml = DRINK_CATALOG.map(d => {
             const dPrice = Number((pricesUSD.drinks && pricesUSD.drinks[d.name]) || 0);
-            return `
-                <div class="mobile-drink-btn" onclick="mobileAddDrinkToCart('${d.name}')">
-                    <div class="mobile-drink-title">🥤 ${d.label}</div>
-                    <div class="mobile-drink-price">${mobileState.rate > 0 ? `Bs. ${(dPrice * mobileState.rate).toFixed(2)}` : `$ ${dPrice.toFixed(2)}`}</div>
-                    <div style="font-size:0.54rem;color:#6B7280;">${mobileState.rate > 0 ? `$ ${dPrice.toFixed(2)}` : '+ Agregar'}</div>
-                </div>
-            `;
+            return `<div class="mobile-drink-btn" onclick="mobileAddDrinkToCart('${d.name}')"><div class="mobile-drink-title">🥤 ${d.label}</div><div class="mobile-drink-price">${mobileState.rate > 0 ? `Bs. ${(dPrice * mobileState.rate).toFixed(2)}` : `$ ${dPrice.toFixed(2)}`}</div><div style="font-size:0.54rem;color:#6B7280;">${mobileState.rate > 0 ? `$ ${dPrice.toFixed(2)}` : '+ Agregar'}</div></div>`;
         }).join('');
 
         const cartHtml = mobileState.cart.length === 0
@@ -2081,110 +1236,37 @@
                 const title = it.type === 'drink'
                     ? `🥤 ${it.qty}x ${it.drink}`
                     : `🍝 ${it.qty}x ${it.pasta} (${it.mode === 'mixto' ? `Mixto: ${it.mixtoList.join(' + ')}` : it.sauce})${it.cheese ? ' + Queso' : ''}${it.corn ? ' + Maíz' : ''}`;
-                return `
-                    <div class="mobile-cart-item">
-                        <div style="min-width:0;flex:1;">
-                            <div style="font-weight:800;font-size:0.66rem;word-break:break-word;">${title}</div>
-                            ${it.notes ? `<div style="font-size:0.6rem;color:#B45309;margin-top:1px;word-break:break-word;">Nota: ${it.notes}</div>` : ''}
-                            <div style="font-size:0.62rem;font-weight:700;color:var(--primary);margin-top:1px;">
-                                ${mobileState.rate > 0 ? `Bs. ${itBs.toFixed(2)} · ` : ''}$ ${Number(it.priceUSD || 0).toFixed(2)}
-                            </div>
-                        </div>
-                        <button type="button" class="btn-void-order" style="padding:2px 5px;font-size:0.6rem;flex-shrink:0;" onclick="mobileRemoveCartItem(${idx})">✕</button>
-                    </div>
-                `;
+                return `<div class="mobile-cart-item"><div style="min-width:0;flex:1;"><div style="font-weight:800;font-size:0.66rem;word-break:break-word;">${title}</div>${it.notes ? `<div style="font-size:0.6rem;color:#B45309;margin-top:1px;word-break:break-word;">Nota: ${it.notes}</div>` : ''}<div style="font-size:0.62rem;font-weight:700;color:var(--primary);margin-top:1px;">${mobileState.rate > 0 ? `Bs. ${itBs.toFixed(2)} · ` : ''}$ ${Number(it.priceUSD || 0).toFixed(2)}</div></div><button type="button" class="btn-void-order" style="padding:2px 5px;font-size:0.6rem;flex-shrink:0;" onclick="mobileRemoveCartItem(${idx})">✕</button></div>`;
             }).join('');
 
         root.innerHTML = `
             <div class="mobile-preorder-shell">
-                <div class="mobile-header-card">
-                    <div style="min-width:0;">
-                        <h1>🍝 SOLO PASTAS</h1>
-                        <div class="mobile-header-sub">Arma tu pre-orden mientras avanzas en fila</div>
-                    </div>
-                    <div class="mobile-rate-pill">${rateText}</div>
-                </div>
+                <div class="mobile-header-card"><div style="min-width:0;"><h1>🍝 SOLO PASTAS</h1><div class="mobile-header-sub">Arma tu pre-orden mientras avanzas en fila</div></div><div class="mobile-rate-pill">${rateText}</div></div>
                 ${receiptHtml}
+                <div class="mobile-step-card"><div class="mobile-step-header"><span class="mobile-step-title">1. Elige tu Pasta</span><span class="mobile-step-badge">${mobileState.pasta || '4 opciones'}</span></div><div class="mobile-visual-grid">${pastasHtml}</div></div>
                 <div class="mobile-step-card">
-                    <div class="mobile-step-header">
-                        <span class="mobile-step-title">1. Elige tu Pasta</span>
-                        <span class="mobile-step-badge">${mobileState.pasta || '4 opciones'}</span>
-                    </div>
-                    <div class="mobile-visual-grid">${pastasHtml}</div>
-                </div>
-                <div class="mobile-step-card">
-                    <div class="mobile-step-header">
-                        <span class="mobile-step-title">2. Elige tu Salsa</span>
-                        <span class="mobile-step-badge">${mobileState.mixto ? 'Modo Mixto (2+)' : (mobileState.singleSauce || '5 opciones')}</span>
-                    </div>
+                    <div class="mobile-step-header"><span class="mobile-step-title">2. Elige tu Salsa</span><span class="mobile-step-badge">${mobileState.mixto ? 'Modo Mixto (2+)' : (mobileState.singleSauce || '5 opciones')}</span></div>
                     <div class="mobile-visual-grid">${saucesHtml}</div>
                     <div class="mobile-extras-row">
-                        <div class="mobile-toggle-pill ${mobileState.cheese ? 'active' : ''}" onclick="mobileToggleCheese()">
-                            🧀 Extra Queso (+$${cheesePrice.toFixed(2)})
-                        </div>
-                        <div class="mobile-toggle-pill ${mobileState.corn ? 'active' : ''}" onclick="mobileToggleCorn()">
-                            🌽 Maíz (+$${cornPrice.toFixed(2)})
-                        </div>
-                        <div class="mobile-toggle-pill ${mobileState.mixto ? 'active' : ''}" onclick="mobileToggleMixto()">
-                            🎨 Mixto Salsa (+$${mixtoPrice.toFixed(2)})
-                        </div>
+                        <div class="mobile-toggle-pill ${mobileState.cheese ? 'active' : ''}" onclick="mobileToggleCheese()">🧀 Extra Queso (+$${cheesePrice.toFixed(2)})</div>
+                        <div class="mobile-toggle-pill ${mobileState.corn ? 'active' : ''}" onclick="mobileToggleCorn()">🌽 Maíz (+$${cornPrice.toFixed(2)})</div>
+                        <div class="mobile-toggle-pill ${mobileState.mixto ? 'active' : ''}" onclick="mobileToggleMixto()">🎨 Mixto Salsa (+$${mixtoPrice.toFixed(2)})</div>
                     </div>
-                    <div class="mobile-qty-bar">
-                        <span style="font-size:0.6rem;font-weight:700;">Cantidad de platos:</span>
-                        <div class="qty-ctrl">
-                            <button type="button" class="btn-sm" onclick="mobileChangeQty(-1)">-</button>
-                            <span style="font-weight:900;width:14px;text-align:center;font-size:0.68rem;">${mobileState.qty}</span>
-                            <button type="button" class="btn-sm" onclick="mobileChangeQty(1)">+</button>
-                        </div>
-                    </div>
+                    <div class="mobile-qty-bar"><span style="font-size:0.6rem;font-weight:700;">Cantidad de platos:</span><div class="qty-ctrl"><button type="button" class="btn-sm" onclick="mobileChangeQty(-1)">-</button><span style="font-weight:900;width:14px;text-align:center;font-size:0.68rem;">${mobileState.qty}</span><button type="button" class="btn-sm" onclick="mobileChangeQty(1)">+</button></div></div>
                     <input type="text" id="mobileNotesInput" class="mobile-notes-input" placeholder="Observaciones (ej: sin queso, poca salsa)..." value="${mobileState.notes.replace(/"/g, '&quot;')}">
-                    <button type="button" class="btn-add-main" style="margin-top:4px;padding:5px;font-size:0.68rem;" ${canAddPasta ? '' : 'disabled'} onclick="mobileAddPastaToCart()">
-                        AGREGAR
-                    </button>
+                    <button type="button" class="btn-add-main" style="margin-top:4px;padding:5px;font-size:0.68rem;" ${canAddPasta ? '' : 'disabled'} onclick="mobileAddPastaToCart()">AGREGAR</button>
                 </div>
-                <div class="mobile-step-card">
-                    <div class="mobile-step-header">
-                        <span class="mobile-step-title">3. Bebidas (opcional)</span>
-                        <span class="mobile-step-badge">Toque rápido</span>
-                    </div>
-                    <div class="mobile-drinks-grid">${drinksHtml}</div>
-                </div>
-                <div class="mobile-step-card">
-                    <div class="mobile-step-header">
-                        <span class="mobile-step-title">Código de pre-orden</span>
-                        <span class="mobile-step-badge">${mobileState.rate > 0 ? `Bs. ${cartTotalBS.toFixed(2)}` : `$ ${cartTotalUSD.toFixed(2)}`}</span>
-                    </div>
-                    ${cartHtml}
-                </div>
+                <div class="mobile-step-card"><div class="mobile-step-header"><span class="mobile-step-title">3. Bebidas (opcional)</span><span class="mobile-step-badge">Toque rápido</span></div><div class="mobile-drinks-grid">${drinksHtml}</div></div>
+                <div class="mobile-step-card"><div class="mobile-step-header"><span class="mobile-step-title">Código de pre-orden</span><span class="mobile-step-badge">${mobileState.rate > 0 ? `Bs. ${cartTotalBS.toFixed(2)}` : `$ ${cartTotalUSD.toFixed(2)}`}</span></div>${cartHtml}</div>
             </div>
-            <div class="mobile-sticky-bar">
-                <div class="mobile-sticky-inner">
-                    <div style="min-width:0;flex:1;">
-                        <div style="font-size:0.54rem;color:#64748B;font-weight:700;">Total Pre-Orden</div>
-                        <div style="font-size:0.7rem;font-weight:900;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                            ${mobileState.rate > 0 ? `Bs. ${cartTotalBS.toFixed(2)}` : `$ ${cartTotalUSD.toFixed(2)}`}
-                            ${mobileState.rate > 0 ? `<span style="font-size:0.56rem;color:#64748B;font-weight:700;"> · $${cartTotalUSD.toFixed(2)}</span>` : ''}
-                        </div>
-                    </div>
-                    <button type="button" class="btn-pay" style="width:auto;flex-shrink:0;margin:0;padding:5px 7px;font-size:0.62rem;white-space:nowrap;" ${mobileState.cart.length === 0 ? 'disabled' : ''} onclick="openMobileConfirmModal()">
-                        Enviar Pre-Orden →
-                    </button>
-                </div>
-            </div>
+            <div class="mobile-sticky-bar"><div class="mobile-sticky-inner"><div style="min-width:0;flex:1;"><div style="font-size:0.54rem;color:#64748B;font-weight:700;">Total Pre-Orden</div><div style="font-size:0.7rem;font-weight:900;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${mobileState.rate > 0 ? `Bs. ${cartTotalBS.toFixed(2)}` : `$ ${cartTotalUSD.toFixed(2)}`}${mobileState.rate > 0 ? `<span style="font-size:0.56rem;color:#64748B;font-weight:700;"> · $${cartTotalUSD.toFixed(2)}</span>` : ''}</div></div><button type="button" class="btn-pay" style="width:auto;flex-shrink:0;margin:0;padding:5px 7px;font-size:0.62rem;white-space:nowrap;" ${mobileState.cart.length === 0 ? 'disabled' : ''} onclick="openMobileConfirmModal()">Enviar Pre-Orden →</button></div></div>
         `;
     }
 
     function openPreOrdersModal() {
         document.getElementById('cashModalTitle').innerText = 'Código de pre-orden';
         document.getElementById('cashModalBody').innerHTML = `
-            <div class="admin-form-group">
-                <label for="preOrderSearchInput">Buscar por código (ej: PRE-001 o 001) o nombre</label>
-                <div style="display:flex;gap:6px;">
-                    <input type="text" id="preOrderSearchInput" placeholder="Nombre o código..." style="flex:1;" onkeydown="if(event.key==='Enter')searchPreOrdersInCash()">
-                    <button type="button" class="btn-excel-reload" style="padding:6px 12px;" onclick="searchPreOrdersInCash()">Buscar</button>
-                    <button type="button" class="status-search-clear" style="color:#111;background:#E5E7EB;border-color:#CBD5E1;" onclick="loadPendingPreOrdersInCash()">Pendientes</button>
-                </div>
-            </div>
+            <div class="admin-form-group"><label for="preOrderSearchInput">Buscar por código (ej: PRE-001 o 001) o nombre</label><div style="display:flex;gap:6px;"><input type="text" id="preOrderSearchInput" placeholder="Nombre o código..." style="flex:1;" onkeydown="if(event.key==='Enter')searchPreOrdersInCash()"><button type="button" class="btn-excel-reload" style="padding:6px 12px;" onclick="searchPreOrdersInCash()">Buscar</button><button type="button" class="status-search-clear" style="color:#111;background:#E5E7EB;border-color:#CBD5E1;" onclick="loadPendingPreOrdersInCash()">Pendientes</button></div></div>
             <div id="preOrderListContainer" style="margin-top:8px;">Cargando pre-órdenes...</div>
         `;
         document.getElementById('cashModal').classList.add('open');
@@ -2195,121 +1277,56 @@
         const box = document.getElementById('preOrderListContainer');
         if (box) box.innerHTML = `<div style="color:#6B7280;font-size:0.82rem;">Consultando pre-órdenes pendientes...</div>`;
         try {
-            const url = `${APPS_SCRIPT_URL}?action=listPending&dateKey=${encodeURIComponent(getDateKey())}&t=${Date.now()}`;
-            const res = await fetch(url);
+            const res = await fetch(`${APPS_SCRIPT_URL}?action=listPending&dateKey=${encodeURIComponent(getDateKey())}&t=${Date.now()}`);
             const data = await res.json();
             if (!data || !data.ok) throw new Error((data && data.error) || 'Error al consultar');
             renderPreOrdersCashList(data.orders || []);
-        } catch (err) {
-            if (box) box.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">No se pudieron cargar las pre-órdenes: ${err.message}</div>`;
-        }
+        } catch (err) { if (box) box.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">No se pudieron cargar las pre-órdenes: ${err.message}</div>`; }
     }
 
     async function searchPreOrdersInCash() {
         const input = document.getElementById('preOrderSearchInput');
         const q = input ? input.value.trim() : '';
         if (!q) return loadPendingPreOrdersInCash();
-
         const box = document.getElementById('preOrderListContainer');
         if (box) box.innerHTML = `<div style="color:#6B7280;font-size:0.82rem;">Buscando "${q}"...</div>`;
         try {
-            const url = `${APPS_SCRIPT_URL}?action=findOrder&dateKey=${encodeURIComponent(getDateKey())}&query=${encodeURIComponent(q)}&t=${Date.now()}`;
-            const res = await fetch(url);
+            const res = await fetch(`${APPS_SCRIPT_URL}?action=findOrder&dateKey=${encodeURIComponent(getDateKey())}&query=${encodeURIComponent(q)}&t=${Date.now()}`);
             const data = await res.json();
             if (!data || !data.ok) throw new Error((data && data.error) || 'Error en búsqueda');
             renderPreOrdersCashList(data.orders || []);
-        } catch (err) {
-            if (box) box.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">Error buscando pre-orden: ${err.message}</div>`;
-        }
+        } catch (err) { if (box) box.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">Error buscando pre-orden: ${err.message}</div>`; }
     }
 
     function renderPreOrdersCashList(orders) {
         const box = document.getElementById('preOrderListContainer');
         if (!box) return;
-        const visibleOrders = (orders || []).filter(po => {
-            const st = String(po.estado || 'pendiente').trim().toLowerCase();
-            return st !== 'eliminada';
-        });
-        if (visibleOrders.length === 0) {
-            box.innerHTML = `<div class="admin-result-card" style="color:#6B7280;">No hay pre-órdenes para mostrar.</div>`;
-            return;
-        }
+        const visibleOrders = (orders || []).filter(po => String(po.estado || 'pendiente').trim().toLowerCase() !== 'eliminada');
+        if (visibleOrders.length === 0) { box.innerHTML = `<div class="admin-result-card" style="color:#6B7280;">No hay pre-órdenes para mostrar.</div>`; return; }
 
         box.innerHTML = visibleOrders.map((po, idx) => {
             window.__preOrdersCache = window.__preOrdersCache || [];
             window.__preOrdersCache[idx] = po;
             const itemsText = formatOrderItemsSummary(po.items || []);
             const isPending = (po.estado || 'pendiente') === 'pendiente';
-            const statusColor = isPending ? '#B45309' : '#15803D';
-
-            return `
-                <div class="admin-result-card" style="margin-top:8px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                        <div>
-                            <strong style="color:var(--primary);font-size:0.95rem;">${po.codigo}</strong> · <strong>${po.cliente}</strong>
-                            ${po.telefono ? `<span style="color:#6B7280;">(${po.telefono})</span>` : ''}
-                        </div>
-                        <span style="font-size:0.72rem;font-weight:800;color:${statusColor};text-transform:uppercase;">${po.estado || 'pendiente'}</span>
-                    </div>
-                    <div style="font-size:0.78rem;color:#374151;margin:6px 0;">${itemsText || 'Sin ítems'}</div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
-                        <div style="font-weight:800;font-size:0.82rem;">
-                            Bs. ${Number(po.totalBS || 0).toFixed(2)} · $ ${Number(po.totalUSD || 0).toFixed(2)}
-                        </div>
-                        <div style="display:flex;gap:6px;">
-                            ${isPending
-                                ? `<button type="button" class="btn-add-main" style="width:auto;padding:5px 10px;font-size:0.75rem;" onclick="loadPreOrderIntoCash(${idx})">Cargar en Caja</button>`
-                                : `<span style="font-size:0.74rem;color:#6B7280;font-weight:700;">Ya procesada</span>`}
-                        </div>
-                    </div>
-                </div>
-            `;
+            return `<div class="admin-result-card" style="margin-top:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong style="color:var(--primary);font-size:0.95rem;">${po.codigo}</strong> · <strong>${po.cliente}</strong>${po.telefono ? `<span style="color:#6B7280;">(${po.telefono})</span>` : ''}</div><span style="font-size:0.72rem;font-weight:800;color:${isPending ? '#B45309' : '#15803D'};text-transform:uppercase;">${po.estado || 'pendiente'}</span></div><div style="font-size:0.78rem;color:#374151;margin:6px 0;">${itemsText || 'Sin ítems'}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;"><div style="font-weight:800;font-size:0.82rem;">Bs. ${Number(po.totalBS || 0).toFixed(2)} · $ ${Number(po.totalUSD || 0).toFixed(2)}</div><div style="display:flex;gap:6px;">${isPending ? `<button type="button" class="btn-add-main" style="width:auto;padding:5px 10px;font-size:0.75rem;" onclick="loadPreOrderIntoCash(${idx})">Cargar en Caja</button>` : `<span style="font-size:0.74rem;color:#6B7280;font-weight:700;">Ya procesada</span>`}</div></div></div>`;
         }).join('');
     }
 
     async function loadPreOrderIntoCash(cacheIndex) {
         const po = (window.__preOrdersCache || [])[cacheIndex];
         if (!po) return;
-
-        if (currentOrder.length > 0 && !confirm(`Ya tienes ítems en la orden actual de caja. ¿Reemplazarlos con la pre-orden ${po.codigo}?`)) {
-            return;
-        }
-
-        if (Number(po.tasa) > 0 && getRate() <= 0) {
-            document.getElementById('exchangeRate').value = Number(po.tasa);
-            saveRateToStorage();
-        }
-
+        if (currentOrder.length > 0 && !confirm(`Ya tienes ítems en la orden actual de caja. ¿Reemplazarlos con la pre-orden ${po.codigo}?`)) return;
+        if (Number(po.tasa) > 0 && getRate() <= 0) { document.getElementById('exchangeRate').value = Number(po.tasa); saveRateToStorage(); }
         document.getElementById('clientName').value = po.cliente || '';
         document.getElementById('clientPhone').value = po.telefono || '';
-
-        currentOrder = (po.items || []).map((it, i) => ({
-            ...it,
-            id: it.id || (Date.now() + i),
-            priceUSD: Number(it.priceUSD || 0),
-            qty: Number(it.qty || 1)
-        }));
-
+        currentOrder = (po.items || []).map((it, i) => ({ ...it, id: it.id || (Date.now() + i), priceUSD: Number(it.priceUSD || 0), qty: Number(it.qty || 1) }));
         activePreOrderRef = { id: po.id, codigo: po.codigo };
         if (window.__preOrdersCache) window.__preOrdersCache.splice(cacheIndex, 1);
-
         try {
-            await fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                    action: 'updateStatus',
-                    id: po.id,
-                    estado: 'eliminada',
-                    ordenCajaId: ''
-                })
-            });
-        } catch (e) {
-            console.warn('No se pudo actualizar estado de pre-orden al cargar:', e);
-        }
-
-        recalcAll();
-        closeCashModal();
+            await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'updateStatus', id: po.id, estado: 'eliminada', ordenCajaId: '' }) });
+        } catch (e) { console.warn('No se pudo actualizar estado de pre-orden al cargar:', e); }
+        recalcAll(); closeCashModal();
         alert(`Pre-orden ${po.codigo} de ${po.cliente} cargada en caja. Puedes agregar o quitar ítems antes de cobrar.`);
     }
 
@@ -2318,19 +1335,8 @@
         const ref = { ...activePreOrderRef };
         activePreOrderRef = null;
         try {
-            await fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                    action: 'updateStatus',
-                    id: ref.id,
-                    estado: 'autorizada',
-                    ordenCajaId: ordenCajaId || ''
-                })
-            });
-        } catch (e) {
-            console.warn('No se pudo actualizar estado de pre-orden en la nube:', e);
-        }
+            await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'updateStatus', id: ref.id, estado: 'autorizada', ordenCajaId: ordenCajaId || '' }) });
+        } catch (e) { console.warn('No se pudo actualizar estado de pre-orden en la nube:', e); }
     }
 
     function isOrderVoid(record) { return record && record.status === 'void'; }
@@ -2351,11 +1357,7 @@
         const totalBS = Number(record.totalBS || 0);
         const totalUSD = Number(record.totalUSD || 0);
         if (record.paymentBreakdown && Array.isArray(record.paymentBreakdown.parts) && record.paymentBreakdown.parts.length === 2) {
-            return record.paymentBreakdown.parts.map(p => ({
-                method: normalizePaymentMethod(p.method),
-                bs: Number(p.bs || 0),
-                usd: Number(p.usd || 0)
-            }));
+            return record.paymentBreakdown.parts.map(p => ({ method: normalizePaymentMethod(p.method), bs: Number(p.bs || 0), usd: Number(p.usd || 0) }));
         }
         return [{ method: normalizePaymentMethod(record.paymentMethod), bs: totalBS, usd: totalUSD }];
     }
@@ -2440,9 +1442,7 @@
     }
     function toggleMixtoMode() {
         state.mode = state.mode === 'single' ? 'mixto' : 'single';
-        const btn = document.getElementById('mixtoBtn');
-        const singleSec = document.getElementById('singleSauceSection');
-        const mixtoSec = document.getElementById('mixtoSection');
+        const btn = document.getElementById('mixtoBtn'); const singleSec = document.getElementById('singleSauceSection'); const mixtoSec = document.getElementById('mixtoSection');
         if (state.mode === 'mixto') {
             btn.classList.add('active'); singleSec.style.opacity = '0.3'; singleSec.style.pointerEvents = 'none';
             mixtoSec.style.display = 'block'; state.singleSauce = null; state.sauceImg = null;
@@ -2457,10 +1457,8 @@
     function toggleMixtoSauce(el, name, img) {
         if (state.mode !== 'mixto') return;
         el.classList.toggle('selected');
-        if (state.mixtoSauces.includes(name)) {
-            state.mixtoSauces = state.mixtoSauces.filter(s => s !== name);
-            state.mixtoImgs = state.mixtoImgs.filter(i => i !== img);
-        } else { state.mixtoSauces.push(name); state.mixtoImgs.push(img); }
+        if (state.mixtoSauces.includes(name)) { state.mixtoSauces = state.mixtoSauces.filter(s => s !== name); state.mixtoImgs = state.mixtoImgs.filter(i => i !== img); }
+        else { state.mixtoSauces.push(name); state.mixtoImgs.push(img); }
         updateVisuals(); validateAndCalc();
     }
     function toggleExtra(t) {
@@ -2470,30 +1468,19 @@
     function changeQty(d) { if(state.qty+d>0){ state.qty+=d; document.getElementById('qtyDisplay').innerText=state.qty; validateAndCalc(); } }
 
     function updateVisuals() {
-        const pastaImgEl = document.getElementById('pastaImg');
-        const pastaLbl = document.getElementById('pastaLabel');
+        const pastaImgEl = document.getElementById('pastaImg'); const pastaLbl = document.getElementById('pastaLabel');
         if (!pastaImgEl || !pastaLbl) return;
         if (state.pastaImg) { pastaImgEl.src = state.pastaImg; pastaImgEl.style.display = 'block'; pastaLbl.innerText = state.pasta; }
         else { pastaImgEl.src = ''; pastaImgEl.style.display = 'none'; pastaLbl.innerText = 'Pasta'; }
 
-        const sauceCont = document.getElementById('sauceContainer');
-        const sauceContent = document.getElementById('sauceContent');
-        const sauceLbl = document.getElementById('sauceLabel');
+        const sauceCont = document.getElementById('sauceContainer'); const sauceContent = document.getElementById('sauceContent'); const sauceLbl = document.getElementById('sauceLabel');
         sauceContent.innerHTML = '';
         if (state.mode === 'single' && state.sauceImg) {
-            sauceCont.style.opacity = '1';
-            sauceContent.innerHTML = `<img src="${state.sauceImg}" class="single-img" onerror="this.style.display='none'">`;
-            sauceLbl.innerText = state.singleSauce;
+            sauceCont.style.opacity = '1'; sauceContent.innerHTML = `<img src="${state.sauceImg}" class="single-img" onerror="this.style.display='none'">`; sauceLbl.innerText = state.singleSauce;
         } else if (state.mode === 'mixto' && state.mixtoImgs.length > 0) {
-            sauceCont.style.opacity = '1';
-            const count = state.mixtoImgs.length;
-            let cols = count >= 5 ? 3 : (count >= 2 ? 2 : 1);
-            const gridDiv = document.createElement('div');
-            gridDiv.className = 'mixto-grid'; gridDiv.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-            state.mixtoImgs.forEach(imgSrc => {
-                const img = document.createElement('img'); img.src = imgSrc; img.className = 'mixto-img';
-                img.onerror = function() { this.style.display='none'; }; gridDiv.appendChild(img);
-            });
+            sauceCont.style.opacity = '1'; const count = state.mixtoImgs.length; let cols = count >= 5 ? 3 : (count >= 2 ? 2 : 1);
+            const gridDiv = document.createElement('div'); gridDiv.className = 'mixto-grid'; gridDiv.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            state.mixtoImgs.forEach(imgSrc => { const img = document.createElement('img'); img.src = imgSrc; img.className = 'mixto-img'; img.onerror = function() { this.style.display='none'; }; gridDiv.appendChild(img); });
             sauceContent.appendChild(gridDiv); sauceLbl.innerText = `MIXTO (${count})`;
         } else { sauceCont.style.opacity = '0.3'; sauceLbl.innerText = 'Salsa'; }
     }
@@ -2508,40 +1495,25 @@
         btn.classList.add('drink-flash'); setTimeout(() => btn.classList.remove('drink-flash'), 300);
         validateAndCalc();
     }
-    function decrementPendingDrink(index) {
-        if (pendingDrinks[index].qty > 1) pendingDrinks[index].qty -= 1;
-        else pendingDrinks.splice(index, 1);
-        validateAndCalc();
-    }
+    function decrementPendingDrink(index) { if (pendingDrinks[index].qty > 1) pendingDrinks[index].qty -= 1; else pendingDrinks.splice(index, 1); validateAndCalc(); }
     function removePendingDrink(index) { pendingDrinks.splice(index, 1); validateAndCalc(); }
 
     function validateAndCalc() {
-        const breakdownBox = document.getElementById('breakdownBox');
-        const subtotalEl = document.getElementById('liveSubtotal');
-        const btnAdd = document.getElementById('btnAdd');
+        const breakdownBox = document.getElementById('breakdownBox'); const subtotalEl = document.getElementById('liveSubtotal'); const btnAdd = document.getElementById('btnAdd');
         if (!breakdownBox || !subtotalEl || !btnAdd) return;
 
-        let isValid = false; const rate = getRate();
-        let sauceCost = 0, mixtoCost = 0, cheeseCost = 0, cornCost = 0;
+        let isValid = false; const rate = getRate(); let sauceCost = 0, mixtoCost = 0, cheeseCost = 0, cornCost = 0;
         if (state.pasta) {
-            if (state.mode === 'single') {
-                if (state.singleSauce && pricesUSD.sauces[state.singleSauce]) { sauceCost = pricesUSD.sauces[state.singleSauce]; isValid = true; }
-            } else if (state.mode === 'mixto') {
-                if (state.mixtoSauces.length > 0) {
-                    sauceCost = pricesUSD.sauces[state.mixtoSauces[0]] || 0;
-                    mixtoCost = pricesUSD.mixto || 0; isValid = true;
-                }
-            }
+            if (state.mode === 'single') { if (state.singleSauce && pricesUSD.sauces[state.singleSauce]) { sauceCost = pricesUSD.sauces[state.singleSauce]; isValid = true; } }
+            else if (state.mode === 'mixto') { if (state.mixtoSauces.length > 0) { sauceCost = pricesUSD.sauces[state.mixtoSauces[0]] || 0; mixtoCost = pricesUSD.mixto || 0; isValid = true; } }
             if (isValid && state.cheese) cheeseCost = pricesUSD.cheese;
             if (isValid && state.corn) cornCost = pricesUSD.corn;
         }
-        let drinkTotalUSD = 0;
-        pendingDrinks.forEach(item => drinkTotalUSD += item.priceUSD * item.qty);
+        let drinkTotalUSD = 0; pendingDrinks.forEach(item => drinkTotalUSD += item.priceUSD * item.qty);
         if (pendingDrinks.length > 0) isValid = true;
 
         const pastaTotalUSD = (sauceCost + mixtoCost + cheeseCost + cornCost) * state.qty;
-        const unitTotalUSD = pastaTotalUSD + drinkTotalUSD;
-        const unitTotalBS = unitTotalUSD * rate;
+        const unitTotalUSD = pastaTotalUSD + drinkTotalUSD; const unitTotalBS = unitTotalUSD * rate;
 
         if (isValid) {
             breakdownBox.style.display = 'block'; let html = '';
@@ -2550,14 +1522,8 @@
                 let sLabel = state.mode === 'single' ? state.singleSauce : `Mixto (${state.mixtoSauces.join('+')})`;
                 html += `<div class="breakdown-row"><span>${state.qty}x ${sLabel}</span><span>Bs.${sBS.toFixed(2)} ($${sUSD.toFixed(2)})</span></div>`;
             }
-            if (state.cheese) {
-                const cBS = cheeseCost * rate * state.qty; const cUSD = cheeseCost * state.qty;
-                html += `<div class="breakdown-row"><span>+ Extra Queso</span><span>Bs.${cBS.toFixed(2)} ($${cUSD.toFixed(2)})</span></div>`;
-            }
-            if (state.corn) {
-                const mBS = cornCost * rate * state.qty; const mUSD = cornCost * state.qty;
-                html += `<div class="breakdown-row"><span>+ Maíz</span><span>Bs.${mBS.toFixed(2)} ($${mUSD.toFixed(2)})</span></div>`;
-            }
+            if (state.cheese) { const cBS = cheeseCost * rate * state.qty; const cUSD = cheeseCost * state.qty; html += `<div class="breakdown-row"><span>+ Extra Queso</span><span>Bs.${cBS.toFixed(2)} ($${cUSD.toFixed(2)})</span></div>`; }
+            if (state.corn) { const mBS = cornCost * rate * state.qty; const mUSD = cornCost * state.qty; html += `<div class="breakdown-row"><span>+ Maíz</span><span>Bs.${mBS.toFixed(2)} ($${mUSD.toFixed(2)})</span></div>`; }
             pendingDrinks.forEach((item, idx) => {
                 const dUSD = item.priceUSD * item.qty; const dBS = dUSD * rate;
                 html += `<div class="breakdown-row" style="color:#2980b9;"><span>${item.qty}x ${item.drink}<span class="breakdown-drink-actions"><button type="button" class="drink-ctrl-btn" onclick="decrementPendingDrink(${idx})">-</button><button type="button" class="drink-ctrl-btn drink-ctrl-del" onclick="removePendingDrink(${idx})">✕</button></span></span><span>Bs.${dBS.toFixed(2)} ($${dUSD.toFixed(2)})</span></div>`;
@@ -2567,29 +1533,24 @@
         } else { breakdownBox.style.display = 'none'; }
 
         subtotalEl.innerHTML = `Bs. ${unitTotalBS.toFixed(2)}<span class="usd">$ ${unitTotalUSD.toFixed(2)}</span>`;
-        if (!isValid) { subtotalEl.classList.add('zero'); btnAdd.disabled = true; }
-        else { subtotalEl.classList.remove('zero'); btnAdd.disabled = false; }
+        if (!isValid) { subtotalEl.classList.add('zero'); btnAdd.disabled = true; } else { subtotalEl.classList.remove('zero'); btnAdd.disabled = false; }
     }
 
     function recalcAll() {
-        validateAndCalc();
-        const list = document.getElementById('orderList'); if(!list) return; list.innerHTML = "";
+        validateAndCalc(); const list = document.getElementById('orderList'); if(!list) return; list.innerHTML = "";
         let totalUSD = 0; const rate = getRate();
         currentOrder.forEach((item, i) => {
             const itemBS = item.priceUSD * rate; totalUSD += item.priceUSD;
             let desc = item.type === 'drink' ? `${item.qty}x ${item.drink}` : `${item.qty}x ${item.pasta}`;
             if(item.type !== 'drink') {
                 if(item.mode==='single') desc+=` (${item.sauce})`; else desc+=` (MIXTO: ${item.mixtoList.join('+')})`;
-                if(item.cheese) desc+=" +Queso";
-                if(item.corn) desc+=" +Maíz";
+                if(item.cheese) desc+=" +Queso"; if(item.corn) desc+=" +Maíz";
             }
             list.innerHTML += `<div class="order-item"><div class="delete-icon" onclick="removeItem(${i})">✕</div><strong>${desc}</strong>${item.notes?`<div style="font-size:0.7rem;color:#d35400;">⚠️ ${item.notes}</div>`:''}<div style="text-align:right;font-size:0.75rem;">Bs. ${itemBS.toFixed(2)} <br><span style="color:#777;">$ ${item.priceUSD.toFixed(2)}</span></div></div>`;
         });
         const totalBS = totalUSD * rate;
-        const tBs = document.getElementById('totalDisplayBs');
-        const tUsd = document.getElementById('totalDisplayUsd');
-        if(tBs) tBs.innerText = `Bs. ${totalBS.toFixed(2)}`;
-        if(tUsd) tUsd.innerText = `$ ${totalUSD.toFixed(2)}`;
+        const tBs = document.getElementById('totalDisplayBs'); const tUsd = document.getElementById('totalDisplayUsd');
+        if(tBs) tBs.innerText = `Bs. ${totalBS.toFixed(2)}`; if(tUsd) tUsd.innerText = `$ ${totalUSD.toFixed(2)}`;
     }
 
     function addToOrder() {
@@ -2601,20 +1562,15 @@
             let sauceCost = 0, mixtoCost = 0, cheeseCost = 0, cornCost = 0;
             if (state.mode === 'single') sauceCost = pricesUSD.sauces[state.singleSauce];
             else { sauceCost = pricesUSD.sauces[state.mixtoSauces[0]] || 0; mixtoCost = pricesUSD.mixto; }
-            if (state.cheese) cheeseCost = pricesUSD.cheese;
-            if (state.corn) cornCost = pricesUSD.corn;
+            if (state.cheese) cheeseCost = pricesUSD.cheese; if (state.corn) cornCost = pricesUSD.corn;
             currentOrder.push({
-                id: Date.now(), type: 'pasta', pasta: state.pasta, mode: state.mode,
-                sauce: state.singleSauce, mixtoList: [...state.mixtoSauces],
+                id: Date.now(), type: 'pasta', pasta: state.pasta, mode: state.mode, sauce: state.singleSauce, mixtoList: [...state.mixtoSauces],
                 cheese: state.cheese, corn: state.corn, qty: state.qty, notes: document.getElementById('notes').value,
                 priceUSD: (sauceCost + mixtoCost + cheeseCost + cornCost) * state.qty
             });
         }
-        pendingDrinks.forEach(d => {
-            currentOrder.push({ id: Date.now() + Math.random(), type: 'drink', drink: d.drink, priceUSD: d.priceUSD * d.qty, qty: d.qty, notes: '' });
-        });
-        pendingDrinks = [];
-        recalcAll(); resetForm();
+        pendingDrinks.forEach(d => { currentOrder.push({ id: Date.now() + Math.random(), type: 'drink', drink: d.drink, priceUSD: d.priceUSD * d.qty, qty: d.qty, notes: '' }); });
+        pendingDrinks = []; recalcAll(); resetForm();
     }
 
     function resetForm() {
@@ -2636,17 +1592,15 @@
         const isExon = isOrderExonerated(recordLike);
         const payLabel = isExon ? EXONERATED_PAYMENT_LABEL : (shares.length === 2 ? COMBINED_PAYMENT_LABEL : normalizePaymentMethod(paymentMethod));
         let paymentBlockHtml = `<div>Pago: ${payLabel}</div>`;
-        if (isExon) {
-            paymentBlockHtml += `<div class="ticket-extra">↳ Motivo: ${exonerationReason || '-'}</div>`;
-        } else if (shares.length === 2) {
+        if (isExon) paymentBlockHtml += `<div class="ticket-extra">↳ Motivo: ${exonerationReason || '-'}</div>`;
+        else if (shares.length === 2) {
             paymentBlockHtml += `<div class="ticket-extra">↳ ${shares[0].method}: Bs. ${shares[0].bs.toFixed(2)} ($ ${shares[0].usd.toFixed(2)})</div>`;
             paymentBlockHtml += `<div class="ticket-extra">↳ ${shares[1].method}: Bs. ${shares[1].bs.toFixed(2)} ($ ${shares[1].usd.toFixed(2)})</div>`;
         }
         let html = `<div class="ticket-center">🍝 SOLO PASTAS</div><div class="ticket-center">${orderId}</div><div style="font-size:10px;text-align:center;margin-bottom:5px;">${date}</div><div class="ticket-divider"></div><div>Cliente: ${client}</div>${paymentBlockHtml}<div>Tasa: Bs. ${rate.toFixed(2)}</div><div class="ticket-divider"></div>`;
         items.forEach(item => {
-            if (item.type === 'drink') {
-                html += `<div class="ticket-line"><span>${item.qty}x ${item.drink}</span><span>Bs.${(item.priceUSD*rate).toFixed(2)}</span></div>`;
-            } else {
+            if (item.type === 'drink') html += `<div class="ticket-line"><span>${item.qty}x ${item.drink}</span><span>Bs.${(item.priceUSD*rate).toFixed(2)}</span></div>`;
+            else {
                 const cheeseCostUSD = item.cheese ? (pricesUSD.cheese || 0) * item.qty : 0;
                 const cornCostUSD = item.corn ? (pricesUSD.corn || 0) * item.qty : 0;
                 const basePriceUSD = item.priceUSD - cheeseCostUSD - cornCostUSD;
@@ -2660,29 +1614,18 @@
             html += `<br>`;
         });
         html += `<div class="ticket-divider"></div><div class="ticket-line" style="font-weight:bold;font-size:14px;"><span>TOTAL BS</span><span>Bs. ${totalBS.toFixed(2)}</span></div><div class="ticket-line" style="font-size:11px;margin-top:2px;"><span>TOTAL USD</span><span>$ ${totalUSD.toFixed(2)}</span></div>`;
-        if (isExon) {
-            html += `<div class="ticket-line" style="font-size:11px;margin-top:2px;"><span>EXONERADA</span><span>-Bs. ${totalBS.toFixed(2)} (-$ ${totalUSD.toFixed(2)})</span></div>`;
-        }
+        if (isExon) html += `<div class="ticket-line" style="font-size:11px;margin-top:2px;"><span>EXONERADA</span><span>-Bs. ${totalBS.toFixed(2)} (-$ ${totalUSD.toFixed(2)})</span></div>`;
         html += `<div class="ticket-center" style="margin-top:15px;font-size:12px;">¡Gracias!</div>`;
         return html;
     }
 
-    function getCurrentOrderTotals() {
-        let totalUSD = 0; currentOrder.forEach(i => totalUSD += i.priceUSD);
-        const rate = getRate(); const totalBS = totalUSD * rate;
-        return { totalUSD, totalBS, rate };
-    }
+    function getCurrentOrderTotals() { let totalUSD = 0; currentOrder.forEach(i => totalUSD += i.priceUSD); const rate = getRate(); return { totalUSD, totalBS: totalUSD * rate, rate }; }
 
     function convertAmountToBsAndUsd(rawAmount, method, rate) {
         const curr = getMethodCurrency(method);
-        if (curr === 'USD') {
-            const usd = Number(rawAmount.toFixed(2));
-            const bs = Number((usd * rate).toFixed(2));
-            return { bs, usd };
-        }
+        if (curr === 'USD') { const usd = Number(rawAmount.toFixed(2)); return { bs: Number((usd * rate).toFixed(2)), usd }; }
         const bs = Number(rawAmount.toFixed(2));
-        const usd = rate > 0 ? Number((bs / rate).toFixed(2)) : 0;
-        return { bs, usd };
+        return { bs, usd: rate > 0 ? Number((bs / rate).toFixed(2)) : 0 };
     }
 
     function computeSplitPaymentState() {
@@ -2690,93 +1633,37 @@
         const m1 = normalizePaymentMethod(splitDraft.method1);
         let m2 = normalizePaymentMethod(splitDraft.method2);
         if (m2 === m1) { m2 = PAYMENT_METHODS.find(m => m !== m1) || 'Efectivo $'; splitDraft.method2 = m2; }
-
         const c1 = getMethodCurrency(m1); const c2 = getMethodCurrency(m2);
         const max1 = c1 === 'USD' ? totalUSD : totalBS; const max2 = c2 === 'USD' ? totalUSD : totalBS;
 
         let part1Bs = 0, part1Usd = 0, part2Bs = 0, part2Usd = 0, errorMsg = '';
-
         if (splitDraft.lastEdited === 2) {
             const raw2 = parseFloat(splitDraft.amount2);
-            const valid2 = !isNaN(raw2) && isFinite(raw2) && raw2 > 0;
-            if (!valid2) errorMsg = `Ingresa un monto mayor a 0 en ${m2}.`;
+            if (isNaN(raw2) || !isFinite(raw2) || raw2 <= 0) errorMsg = `Ingresa un monto mayor a 0 en ${m2}.`;
             else if (raw2 >= max2 - 0.004) errorMsg = `El monto de ${m2} debe ser menor al total (${c2 === 'USD' ? `$ ${totalUSD.toFixed(2)}` : `Bs. ${totalBS.toFixed(2)}`}).`;
-            else {
-                const conv2 = convertAmountToBsAndUsd(raw2, m2, rate);
-                part2Bs = conv2.bs; part2Usd = conv2.usd;
-                part1Bs = Number(Math.max(0, totalBS - part2Bs).toFixed(2));
-                part1Usd = Number(Math.max(0, totalUSD - part2Usd).toFixed(2));
-                splitDraft.amount1 = (c1 === 'USD' ? part1Usd : part1Bs).toFixed(2);
-            }
+            else { const conv2 = convertAmountToBsAndUsd(raw2, m2, rate); part2Bs = conv2.bs; part2Usd = conv2.usd; part1Bs = Number(Math.max(0, totalBS - part2Bs).toFixed(2)); part1Usd = Number(Math.max(0, totalUSD - part2Usd).toFixed(2)); splitDraft.amount1 = (c1 === 'USD' ? part1Usd : part1Bs).toFixed(2); }
         } else {
             const raw1 = parseFloat(splitDraft.amount1);
-            const valid1 = !isNaN(raw1) && isFinite(raw1) && raw1 > 0;
-            if (!valid1) errorMsg = `Ingresa un monto mayor a 0 en ${m1}.`;
+            if (isNaN(raw1) || !isFinite(raw1) || raw1 <= 0) errorMsg = `Ingresa un monto mayor a 0 en ${m1}.`;
             else if (raw1 >= max1 - 0.004) errorMsg = `El monto de ${m1} debe ser menor al total (${c1 === 'USD' ? `$ ${totalUSD.toFixed(2)}` : `Bs. ${totalBS.toFixed(2)}`}).`;
-            else {
-                const conv1 = convertAmountToBsAndUsd(raw1, m1, rate);
-                part1Bs = conv1.bs; part1Usd = conv1.usd;
-                part2Bs = Number(Math.max(0, totalBS - part1Bs).toFixed(2));
-                part2Usd = Number(Math.max(0, totalUSD - part1Usd).toFixed(2));
-                splitDraft.amount2 = (c2 === 'USD' ? part2Usd : part2Bs).toFixed(2);
-            }
+            else { const conv1 = convertAmountToBsAndUsd(raw1, m1, rate); part1Bs = conv1.bs; part1Usd = conv1.usd; part2Bs = Number(Math.max(0, totalBS - part1Bs).toFixed(2)); part2Usd = Number(Math.max(0, totalUSD - part1Usd).toFixed(2)); splitDraft.amount2 = (c2 === 'USD' ? part2Usd : part2Bs).toFixed(2); }
         }
 
-        return {
-            valid: !errorMsg, errorMsg, totalBS, totalUSD,
-            parts: [
-                { method: m1, currency: c1, bs: part1Bs, usd: part1Usd },
-                { method: m2, currency: c2, bs: part2Bs, usd: part2Usd }
-            ]
-        };
+        return { valid: !errorMsg, errorMsg, totalBS, totalUSD, parts: [{ method: m1, currency: c1, bs: part1Bs, usd: part1Usd }, { method: m2, currency: c2, bs: part2Bs, usd: part2Usd }] };
     }
 
     function renderSplitPaymentBoxHtml() {
         if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) {
             const { totalUSD, totalBS } = getCurrentOrderTotals();
-            return `
-                <div class="exoneration-box" id="exonerationBox">
-                    <div class="split-payment-field">
-                        <label for="exonerationReasonInput">Motivo de exoneración (obligatorio)</label>
-                        <input type="text" id="exonerationReasonInput" value="${exonerationReasonDraft.replace(/"/g, '&quot;')}" placeholder="Ej: Cortesía, Prueba, Aliado, Gerencia..." oninput="exonerationReasonDraft = this.value">
-                    </div>
-                    <div class="split-equiv-hint">Se debitará en Excel: Exonerada Bs. ${totalBS.toFixed(2)} · Exonerada $ ${totalUSD.toFixed(2)} (conservando el monto total de referencia).</div>
-                </div>
-            `;
+            return `<div class="exoneration-box" id="exonerationBox"><div class="split-payment-field"><label for="exonerationReasonInput">Motivo de exoneración (obligatorio)</label><input type="text" id="exonerationReasonInput" value="${exonerationReasonDraft.replace(/"/g, '&quot;')}" placeholder="Ej: Cortesía, Prueba, Aliado, Gerencia..." oninput="exonerationReasonDraft = this.value"></div><div class="split-equiv-hint">Se debitará en Excel: Exonerada Bs. ${totalBS.toFixed(2)} · Exonerada $ ${totalUSD.toFixed(2)} (conservando el monto total de referencia).</div></div>`;
         }
         if (selectedPaymentMethod !== COMBINED_PAYMENT_LABEL) return '';
-        const split = computeSplitPaymentState();
-        const p1 = split.parts[0]; const p2 = split.parts[1];
+        const split = computeSplitPaymentState(); const p1 = split.parts[0]; const p2 = split.parts[1];
         const sym1 = p1.currency === 'USD' ? '$' : 'Bs.'; const sym2 = p2.currency === 'USD' ? '$' : 'Bs.';
-
         return `
             <div class="split-payment-box" id="splitPaymentBox">
-                <div class="split-row-card">
-                    <div class="split-payment-field">
-                        <label for="splitMethod1">Método 1</label>
-                        <select id="splitMethod1" onchange="onSplitMethodChange(1)">
-                            ${PAYMENT_METHODS.map(m => `<option value="${m}" ${p1.method === m ? 'selected' : ''}>${m}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div class="split-payment-field">
-                        <label for="splitAmount1" id="splitLabel1">Monto 1 (${sym1})</label>
-                        <input type="number" id="splitAmount1" step="0.01" min="0" value="${splitDraft.amount1}" placeholder="0.00" oninput="onSplitAmount1Input(this.value)">
-                    </div>
-                    <div class="split-equiv-hint" id="splitEquiv1">Equivale a: Bs. ${p1.bs.toFixed(2)} · $ ${p1.usd.toFixed(2)}</div>
-                </div>
-                <div class="split-row-card">
-                    <div class="split-payment-field">
-                        <label for="splitMethod2">Método 2 (diferencia)</label>
-                        <select id="splitMethod2" onchange="onSplitMethodChange(2)">
-                            ${PAYMENT_METHODS.map(m => `<option value="${m}" ${p2.method === m ? 'selected' : ''}>${m}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div class="split-payment-field">
-                        <label for="splitAmount2" id="splitLabel2">Monto 2 (${sym2})</label>
-                        <input type="number" id="splitAmount2" step="0.01" min="0" value="${splitDraft.amount2}" placeholder="0.00" oninput="onSplitAmount2Input(this.value)">
-                    </div>
-                    <div class="split-equiv-hint" id="splitEquiv2">Equivale a: Bs. ${p2.bs.toFixed(2)} · $ ${p2.usd.toFixed(2)}</div>
-                </div>
+                <div class="split-row-card"><div class="split-payment-field"><label for="splitMethod1">Método 1</label><select id="splitMethod1" onchange="onSplitMethodChange(1)">${PAYMENT_METHODS.map(m => `<option value="${m}" ${p1.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div class="split-payment-field"><label for="splitAmount1" id="splitLabel1">Monto 1 (${sym1})</label><input type="number" id="splitAmount1" step="0.01" min="0" value="${splitDraft.amount1}" placeholder="0.00" oninput="onSplitAmount1Input(this.value)"></div><div class="split-equiv-hint" id="splitEquiv1">Equivale a: Bs. ${p1.bs.toFixed(2)} · $ ${p1.usd.toFixed(2)}</div></div>
+                <div class="split-row-card"><div class="split-payment-field"><label for="splitMethod2">Método 2 (diferencia)</label><select id="splitMethod2" onchange="onSplitMethodChange(2)">${PAYMENT_METHODS.map(m => `<option value="${m}" ${p2.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div class="split-payment-field"><label for="splitAmount2" id="splitLabel2">Monto 2 (${sym2})</label><input type="number" id="splitAmount2" step="0.01" min="0" value="${splitDraft.amount2}" placeholder="0.00" oninput="onSplitAmount2Input(this.value)"></div><div class="split-equiv-hint" id="splitEquiv2">Equivale a: Bs. ${p2.bs.toFixed(2)} · $ ${p2.usd.toFixed(2)}</div></div>
                 ${split.errorMsg ? `<div class="split-error" id="splitErrorMsg">${split.errorMsg}</div>` : ''}
             </div>
         `;
@@ -2784,65 +1671,38 @@
 
     function syncSplitBoxDomOnly() {
         const box = document.getElementById('splitPaymentBox'); if (!box) return;
-        const split = computeSplitPaymentState();
-        const p1 = split.parts[0]; const p2 = split.parts[1];
+        const split = computeSplitPaymentState(); const p1 = split.parts[0]; const p2 = split.parts[1];
         const sym1 = p1.currency === 'USD' ? '$' : 'Bs.'; const sym2 = p2.currency === 'USD' ? '$' : 'Bs.';
-
-        const m2Select = document.getElementById('splitMethod2');
-        if (m2Select && m2Select.value !== p2.method) m2Select.value = p2.method;
+        const m2Select = document.getElementById('splitMethod2'); if (m2Select && m2Select.value !== p2.method) m2Select.value = p2.method;
         const lbl1 = document.getElementById('splitLabel1'); if (lbl1) lbl1.innerText = `Monto 1 (${sym1})`;
         const lbl2 = document.getElementById('splitLabel2'); if (lbl2) lbl2.innerText = `Monto 2 (${sym2})`;
         const amt1El = document.getElementById('splitAmount1'); if (amt1El && document.activeElement !== amt1El) amt1El.value = splitDraft.amount1;
         const amt2El = document.getElementById('splitAmount2'); if (amt2El && document.activeElement !== amt2El) amt2El.value = splitDraft.amount2;
         const eq1 = document.getElementById('splitEquiv1'); if (eq1) eq1.innerText = `Equivale a: Bs. ${p1.bs.toFixed(2)} · $ ${p1.usd.toFixed(2)}`;
         const eq2 = document.getElementById('splitEquiv2'); if (eq2) eq2.innerText = `Equivale a: Bs. ${p2.bs.toFixed(2)} · $ ${p2.usd.toFixed(2)}`;
-
         let errEl = document.getElementById('splitErrorMsg');
-        if (split.errorMsg) {
-            if (!errEl) { errEl = document.createElement('div'); errEl.id = 'splitErrorMsg'; errEl.className = 'split-error'; box.appendChild(errEl); }
-            errEl.innerText = split.errorMsg;
-        } else if (errEl) errEl.remove();
+        if (split.errorMsg) { if (!errEl) { errEl = document.createElement('div'); errEl.id = 'splitErrorMsg'; errEl.className = 'split-error'; box.appendChild(errEl); } errEl.innerText = split.errorMsg; }
+        else if (errEl) errEl.remove();
     }
 
-    function onSplitAmount1Input(val) {
-        splitDraft.amount1 = val; splitDraft.lastEdited = 1;
-        if (!val || parseFloat(val) <= 0) {
-            const { totalUSD, totalBS } = getCurrentOrderTotals();
-            splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2);
-        }
-        syncSplitBoxDomOnly();
-    }
-    function onSplitAmount2Input(val) {
-        splitDraft.amount2 = val; splitDraft.lastEdited = 2;
-        if (!val || parseFloat(val) <= 0) {
-            const { totalUSD, totalBS } = getCurrentOrderTotals();
-            splitDraft.amount1 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method1)) === 'USD' ? totalUSD : totalBS).toFixed(2);
-        }
-        syncSplitBoxDomOnly();
-    }
+    function onSplitAmount1Input(val) { splitDraft.amount1 = val; splitDraft.lastEdited = 1; if (!val || parseFloat(val) <= 0) { const { totalUSD, totalBS } = getCurrentOrderTotals(); splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2); } syncSplitBoxDomOnly(); }
+    function onSplitAmount2Input(val) { splitDraft.amount2 = val; splitDraft.lastEdited = 2; if (!val || parseFloat(val) <= 0) { const { totalUSD, totalBS } = getCurrentOrderTotals(); splitDraft.amount1 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method1)) === 'USD' ? totalUSD : totalBS).toFixed(2); } syncSplitBoxDomOnly(); }
     function onSplitMethodChange(changedIndex) {
         const m1El = document.getElementById('splitMethod1'); const m2El = document.getElementById('splitMethod2');
         if (m1El) splitDraft.method1 = m1El.value; if (m2El) splitDraft.method2 = m2El.value;
         const { totalUSD, totalBS } = getCurrentOrderTotals();
-        if (changedIndex === 1) {
-            splitDraft.amount1 = ''; splitDraft.lastEdited = 1;
-            splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2);
-        } else splitDraft.lastEdited = 1;
+        if (changedIndex === 1) { splitDraft.amount1 = ''; splitDraft.lastEdited = 1; splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2); }
+        else splitDraft.lastEdited = 1;
         syncSplitBoxDomOnly();
     }
 
     function openCheckoutPaymentModal() {
         if (currentOrder.length === 0) return;
         const { totalUSD, totalBS } = getCurrentOrderTotals();
-        if (!splitDraft.amount1) {
-            splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2);
-        }
+        if (!splitDraft.amount1) splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2);
         document.getElementById('cashModalTitle').innerText = '💳 Cobrar Orden';
         document.getElementById('cashModalBody').innerHTML = `
-            <div class="checkout-total-banner">
-                <span>Monto total del pedido:</span>
-                <strong>Bs. ${totalBS.toFixed(2)} · $ ${totalUSD.toFixed(2)}</strong>
-            </div>
+            <div class="checkout-total-banner"><span>Monto total del pedido:</span><strong>Bs. ${totalBS.toFixed(2)} · $ ${totalUSD.toFixed(2)}</strong></div>
             <div class="payment-method-grid" id="paymentMethodGrid">
                 ${PAYMENT_METHODS.map(method => `<button type="button" class="payment-method-btn ${selectedPaymentMethod === method ? 'active' : ''}" onclick="selectCheckoutPaymentMethod('${method}', this)">${method}</button>`).join('')}
                 <button type="button" class="payment-method-btn ${selectedPaymentMethod === EXONERATED_PAYMENT_LABEL ? 'active' : ''}" onclick="selectCheckoutPaymentMethod('${EXONERATED_PAYMENT_LABEL}', this)">🎁 ${EXONERATED_PAYMENT_LABEL}</button>
@@ -2852,30 +1712,17 @@
             <button type="button" class="btn-pay" style="margin:0;" onclick="checkout()">Confirmar y cobrar</button>
         `;
         document.getElementById('cashModal').classList.add('open');
-        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) {
-            setTimeout(() => {
-                const inp = document.getElementById('exonerationReasonInput');
-                if (inp) inp.focus();
-            }, 80);
-        }
+        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) setTimeout(() => { const inp = document.getElementById('exonerationReasonInput'); if (inp) inp.focus(); }, 80);
     }
 
     function selectCheckoutPaymentMethod(method, btnEl) {
         selectedPaymentMethod = normalizePaymentMethod(method);
         document.querySelectorAll('#paymentMethodGrid .payment-method-btn').forEach(b => b.classList.remove('active'));
         if (btnEl) btnEl.classList.add('active');
-        if (selectedPaymentMethod === COMBINED_PAYMENT_LABEL) {
-            const { totalUSD, totalBS } = getCurrentOrderTotals();
-            if (!splitDraft.amount1) splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2);
-        }
+        if (selectedPaymentMethod === COMBINED_PAYMENT_LABEL) { const { totalUSD, totalBS } = getCurrentOrderTotals(); if (!splitDraft.amount1) splitDraft.amount2 = (getMethodCurrency(normalizePaymentMethod(splitDraft.method2)) === 'USD' ? totalUSD : totalBS).toFixed(2); }
         const splitContainer = document.getElementById('splitPaymentContainer');
         if (splitContainer) splitContainer.innerHTML = renderSplitPaymentBoxHtml();
-        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) {
-            setTimeout(() => {
-                const inp = document.getElementById('exonerationReasonInput');
-                if (inp) inp.focus();
-            }, 60);
-        }
+        if (selectedPaymentMethod === EXONERATED_PAYMENT_LABEL) setTimeout(() => { const inp = document.getElementById('exonerationReasonInput'); if (inp) inp.focus(); }, 60);
     }
 
     function checkout() {
@@ -2888,17 +1735,11 @@
         let totalUSD = 0; currentOrder.forEach(i => totalUSD += i.priceUSD);
         const totalBS = totalUSD * rate;
 
-        let paymentBreakdown = null;
-        let exonerationReason = '';
-
+        let paymentBreakdown = null; let exonerationReason = '';
         if (paymentMethod === EXONERATED_PAYMENT_LABEL) {
             const reasonEl = document.getElementById('exonerationReasonInput');
             exonerationReason = (reasonEl ? reasonEl.value : exonerationReasonDraft || '').trim();
-            if (!exonerationReason) {
-                alert('Debes indicar el motivo de exoneración para confirmar.');
-                if (reasonEl) reasonEl.focus();
-                return;
-            }
+            if (!exonerationReason) { alert('Debes indicar el motivo de exoneración para confirmar.'); if (reasonEl) reasonEl.focus(); return; }
         } else if (paymentMethod === COMBINED_PAYMENT_LABEL) {
             const split = computeSplitPaymentState();
             if (!split.valid) return alert(split.errorMsg || 'Verifica los montos del pago combinado.');
@@ -2913,8 +1754,7 @@
         };
         const log = getSalesLog(); log.push(record); saveSalesLog(log);
         markActivePreOrderAuthorized(orderId);
-        exonerationReasonDraft = '';
-        splitDraft.amount1 = ''; splitDraft.amount2 = ''; splitDraft.lastEdited = 1;
+        exonerationReasonDraft = ''; splitDraft.amount1 = ''; splitDraft.amount2 = ''; splitDraft.lastEdited = 1;
         closeCashModal();
 
         const ticketEl = document.getElementById('printableTicket');
@@ -2924,30 +1764,21 @@
         setTimeout(()=>{
             currentOrder=[]; pendingDrinks=[]; recalcAll();
             document.getElementById('clientName').value=""; document.getElementById('clientPhone').value="";
-            orderCount++; saveOrderSequence(); generateOrderId();
-            updateLiveStatusList();
+            orderCount++; saveOrderSequence(); generateOrderId(); updateLiveStatusList();
         }, 2000);
     }
 
     function reprintSale(saleId) {
-        const record = getSalesLog().find(r => r.id === saleId);
-        if (!record) return;
-        const ticketEl = document.getElementById('printableTicket');
-        ticketEl.innerHTML = buildTicketHtml(record);
+        const record = getSalesLog().find(r => r.id === saleId); if (!record) return;
+        const ticketEl = document.getElementById('printableTicket'); ticketEl.innerHTML = buildTicketHtml(record);
         void ticketEl.offsetWidth; setTimeout(() => { window.print(); }, 150);
     }
 
-    function clearStatusSearch() {
-        const input = document.getElementById('statusSearchInput');
-        if (input) input.value = '';
-        updateLiveStatusList();
-    }
+    function clearStatusSearch() { const input = document.getElementById('statusSearchInput'); if (input) input.value = ''; updateLiveStatusList(); }
 
     function updateLiveStatusList() {
-        const sales = getSalesLog();
-        const todayKey = getDateKey();
-        const searchInput = document.getElementById('statusSearchInput');
-        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const sales = getSalesLog(); const todayKey = getDateKey();
+        const searchInput = document.getElementById('statusSearchInput'); const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
         const todayOrders = sales.filter(r => {
             if (r.dateKey !== todayKey || r.status === 'archived') return false;
@@ -2955,8 +1786,7 @@
             return String(r.client || '').toLowerCase().includes(query) || String(r.phone || '').toLowerCase().includes(query);
         }).reverse();
 
-        const container = document.getElementById('liveStatusList');
-        if (!container) return;
+        const container = document.getElementById('liveStatusList'); if (!container) return;
         let html = `<div class="status-header"><div>Orden</div><div>Hora</div><div>Cliente</div><div>Total</div><div>Estatus</div></div>`;
         todayOrders.forEach(r => {
             let badgeClass = 'st-prep'; let badgeText = 'PREPARANDO'; let rowClass = 'status-row';
@@ -2974,90 +1804,62 @@
         return (items || []).map(it => {
             if (it.type === 'drink') return `${it.qty}x ${it.drink}`;
             const salsa = it.mode === 'mixto' ? `MIXTO(${(it.mixtoList || []).join('+')})` : it.sauce;
-            const queso = it.cheese ? ' +QUESO' : '';
-            const maiz = it.corn ? ' +MAÍZ' : '';
-            const note = it.notes ? ` [Nota: ${it.notes}]` : '';
+            const queso = it.cheese ? ' +QUESO' : ''; const maiz = it.corn ? ' +MAÍZ' : ''; const note = it.notes ? ` [Nota: ${it.notes}]` : '';
             return `${it.qty}x ${it.pasta} (${salsa})${queso}${maiz}${note}`;
         }).join(' | ');
     }
 
     function showOrderDetail(saleId) {
-        const record = getSalesLog().find(r => r.id === saleId);
-        if (!record) return;
+        const record = getSalesLog().find(r => r.id === saleId); if (!record) return;
         document.getElementById('cashModalTitle').innerText = `Detalle Orden ${record.orderId}`;
         let itemsHtml = '<ul style="list-style:none;padding:0;">';
         record.items.forEach(it => {
-            let desc = '';
-            if (it.type === 'drink') desc = `🥤 ${it.qty}x ${it.drink}`;
-            else {
-                desc = it.mode === 'mixto' ? `🍝 ${it.qty}x ${it.pasta} (MIXTO(${it.mixtoList.join('+')}))` : `🍝 ${it.qty}x ${it.pasta} (${it.sauce})`;
-                if (it.cheese) desc += ' +QUESO';
-                if (it.corn) desc += ' +MAÍZ';
-            }
+            let desc = it.type === 'drink' ? `🥤 ${it.qty}x ${it.drink}` : (it.mode === 'mixto' ? `🍝 ${it.qty}x ${it.pasta} (MIXTO(${it.mixtoList.join('+')}))` : `🍝 ${it.qty}x ${it.pasta} (${it.sauce})`);
+            if (it.type !== 'drink') { if (it.cheese) desc += ' +QUESO'; if (it.corn) desc += ' +MAÍZ'; }
             itemsHtml += `<li style="padding:5px 0;border-bottom:1px solid #eee;">${desc}</li>`;
             if (it.notes) itemsHtml += `<li style="color:red; font-size:0.7rem;">⚠️ ${it.notes}</li>`;
         });
         itemsHtml += '</ul>';
         const statusLabel = record.status === 'void' ? 'ANULADA' : (record.status || 'preparing').toUpperCase();
-        const voidBtnHtml = record.status === 'void'
-            ? `<span style="font-size:0.78rem;font-weight:700;color:#6B7280;">Orden anulada</span>`
-            : `<button type="button" class="btn-void-order" onclick="voidOrder('${record.id}')">🚫 Anular orden</button>`;
+        const voidBtnHtml = record.status === 'void' ? `<span style="font-size:0.78rem;font-weight:700;color:#6B7280;">Orden anulada</span>` : `<button type="button" class="btn-void-order" onclick="voidOrder('${record.id}')">🚫 Anular orden</button>`;
 
-        const isExon = isOrderExonerated(record);
-        const shares = getOrderPaymentShares(record);
-        const splitDetailHtml = shares.length === 2 && !isExon
-            ? `<div style="font-size:0.78rem;color:#374151;padding-left:8px;margin:2px 0 6px 0;">• ${shares[0].method}: Bs. ${shares[0].bs.toFixed(2)} · $ ${shares[0].usd.toFixed(2)}<br>• ${shares[1].method}: Bs. ${shares[1].bs.toFixed(2)} · $ ${shares[1].usd.toFixed(2)}</div>`
-            : '';
-        const exonDetailHtml = isExon
-            ? `<div style="font-size:0.78rem;color:#B45309;padding-left:8px;margin:2px 0 6px 0;">• Motivo: <strong>${record.exonerationReason || '-'}</strong><br>• Exonerado: Bs. ${Number(record.totalBS || 0).toFixed(2)} · $ ${Number(record.totalUSD || 0).toFixed(2)}</div>`
-            : '';
+        const isExon = isOrderExonerated(record); const shares = getOrderPaymentShares(record);
+        const splitDetailHtml = shares.length === 2 && !isExon ? `<div style="font-size:0.78rem;color:#374151;padding-left:8px;margin:2px 0 6px 0;">• ${shares[0].method}: Bs. ${shares[0].bs.toFixed(2)} · $ ${shares[0].usd.toFixed(2)}<br>• ${shares[1].method}: Bs. ${shares[1].bs.toFixed(2)} · $ ${shares[1].usd.toFixed(2)}</div>` : '';
+        const exonDetailHtml = isExon ? `<div style="font-size:0.78rem;color:#B45309;padding-left:8px;margin:2px 0 6px 0;">• Motivo: <strong>${record.exonerationReason || '-'}</strong><br>• Exonerado: Bs. ${Number(record.totalBS || 0).toFixed(2)} · $ ${Number(record.totalUSD || 0).toFixed(2)}</div>` : '';
 
         document.getElementById('cashModalBody').innerHTML = `
             <div><strong>Cliente:</strong> ${record.client} ${record.phone ? `(${record.phone})` : ''}</div>
             <div><strong>Método de pago:</strong> ${isExon ? EXONERATED_PAYMENT_LABEL : (shares.length === 2 ? COMBINED_PAYMENT_LABEL : shares[0].method)}</div>
-            ${splitDetailHtml}
-            ${exonDetailHtml}
+            ${splitDetailHtml}${exonDetailHtml}
             <div><strong>Estado:</strong> ${statusLabel}</div>
             <div><strong>Monto referencia:</strong> Bs. ${Number(record.totalBS || 0).toFixed(2)} · $ ${Number(record.totalUSD || 0).toFixed(2)}</div>
             ${itemsHtml}
-            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                ${voidBtnHtml}
-                <button onclick="reprintSale('${record.id}');closeCashModal();">🖨️ Reimprimir</button>
-            </div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">${voidBtnHtml}<button onclick="reprintSale('${record.id}');closeCashModal();">🖨️ Reimprimir</button></div>
         `;
         document.getElementById('cashModal').classList.add('open');
     }
 
     function voidOrder(saleId) {
-        const sales = getSalesLog();
-        const idx = sales.findIndex(r => r.id === saleId);
-        if (idx === -1) return;
-        const target = sales[idx];
-        if (target.status === 'void') return;
-        if (!confirm(`¿Anular la orden ${target.orderId}? Se excluirá de los totales del día, del mes y del Excel.`)) return;
-        sales[idx] = { ...target, status: 'void', voidedAt: new Date().toISOString() };
-        saveSalesLog(sales);
-        updateLiveStatusList(); renderKitchenView(); showOrderDetail(saleId);
+        const sales = getSalesLog(); const idx = sales.findIndex(r => r.id === saleId);
+        if (idx === -1 || sales[idx].status === 'void') return;
+        if (!confirm(`¿Anular la orden ${sales[idx].orderId}? Se excluirá de los totales del día, del mes y del Excel.`)) return;
+        sales[idx] = { ...sales[idx], status: 'void', voidedAt: new Date().toISOString() };
+        saveSalesLog(sales); updateLiveStatusList(); renderKitchenView(); showOrderDetail(saleId);
     }
 
     function buildPaymentBreakdownHtml(orders) {
-        const summary = summarizePaymentsByMethod(orders);
-        const exon = summarizeExonerations(orders);
+        const summary = summarizePaymentsByMethod(orders); const exon = summarizeExonerations(orders);
         return `
             <div class="admin-result-card" style="margin-top:8px;margin-bottom:10px;">
                 <div style="font-weight:800;margin-bottom:6px;color:var(--primary);">Desglose por método de pago</div>
-                ${PAYMENT_METHODS.map(m => {
-                    const countText = Number.isInteger(summary[m].count) ? summary[m].count : summary[m].count.toFixed(1);
-                    return `<div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:2px 0;"><span>${m} (${countText})</span><span><strong>Bs. ${summary[m].bs.toFixed(2)}</strong> · $ ${summary[m].usd.toFixed(2)}</span></div>`;
-                }).join('')}
+                ${PAYMENT_METHODS.map(m => { const countText = Number.isInteger(summary[m].count) ? summary[m].count : summary[m].count.toFixed(1); return `<div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:2px 0;"><span>${m} (${countText})</span><span><strong>Bs. ${summary[m].bs.toFixed(2)}</strong> · $ ${summary[m].usd.toFixed(2)}</span></div>`; }).join('')}
                 <div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:4px 0 0 0;margin-top:4px;border-top:1px dashed #CBD5E1;color:#B45309;"><span>${EXONERATED_PAYMENT_LABEL} (${exon.count})</span><span><strong>-Bs. ${exon.bs.toFixed(2)}</strong> · -$ ${exon.usd.toFixed(2)}</span></div>
             </div>
         `;
     }
 
     function openDayFlowModal() {
-        const todayKey = getDateKey();
-        const displayToday = formatDdMmYyyyFromKey(todayKey);
+        const todayKey = getDateKey(); const displayToday = formatDdMmYyyyFromKey(todayKey);
         const daySales = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived');
         const activeDaySales = daySales.filter(isOrderActiveForTotals);
         const paidDaySales = activeDaySales.filter(isOrderPaidForCashTotals);
@@ -3068,7 +1870,7 @@
         const dayNetBS = Math.max(0, dayGrossBS - exonDay.bs);
 
         const dayBreakdownHtml = daySales.length === 0
-            ? `<div style="color:#777;font-size:0.82rem;margin:6px 0 10px 0;">No hay órdenes registradas en el día (${displayToday}).</div>`
+            ? `<div style="color:#777;font-size:0.82rem;margin:6px 0 10px 0;">No hay órdenes registradas en el turno actual (${displayToday}).</div>`
             : `<div class="close-order-list">${daySales.map(r => {
                 const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
                 const isVoid = isOrderVoid(r);
@@ -3080,11 +1882,12 @@
         document.getElementById('cashModalTitle').innerText = `📋 Flujo de Órdenes del Día (${displayToday})`;
         document.getElementById('cashModalBody').innerHTML = `
             <div style="padding:4px;">
-                <p style="margin:4px 0 8px 0;font-size:0.85rem;">Día <strong>${displayToday}</strong> · <strong>${activeDaySales.length}</strong> órdenes válidas (${paidDaySales.length} cobradas, ${exonDay.count} exoneradas) · Neto: <strong>Bs. ${dayNetBS.toFixed(2)}</strong> · <strong>$ ${dayNetUSD.toFixed(2)}</strong></p>
+                <p style="margin:4px 0 8px 0;font-size:0.85rem;">Turno actual <strong>${displayToday}</strong> · <strong>${activeDaySales.length}</strong> órdenes válidas (${paidDaySales.length} cobradas, ${exonDay.count} exoneradas) · Neto: <strong>Bs. ${dayNetBS.toFixed(2)}</strong> · <strong>$ ${dayNetUSD.toFixed(2)}</strong></p>
                 ${dayBreakdownHtml}
                 ${buildPaymentBreakdownHtml(activeDaySales)}
                 <div class="admin-menu-list">
-                    <button type="button" class="btn-pay" style="margin:0;" onclick="requestConfirmDayClose()">✅ Confirmar cierre del día</button>
+                    <button type="button" class="btn-add-main" style="background:#0369A1;" onclick="requestConfirmClose('shift')">🔄 Cerrar turno (continúa correlativo)</button>
+                    <button type="button" class="btn-pay" style="margin:0;" onclick="requestConfirmClose('day')">✅ Cerrar día (reinicia a ORD-001)</button>
                     <button type="button" class="btn-management" onclick="openAdminMenuModal()">← Volver a Administrativo</button>
                 </div>
                 <div id="closeConfirmationBox"></div>
@@ -3093,47 +1896,70 @@
         document.getElementById('cashModal').classList.add('open');
     }
 
-    function requestConfirmDayClose() {
-        const todayKey = getDateKey();
-        const displayToday = formatDdMmYyyyFromKey(todayKey);
+    function requestConfirmClose(closeType) {
+        const todayKey = getDateKey(); const displayToday = formatDdMmYyyyFromKey(todayKey);
         const daySales = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived' && isOrderActiveForTotals(r));
-        if (daySales.length === 0) return alert(`No hay órdenes válidas en el día ${displayToday} para cerrar.`);
+        if (daySales.length === 0) return alert(`No hay órdenes válidas en el turno actual (${displayToday}) para cerrar.`);
 
         const pendingKitchen = daySales.filter(r => r.status !== 'delivered');
         if (pendingKitchen.length > 0) {
             const codes = pendingKitchen.map(r => r.orderId).join(', ');
-            return alert(`No se puede cerrar el día: hay órdenes pendientes en cocina (${codes}). Todas deben estar ENTREGADAS.`);
+            return alert(`No se puede cerrar: hay órdenes pendientes en cocina (${codes}). Todas deben estar ENTREGADAS.`);
         }
+
+        const isShift = closeType === 'shift';
+        const titleText = isShift ? 'Cierre de Turno' : 'Cierre del Día';
+        const seqText = isShift
+            ? `Se conservará el correlativo actual (<strong>ORD-${String(orderCount).padStart(3, '0')}</strong>).`
+            : `Se reiniciará el correlativo a <strong>ORD-001</strong>.`;
 
         document.getElementById('closeConfirmationBox').innerHTML = `
             <div class="confirm-close-box">
-                <div style="font-weight:800;margin-bottom:6px;">⚠️ Segunda confirmación</div>
-                <div style="margin-bottom:8px;">¿Confirmas el cierre del día <strong>${displayToday}</strong>? Se actualizará automáticamente <strong>${HISTORY_EXCEL_FILENAME}</strong> con la hoja del día, se limpiarán la cocina y el estatus de órdenes, y se reiniciará el correlativo a <strong>ORD-001</strong>.</div>
+                <div style="font-weight:800;margin-bottom:6px;">⚠️ Segunda confirmación — ${titleText}</div>
+                <div style="margin-bottom:8px;">¿Confirmas el <strong>${titleText}</strong> del <strong>${displayToday}</strong>? Se respaldará en <strong>${HISTORY_EXCEL_FILENAME}</strong> separando los turnos en la hoja del día y ${seqText}</div>
                 <div style="display:flex;gap:8px;">
-                    <button type="button" class="btn-add-main" style="width:auto;flex:1;padding:8px;" onclick="executeConfirmedDayClose()">Sí, confirmar cierre</button>
+                    <button type="button" class="btn-add-main" style="width:auto;flex:1;padding:8px;" onclick="executeConfirmedClose('${closeType}')">Sí, confirmar ${titleText.toLowerCase()}</button>
                     <button type="button" class="btn-management" style="width:auto;flex:1;margin:0;padding:8px;" onclick="cancelDayCloseConfirmation()">Cancelar</button>
                 </div>
             </div>
         `;
     }
 
-    function cancelDayCloseConfirmation() {
-        const box = document.getElementById('closeConfirmationBox');
-        if (box) box.innerHTML = '';
+    function cancelDayCloseConfirmation() { const box = document.getElementById('closeConfirmationBox'); if (box) box.innerHTML = ''; }
+
+    function resolveOrderMonthKey(record) {
+        if (record && record.monthKey) return record.monthKey;
+        const dk = (record && record.dateKey) || getDateKey();
+        return dk.slice(0, 7);
     }
 
-    async function executeConfirmedDayClose() {
-        const todayKey = getDateKey();
-        const activeToday = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived' && isOrderActiveForTotals(r));
+    async function executeConfirmedClose(closeType) {
+        const isShift = closeType === 'shift';
+        const todayKey = getDateKey(); const displayToday = formatDdMmYyyyFromKey(todayKey);
+        const allSales = getSalesLog();
+        const activeToday = allSales.filter(r => r.dateKey === todayKey && r.status !== 'archived' && isOrderActiveForTotals(r));
+        if (activeToday.length === 0) return alert(`No hay órdenes válidas en el turno actual (${displayToday}) para cerrar.`);
+
         const pendingKitchen = activeToday.filter(r => r.status !== 'delivered');
         if (pendingKitchen.length > 0) {
             const codes = pendingKitchen.map(r => r.orderId).join(', ');
-            return alert(`No se puede cerrar el día: hay órdenes pendientes en cocina (${codes}). Todas deben estar ENTREGADAS.`);
+            return alert(`No se puede cerrar: hay órdenes pendientes en cocina (${codes}). Todas deben estar ENTREGADAS.`);
         }
 
-        const monthKey = getMonthKey();
-        const monthOrders = getSalesLog().filter(r => r.monthKey === monthKey && isOrderActiveForTotals(r));
+        const existingBatches = allSales.filter(r => r.dateKey === todayKey && r.closeBatch).map(r => Number(r.closeBatch));
+        const nextBatch = (existingBatches.length ? Math.max(...existingBatches) : 0) + 1;
+        const closedAt = new Date().toISOString();
 
+        const preparedSales = allSales.map(r =>
+            (r.dateKey === todayKey && r.status !== 'archived')
+                ? { ...r, dateKey: r.dateKey || todayKey, monthKey: resolveOrderMonthKey(r), status: 'archived', closeBatch: nextBatch, closedAt }
+                : { ...r, dateKey: r.dateKey || todayKey, monthKey: resolveOrderMonthKey(r) }
+        );
+
+        const monthKey = getMonthKey();
+        const monthOrders = preparedSales.filter(r => resolveOrderMonthKey(r) === monthKey && isOrderActiveForTotals(r));
+
+        let savedMode = 'descarga';
         try {
             const folderHandle = await getTargetFolderHandle(false);
             if (folderHandle) {
@@ -3144,56 +1970,34 @@
                     const existingFile = await fileHandle.getFile();
                     const buf = await existingFile.arrayBuffer();
                     wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellStyles: true });
-                } catch (notFoundErr) {
-                    fileHandle = await folderHandle.getFileHandle(HISTORY_EXCEL_FILENAME, { create: true });
-                }
+                } catch (notFoundErr) { fileHandle = await folderHandle.getFileHandle(HISTORY_EXCEL_FILENAME, { create: true }); }
 
                 writeStyledDaySheetsToWorkbook(wb, monthKey, monthOrders);
                 const outArray = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true });
                 const writable = await fileHandle.createWritable();
                 await writable.write(new Uint8Array(outArray));
                 await writable.close();
-                finalizeDayResetAfterExcel();
-                return;
+                savedMode = `carpeta (${folderHandle.name || 'seleccionada'})`;
+            } else {
+                const wbFallback = XLSX.utils.book_new();
+                writeStyledDaySheetsToWorkbook(wbFallback, monthKey, monthOrders);
+                XLSX.writeFile(wbFallback, HISTORY_EXCEL_FILENAME);
             }
         } catch (fsErr) {
             alert("No se pudo escribir directamente en la carpeta: " + fsErr.message);
             return;
         }
 
-        const wbFallback = XLSX.utils.book_new();
-        writeStyledDaySheetsToWorkbook(wbFallback, monthKey, monthOrders);
-        XLSX.writeFile(wbFallback, HISTORY_EXCEL_FILENAME);
-        finalizeDayResetAfterExcel();
-    }
-
-    function finalizeDayResetAfterExcel() {
-        const todayKey = getDateKey();
-        const displayToday = formatDdMmYyyyFromKey(todayKey);
-        const sales = getSalesLog();
-        const existingBatches = sales
-            .filter(r => r.dateKey === todayKey && r.closeBatch)
-            .map(r => Number(r.closeBatch));
-        const nextBatch = (existingBatches.length ? Math.max(...existingBatches) : 0) + 1;
-        const closedAt = new Date().toISOString();
-
-        const updated = sales.map(r =>
-            (r.dateKey === todayKey && r.status !== 'archived')
-                ? { ...r, status: 'archived', closeBatch: nextBatch, closedAt }
-                : r
-        );
-        saveSalesLog(updated);
-
-        orderCount = 1; saveOrderSequence(); generateOrderId();
+        saveSalesLog(preparedSales);
+        if (!isShift) { orderCount = 1; saveOrderSequence(); generateOrderId(); }
         updateLiveStatusList(); renderKitchenView(); closeCashModal();
-        alert(`✅ Cierre #${nextBatch} del día ${displayToday} confirmado y guardado en "${HISTORY_EXCEL_FILENAME}".`);
+
+        const cierreLabel = isShift ? `CIERRE DE TURNO #${nextBatch}` : `CIERRE DEL DÍA (Turno #${nextBatch})`;
+        const seqMsg = isShift ? `Correlativo continúa en ORD-${String(orderCount).padStart(3, '0')}.` : 'Correlativo reiniciado a ORD-001.';
+        alert(`✅ ${cierreLabel} del ${displayToday} confirmado.\nArchivo: "${HISTORY_EXCEL_FILENAME}" (${savedMode}).\n${seqMsg}`);
     }
 
-    function styleSheetCell(ws, r, c, styleObj) {
-        const addr = XLSX.utils.encode_cell({ r, c });
-        if (!ws[addr]) return;
-        ws[addr].s = styleObj;
-    }
+    function styleSheetCell(ws, r, c, styleObj) { const addr = XLSX.utils.encode_cell({ r, c }); if (!ws[addr]) return; ws[addr].s = styleObj; }
 
     function buildStyledDaySheet(dayKey, dayOrders, monthTotalBS, monthTotalUSD) {
         const activeOrders = (dayOrders || []).filter(isOrderActiveForTotals);
@@ -3207,80 +2011,75 @@
         const displayDay = formatDdMmYyyyFromKey(dayKey);
         const paySummary = summarizePaymentsByMethod(activeOrders);
 
-        const totalCols = 13;
-        const lastColIdx = totalCols - 1;
-
+        const totalCols = 13; const lastColIdx = totalCols - 1;
         const titleText = `SOLO PASTAS — ÓRDENES DÍA ${displayDay}`;
         const subtitleText = `Día: ${displayDay}   |   Tasa de referencia: Bs. ${rateSample.toFixed(2)}   |   Órdenes del día: ${activeOrders.length}`;
-        const headers = [
-            'Orden', 'Hora', 'Cliente', 'Teléfono', 'Detalle de Pedido', 'Método de Pago',
-            'Tasa (Bs.)', 'Total Bs.', 'Total $', 'Exonerada Bs.', 'Exonerada $',
-            'Motivo de Exoneración', 'Estado'
-        ];
+        const headers = ['Orden', 'Hora', 'Cliente', 'Teléfono', 'Detalle de Pedido', 'Método de Pago', 'Tasa (Bs.)', 'Total Bs.', 'Total $', 'Exonerada Bs.', 'Exonerada $', 'Motivo de Exoneración', 'Estado'];
 
-        const dataRows = activeOrders.map(r => {
-            const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
-            const exonAmts = getOrderExoneratedAmounts(r);
-            const batchLabel = r.closeBatch ? ` (Cierre #${r.closeBatch})` : '';
-            const stateLabel = `${(r.status || 'preparing').toUpperCase()}${batchLabel}`;
-            return [
-                r.orderId,
-                timeOnly,
-                r.client || 'Cliente General',
-                r.phone || '',
-                formatOrderItemsSummary(r.items),
-                formatOrderPaymentLabel(r),
-                Number(r.rate || 0),
-                Number(r.totalBS || 0),
-                Number(r.totalUSD || 0),
-                Number(exonAmts.bs.toFixed(2)),
-                Number(exonAmts.usd.toFixed(2)),
-                isOrderExonerated(r) ? (r.exonerationReason || '') : '',
-                stateLabel
-            ];
+        const groupedByBatch = {};
+        activeOrders.forEach(r => {
+            const b = Number(r.closeBatch || 1);
+            if (!groupedByBatch[b]) groupedByBatch[b] = [];
+            groupedByBatch[b].push(r);
+        });
+        const sortedBatches = Object.keys(groupedByBatch).map(Number).sort((a, b) => a - b);
+
+        const sheetRows = [];
+        const batchSeparatorRowIndices = [];
+        const batchSubtotalRowIndices = [];
+        const dataRowIndices = [];
+
+        sortedBatches.forEach(batchNum => {
+            const batchOrders = groupedByBatch[batchNum];
+            const sepIdx = 4 + sheetRows.length;
+            batchSeparatorRowIndices.push(sepIdx);
+            sheetRows.push([`═══ TURNO ${batchNum} (${batchOrders.length} orden(es)) ═══`, ...new Array(lastColIdx).fill('')]);
+
+            batchOrders.forEach(r => {
+                const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
+                const exonAmts = getOrderExoneratedAmounts(r);
+                const stateLabel = `${(r.status || 'preparing').toUpperCase()} (Turno ${batchNum})`;
+                dataRowIndices.push(4 + sheetRows.length);
+                sheetRows.push([
+                    r.orderId, timeOnly, r.client || 'Cliente General', r.phone || '',
+                    formatOrderItemsSummary(r.items), formatOrderPaymentLabel(r),
+                    Number(r.rate || 0), Number(r.totalBS || 0), Number(r.totalUSD || 0),
+                    Number(exonAmts.bs.toFixed(2)), Number(exonAmts.usd.toFixed(2)),
+                    isOrderExonerated(r) ? (r.exonerationReason || '') : '', stateLabel
+                ]);
+            });
+
+            const bGrossBS = batchOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
+            const bGrossUSD = batchOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+            const bExon = summarizeExonerations(batchOrders);
+            const bNetBS = Math.max(0, bGrossBS - bExon.bs);
+            const bNetUSD = Math.max(0, bGrossUSD - bExon.usd);
+
+            const subIdx = 4 + sheetRows.length;
+            batchSubtotalRowIndices.push(subIdx);
+            sheetRows.push([
+                `SUBTOTAL TURNO ${batchNum}`, '', '', '', `${batchOrders.length} orden(es)`, '', '',
+                Number(bNetBS.toFixed(2)), Number(bNetUSD.toFixed(2)),
+                Number(bExon.bs.toFixed(2)), Number(bExon.usd.toFixed(2)), '', ''
+            ]);
         });
 
-        const headerRowIdx = 3;
-        const firstDataRowIdx = 4;
-        const lastDataRowIdx = firstDataRowIdx + dataRows.length - 1;
-        const dayTotalRowIdx = lastDataRowIdx + 2;
+        const emptyRow = new Array(totalCols).fill('');
+        const dayTotalRowIdx = 4 + sheetRows.length + 1;
         const monthTotalRowIdx = dayTotalRowIdx + 1;
         const paymentHeaderRowIdx = monthTotalRowIdx + 2;
 
-        const paymentRows = PAYMENT_METHODS.map(m => [
-            m, `${Number.isInteger(paySummary[m].count) ? paySummary[m].count : paySummary[m].count.toFixed(1)} orden(es)`,
-            '', '', '', '', 0, Number(paySummary[m].bs.toFixed(2)), Number(paySummary[m].usd.toFixed(2)), 0, 0, '', ''
-        ]);
-        paymentRows.push([
-            EXONERATED_PAYMENT_LABEL, `${dayExon.count} orden(es)`,
-            '', '', '', '', 0, 0, 0,
-            Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)), 'Débito por exoneración', ''
-        ]);
+        const paymentRows = PAYMENT_METHODS.map(m => [m, `${Number.isInteger(paySummary[m].count) ? paySummary[m].count : paySummary[m].count.toFixed(1)} orden(es)`, '', '', '', '', 0, Number(paySummary[m].bs.toFixed(2)), Number(paySummary[m].usd.toFixed(2)), 0, 0, '', '']);
+        paymentRows.push([EXONERATED_PAYMENT_LABEL, `${dayExon.count} orden(es)`, '', '', '', '', 0, 0, 0, Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)), 'Débito por exoneración', '']);
 
-        const emptyRow = new Array(totalCols).fill('');
         const aoa = [
             [titleText, ...new Array(lastColIdx).fill('')],
             [subtitleText, ...new Array(lastColIdx).fill('')],
+            emptyRow, headers, ...sheetRows, emptyRow,
+            ['TOTAL NETO DEL DÍA', '', '', '', `${activeOrders.length} orden(es)`, '', '', Number(dayNetBS.toFixed(2)), Number(dayNetUSD.toFixed(2)), Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)), `Bruto: Bs. ${dayGrossBS.toFixed(2)} / $ ${dayGrossUSD.toFixed(2)}`, ''],
+            ['TOTAL GENERAL DEL MES', '', '', '', '', '', '', Number(monthTotalBS.toFixed(2)), Number(monthTotalUSD.toFixed(2)), 0, 0, '', ''],
             emptyRow,
-            headers,
-            ...dataRows,
-            emptyRow,
-            [
-                'TOTAL NETO DEL DÍA', '', '', '', `${activeOrders.length} orden(es)`, '', '',
-                Number(dayNetBS.toFixed(2)), Number(dayNetUSD.toFixed(2)),
-                Number(dayExon.bs.toFixed(2)), Number(dayExon.usd.toFixed(2)),
-                `Bruto: Bs. ${dayGrossBS.toFixed(2)} / $ ${dayGrossUSD.toFixed(2)}`, ''
-            ],
-            [
-                'TOTAL GENERAL DEL MES', '', '', '', '', '', '',
-                Number(monthTotalBS.toFixed(2)), Number(monthTotalUSD.toFixed(2)),
-                0, 0, '', ''
-            ],
-            emptyRow,
-            [
-                'DESGLOSE POR MÉTODO DE PAGO', 'CANTIDAD', '', '', '', '', '',
-                'TOTAL BS.', 'TOTAL $', 'EXONERADA BS.', 'EXONERADA $', 'MOTIVO / NOTA', ''
-            ],
+            ['DESGLOSE POR MÉTODO DE PAGO', 'CANTIDAD', '', '', '', '', '', 'TOTAL BS.', 'TOTAL $', 'EXONERADA BS.', 'EXONERADA $', 'MOTIVO / NOTA', ''],
             ...paymentRows
         ];
 
@@ -3288,31 +2087,38 @@
         ws['!merges'] = [
             { s: { r: 0, c: 0 }, e: { r: 0, c: lastColIdx } },
             { s: { r: 1, c: 0 }, e: { r: 1, c: lastColIdx } },
+            ...batchSeparatorRowIndices.map(rIdx => ({ s: { r: rIdx, c: 0 }, e: { r: rIdx, c: lastColIdx } })),
             { s: { r: dayTotalRowIdx, c: 0 }, e: { r: dayTotalRowIdx, c: 3 } },
             { s: { r: monthTotalRowIdx, c: 0 }, e: { r: monthTotalRowIdx, c: 3 } }
         ];
 
-        const thinBorder = {
-            top: { style: 'thin', color: { rgb: 'CBD5E1' } },
-            bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
-            left: { style: 'thin', color: { rgb: 'CBD5E1' } },
-            right: { style: 'thin', color: { rgb: 'CBD5E1' } }
-        };
+        const thinBorder = { top: { style: 'thin', color: { rgb: 'CBD5E1' } }, bottom: { style: 'thin', color: { rgb: 'CBD5E1' } }, left: { style: 'thin', color: { rgb: 'CBD5E1' } }, right: { style: 'thin', color: { rgb: 'CBD5E1' } } };
 
         for (let c = 0; c < totalCols; c++) {
             styleSheetCell(ws, 0, c, { font: { name: 'Calibri', sz: 14, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '722F37' } }, alignment: { horizontal: 'left', vertical: 'center' } });
             styleSheetCell(ws, 1, c, { font: { name: 'Calibri', sz: 10, italic: true, color: { rgb: '374151' } }, fill: { fgColor: { rgb: 'FDF4F5' } }, alignment: { horizontal: 'left', vertical: 'center' } });
-            styleSheetCell(ws, headerRowIdx, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1F2937' } }, border: thinBorder, alignment: { horizontal: c === 1 || c === 12 ? 'center' : ((c >= 6 && c <= 10) ? 'right' : 'left'), vertical: 'center' } });
+            styleSheetCell(ws, 3, c, { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1F2937' } }, border: thinBorder, alignment: { horizontal: c === 1 || c === 12 ? 'center' : ((c >= 6 && c <= 10) ? 'right' : 'left'), vertical: 'center' } });
         }
 
-        for (let r = firstDataRowIdx; r <= lastDataRowIdx; r++) {
-            const rowFill = (r - firstDataRowIdx) % 2 === 1 ? 'F8FAFC' : 'FFFFFF';
+        batchSeparatorRowIndices.forEach(rIdx => {
+            for (let c = 0; c < totalCols; c++) styleSheetCell(ws, rIdx, c, { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '0F172A' } }, fill: { fgColor: { rgb: 'E2E8F0' } }, border: thinBorder, alignment: { horizontal: 'left', vertical: 'center' } });
+        });
+
+        dataRowIndices.forEach((r, i) => {
+            const rowFill = i % 2 === 1 ? 'F8FAFC' : 'FFFFFF';
             for (let c = 0; c < totalCols; c++) {
                 const align = c === 1 || c === 12 ? 'center' : ((c >= 6 && c <= 10) ? 'right' : 'left');
                 const numFmt = (c === 6 || c === 7 || c === 9) ? '#,##0.00' : ((c === 8 || c === 10) ? '"$"#,##0.00' : undefined);
                 styleSheetCell(ws, r, c, { font: { name: 'Calibri', sz: 10, bold: c === 0, color: { rgb: '1F2937' } }, fill: { fgColor: { rgb: rowFill } }, border: thinBorder, alignment: { horizontal: align, vertical: 'center', wrapText: c === 4 || c === 5 || c === 11 }, numFmt });
             }
-        }
+        });
+
+        batchSubtotalRowIndices.forEach(rIdx => {
+            for (let c = 0; c < totalCols; c++) {
+                const numFmt = (c === 7 || c === 9) ? '#,##0.00' : ((c === 8 || c === 10) ? '"$"#,##0.00' : undefined);
+                styleSheetCell(ws, rIdx, c, { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '0369A1' } }, fill: { fgColor: { rgb: 'F0F9FF' } }, border: thinBorder, alignment: { horizontal: (c >= 7 && c <= 10) ? 'right' : 'left', vertical: 'center' }, numFmt });
+            }
+        });
 
         const totalBorder = { top: { style: 'medium', color: { rgb: '722F37' } }, bottom: { style: 'medium', color: { rgb: '722F37' } }, left: { style: 'thin', color: { rgb: 'CBD5E1' } }, right: { style: 'thin', color: { rgb: 'CBD5E1' } } };
         for (let c = 0; c < totalCols; c++) {
@@ -3329,8 +2135,8 @@
             }
         }
 
-        const colWidths = [12, 12, 22, 15, 44, 26, 14, 15, 14, 15, 14, 28, 14];
-        dataRows.forEach(row => {
+        const colWidths = [12, 12, 22, 15, 44, 26, 14, 15, 14, 15, 14, 28, 16];
+        sheetRows.forEach(row => {
             colWidths[2] = Math.max(colWidths[2], String(row[2] || '').length + 4);
             colWidths[4] = Math.min(68, Math.max(colWidths[4], String(row[4] || '').length + 4));
             colWidths[5] = Math.min(44, Math.max(colWidths[5], String(row[5] || '').length + 4));
@@ -3339,7 +2145,7 @@
         ws['!cols'] = colWidths.map(wch => ({ wch }));
         ws['!rows'] = [
             { hpt: 28 }, { hpt: 20 }, { hpt: 10 }, { hpt: 24 },
-            ...dataRows.map(row => ({ hpt: Math.max(22, Math.ceil(Math.max(String(row[4] || '').length / 50, String(row[5] || '').length / 32, String(row[11] || '').length / 28)) * 16 + 6) })),
+            ...sheetRows.map(row => ({ hpt: Math.max(22, Math.ceil(Math.max(String(row[4] || '').length / 50, String(row[5] || '').length / 32, String(row[11] || '').length / 28)) * 16 + 6) })),
             { hpt: 10 }, { hpt: 24 }, { hpt: 24 }, { hpt: 10 }, { hpt: 22 },
             ...paymentRows.map(() => ({ hpt: 20 }))
         ];
@@ -3355,11 +2161,7 @@
         const monthNetUSD = Math.max(0, monthGrossUSD - monthExon.usd);
 
         const ordersByDay = {};
-        activeMonthOrders.forEach(r => {
-            const dk = r.dateKey || getDateKey();
-            if (!ordersByDay[dk]) ordersByDay[dk] = [];
-            ordersByDay[dk].push(r);
-        });
+        activeMonthOrders.forEach(r => { const dk = r.dateKey || getDateKey(); if (!ordersByDay[dk]) ordersByDay[dk] = []; ordersByDay[dk].push(r); });
         Object.keys(ordersByDay).sort().forEach(dayKey => {
             const sheetName = formatDdMmYyyyFromKey(dayKey).slice(0, 31);
             const ws = buildStyledDaySheet(dayKey, ordersByDay[dayKey], monthNetBS, monthNetUSD);
@@ -3370,15 +2172,10 @@
 
     function openMonthSummaryView() {
         const monthKey = getMonthKey(); const displayMonth = getDisplayMonth();
-        const monthOrders = getSalesLog().filter(r => r.monthKey === monthKey && isOrderActiveForTotals(r));
+        const monthOrders = getSalesLog().filter(r => resolveOrderMonthKey(r) === monthKey && isOrderActiveForTotals(r));
         const ordersByDay = {};
-        monthOrders.forEach(r => {
-            const dk = r.dateKey || getDateKey();
-            if (!ordersByDay[dk]) ordersByDay[dk] = [];
-            ordersByDay[dk].push(r);
-        });
+        monthOrders.forEach(r => { const dk = r.dateKey || getDateKey(); if (!ordersByDay[dk]) ordersByDay[dk] = []; ordersByDay[dk].push(r); });
         const sortedDays = Object.keys(ordersByDay).sort();
-        const monthTotalOrders = monthOrders.length;
         const monthGrossBS = monthOrders.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
         const monthGrossUSD = monthOrders.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
         const monthExon = summarizeExonerations(monthOrders);
@@ -3388,37 +2185,19 @@
         const dayRowsHtml = sortedDays.length === 0
             ? `<div style="color:#777;font-size:0.82rem;margin:8px 0;">No hay órdenes registradas en el mes ${displayMonth}.</div>`
             : sortedDays.map(dk => {
-                const list = ordersByDay[dk];
-                const dGrossBS = list.reduce((acc, r) => acc + Number(r.totalBS || 0), 0);
-                const dGrossUSD = list.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
+                const list = ordersByDay[dk]; const dGrossBS = list.reduce((acc, r) => acc + Number(r.totalBS || 0), 0); const dGrossUSD = list.reduce((acc, r) => acc + Number(r.totalUSD || 0), 0);
                 const dExon = summarizeExonerations(list);
-                const dNetBS = Math.max(0, dGrossBS - dExon.bs);
-                const dNetUSD = Math.max(0, dGrossUSD - dExon.usd);
-                return `<div class="month-summary-day-row"><div><strong>día ${formatDdMmYyyyFromKey(dk)}</strong></div><div>${list.length} órdenes · Neto: Bs. ${dNetBS.toFixed(2)} · $ ${dNetUSD.toFixed(2)}</div></div>`;
+                return `<div class="month-summary-day-row"><div><strong>día ${formatDdMmYyyyFromKey(dk)}</strong></div><div>${list.length} órdenes · Neto: Bs. ${Math.max(0, dGrossBS - dExon.bs).toFixed(2)} · $ ${Math.max(0, dGrossUSD - dExon.usd).toFixed(2)}</div></div>`;
             }).join('');
 
         document.getElementById('cashModalTitle').innerText = `📅 Resumen del Mes (${displayMonth})`;
-        document.getElementById('cashModalBody').innerHTML = `
-            <div>
-                ${dayRowsHtml}
-                ${buildPaymentBreakdownHtml(monthOrders)}
-                <div class="month-summary-total">Total neto del mes (${displayMonth}): ${monthTotalOrders} órdenes · Bs. ${monthNetBS.toFixed(2)} · $ ${monthNetUSD.toFixed(2)} (Exonerado: -Bs. ${monthExon.bs.toFixed(2)} · -$ ${monthExon.usd.toFixed(2)})</div>
-                <button type="button" class="btn-management" style="margin-top:10px;" onclick="openAdminMenuModal()">← Volver a Administrativo</button>
-            </div>
-        `;
+        document.getElementById('cashModalBody').innerHTML = `<div>${dayRowsHtml}${buildPaymentBreakdownHtml(monthOrders)}<div class="month-summary-total">Total neto del mes (${displayMonth}): ${monthOrders.length} órdenes · Bs. ${monthNetBS.toFixed(2)} · $ ${monthNetUSD.toFixed(2)} (Exonerado: -Bs. ${monthExon.bs.toFixed(2)} · -$ ${monthExon.usd.toFixed(2)})</div><button type="button" class="btn-management" style="margin-top:10px;" onclick="openAdminMenuModal()">← Volver a Administrativo</button></div>`;
         document.getElementById('cashModal').classList.add('open');
     }
 
     function openAdminMenuModal() {
         document.getElementById('cashModalTitle').innerText = '📊 Panel Administrativo';
-        document.getElementById('cashModalBody').innerHTML = `
-            <div class="admin-menu-list">
-                <button type="button" class="admin-action-btn" onclick="openDayFlowModal()">📋 Flujo de Órdenes del Día</button>
-                <button type="button" class="admin-action-btn" onclick="openMonthSummaryView()">📅 Resumen del Mes</button>
-                <button type="button" class="admin-action-btn" onclick="openPastOrderLookupView()">🔎 Consultar orden pasada desde Excel</button>
-                <button type="button" class="admin-action-btn" onclick="openStatsView()">📈 Estadísticas (pastas y salsas por período)</button>
-            </div>
-        `;
+        document.getElementById('cashModalBody').innerHTML = `<div class="admin-menu-list"><button type="button" class="admin-action-btn" onclick="openDayFlowModal()">📋 Flujo de Órdenes del Día</button><button type="button" class="admin-action-btn" onclick="openMonthSummaryView()">📅 Resumen del Mes</button><button type="button" class="admin-action-btn" onclick="openPastOrderLookupView()">🔎 Consultar orden pasada desde Excel</button><button type="button" class="admin-action-btn" onclick="openStatsView()">📈 Estadísticas (pastas y salsas por período)</button></div>`;
         document.getElementById('cashModal').classList.add('open');
     }
 
@@ -3426,12 +2205,8 @@
         const file = input.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = function(e) {
-            try {
-                activeLookupWorkbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-                const statusEl = document.getElementById('lookupFileStatus');
-                if (statusEl) statusEl.innerText = `Archivo cargado: ${file.name} (${activeLookupWorkbook.SheetNames.length} hojas)`;
-                input.value = '';
-            } catch (err) { alert("Error al leer el archivo Excel: " + err.message); }
+            try { activeLookupWorkbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' }); const statusEl = document.getElementById('lookupFileStatus'); if (statusEl) statusEl.innerText = `Archivo cargado: ${file.name} (${activeLookupWorkbook.SheetNames.length} hojas)`; input.value = ''; }
+            catch (err) { alert("Error al leer el archivo Excel: " + err.message); }
         };
         reader.readAsArrayBuffer(file);
     }
@@ -3451,54 +2226,27 @@
     }
 
     function normalizeOrderCode(rawCode) {
-        const trimmed = String(rawCode || '').trim().toUpperCase();
-        if (!trimmed) return '';
-        if (trimmed.startsWith('ORD-')) {
-            const num = trimmed.replace('ORD-', '').replace(/\D/g, '');
-            return num ? `ORD-${num.padStart(3, '0')}` : trimmed;
-        }
-        const digits = trimmed.replace(/\D/g, '');
-        return digits ? `ORD-${digits.padStart(3, '0')}` : trimmed;
+        const trimmed = String(rawCode || '').trim().toUpperCase(); if (!trimmed) return '';
+        if (trimmed.startsWith('ORD-')) { const num = trimmed.replace('ORD-', '').replace(/\D/g, ''); return num ? `ORD-${num.padStart(3, '0')}` : trimmed; }
+        const digits = trimmed.replace(/\D/g, ''); return digits ? `ORD-${digits.padStart(3, '0')}` : trimmed;
     }
 
     function searchOrderInWorkbook() {
         const resEl = document.getElementById('lookupResultContainer');
         if (!activeLookupWorkbook) { resEl.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">Selecciona primero el archivo Excel de respaldo.</div>`; return; }
         const rawDate = (document.getElementById('lookupDateInput').value || '').trim();
-        const isoDate = dateKeyFromDdMmYyyy(rawDate);
-        const displayDate = formatDdMmYyyyFromKey(isoDate);
+        const isoDate = dateKeyFromDdMmYyyy(rawDate); const displayDate = formatDdMmYyyyFromKey(isoDate);
         const orderCode = normalizeOrderCode(document.getElementById('lookupOrderInput').value);
         if (!rawDate || !orderCode) { resEl.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">Indica la fecha (dd mm yyyy) y el número de orden.</div>`; return; }
 
-        const matchedSheetName = activeLookupWorkbook.SheetNames.find(n => n.trim() === displayDate)
-            || activeLookupWorkbook.SheetNames.find(n => n.trim() === isoDate)
-            || activeLookupWorkbook.SheetNames.find(n => n.includes(displayDate) || n.includes(isoDate));
+        const matchedSheetName = activeLookupWorkbook.SheetNames.find(n => n.trim() === displayDate) || activeLookupWorkbook.SheetNames.find(n => n.trim() === isoDate) || activeLookupWorkbook.SheetNames.find(n => n.includes(displayDate) || n.includes(isoDate));
         if (!matchedSheetName) { resEl.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">No se encontró una hoja para la fecha <strong>${displayDate}</strong> en el archivo.</div>`; return; }
 
-        const sheet = activeLookupWorkbook.Sheets[matchedSheetName];
-        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-        let foundRow = null;
-        for (let i = 0; i < rows.length; i++) {
-            const row = rows[i] || [];
-            if (normalizeOrderCode(row[0]) === orderCode) { foundRow = row; break; }
-        }
+        const rows = XLSX.utils.sheet_to_json(activeLookupWorkbook.Sheets[matchedSheetName], { header: 1 });
+        const foundRow = rows.find(row => normalizeOrderCode((row || [])[0]) === orderCode);
         if (!foundRow) { resEl.innerHTML = `<div class="admin-result-card" style="color:#B91C1C;">No se encontró la orden <strong>${orderCode}</strong> en la hoja <strong>${matchedSheetName}</strong>.</div>`; return; }
 
-        resEl.innerHTML = `
-            <div class="admin-result-card">
-                <div><strong>Hoja / Fecha:</strong> ${matchedSheetName}</div>
-                <div><strong>Orden:</strong> ${foundRow[0]}</div>
-                <div><strong>Hora:</strong> ${foundRow[1] || '-'}</div>
-                <div><strong>Cliente:</strong> ${foundRow[2] || '-'} ${foundRow[3] ? `(${foundRow[3]})` : ''}</div>
-                <div><strong>Detalle:</strong> ${foundRow[4] || '-'}</div>
-                <div><strong>Método de pago:</strong> ${foundRow[5] || '-'}</div>
-                <div><strong>Tasa:</strong> Bs. ${Number(foundRow[6] || 0).toFixed(2)}</div>
-                <div><strong>Total:</strong> Bs. ${Number(foundRow[7] || 0).toFixed(2)} | $ ${Number(foundRow[8] || 0).toFixed(2)}</div>
-                <div><strong>Exonerada:</strong> Bs. ${Number(foundRow[9] || 0).toFixed(2)} | $ ${Number(foundRow[10] || 0).toFixed(2)}</div>
-                <div><strong>Motivo de Exoneración:</strong> ${foundRow[11] || '-'}</div>
-                <div><strong>Estado:</strong> ${foundRow[12] || '-'}</div>
-            </div>
-        `;
+        resEl.innerHTML = `<div class="admin-result-card"><div><strong>Hoja / Fecha:</strong> ${matchedSheetName}</div><div><strong>Orden:</strong> ${foundRow[0]}</div><div><strong>Hora:</strong> ${foundRow[1] || '-'}</div><div><strong>Cliente:</strong> ${foundRow[2] || '-'} ${foundRow[3] ? `(${foundRow[3]})` : ''}</div><div><strong>Detalle:</strong> ${foundRow[4] || '-'}</div><div><strong>Método de pago:</strong> ${foundRow[5] || '-'}</div><div><strong>Tasa:</strong> Bs. ${Number(foundRow[6] || 0).toFixed(2)}</div><div><strong>Total:</strong> Bs. ${Number(foundRow[7] || 0).toFixed(2)} | $ ${Number(foundRow[8] || 0).toFixed(2)}</div><div><strong>Exonerada:</strong> Bs. ${Number(foundRow[9] || 0).toFixed(2)} | $ ${Number(foundRow[10] || 0).toFixed(2)}</div><div><strong>Motivo de Exoneración:</strong> ${foundRow[11] || '-'}</div><div><strong>Estado:</strong> ${foundRow[12] || '-'}</div></div>`;
     }
 
     function openStatsView() {
@@ -3507,14 +2255,8 @@
         const allPastas = ['Espagueti', 'Fettuccine', 'Penne', 'Rigatoni'];
         document.getElementById('cashModalTitle').innerText = '📈 Estadísticas por Período';
         document.getElementById('cashModalBody').innerHTML = `
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div class="admin-form-group"><label for="statFromDate">Desde</label><input type="date" id="statFromDate" value="${firstOfMonth}"></div>
-                <div class="admin-form-group"><label for="statToDate">Hasta</label><input type="date" id="statToDate" value="${today}"></div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div class="admin-form-group"><label for="statSpecificSauce">Conteo puntual de salsa</label><select id="statSpecificSauce"><option value="">-- Seleccionar salsa --</option>${allSauces.map(s => `<option value="${s}">${s}</option>`).join('')}</select></div>
-                <div class="admin-form-group"><label for="statSpecificPasta">Conteo puntual de pasta</label><select id="statSpecificPasta"><option value="">-- Seleccionar pasta --</option>${allPastas.map(p => `<option value="${p}">${p}</option>`).join('')}</select></div>
-            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-form-group"><label for="statFromDate">Desde</label><input type="date" id="statFromDate" value="${firstOfMonth}"></div><div class="admin-form-group"><label for="statToDate">Hasta</label><input type="date" id="statToDate" value="${today}"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="admin-form-group"><label for="statSpecificSauce">Conteo puntual de salsa</label><select id="statSpecificSauce"><option value="">-- Seleccionar salsa --</option>${allSauces.map(s => `<option value="${s}">${s}</option>`).join('')}</select></div><div class="admin-form-group"><label for="statSpecificPasta">Conteo puntual de pasta</label><select id="statSpecificPasta"><option value="">-- Seleccionar pasta --</option>${allPastas.map(p => `<option value="${p}">${p}</option>`).join('')}</select></div></div>
             <button type="button" class="btn-add-main" onclick="calculatePeriodStats()">Calcular Estadísticas</button>
             <div id="statsResultContainer" style="margin-top:8px;"></div>
             <button type="button" class="btn-management" style="margin-top:8px;" onclick="openAdminMenuModal()">← Volver a Administrativo</button>
@@ -3523,55 +2265,22 @@
     }
 
     function calculatePeriodStats() {
-        const fromDate = (document.getElementById('statFromDate').value || '').trim();
-        const toDate = (document.getElementById('statToDate').value || '').trim();
-        const selectedSauce = (document.getElementById('statSpecificSauce').value || '').trim();
-        const selectedPasta = (document.getElementById('statSpecificPasta').value || '').trim();
+        const fromDate = (document.getElementById('statFromDate').value || '').trim(); const toDate = (document.getElementById('statToDate').value || '').trim();
+        const selectedSauce = (document.getElementById('statSpecificSauce').value || '').trim(); const selectedPasta = (document.getElementById('statSpecificPasta').value || '').trim();
         const resEl = document.getElementById('statsResultContainer');
 
-        const sales = getSalesLog().filter(r => {
-            if (!isOrderActiveForTotals(r)) return false;
-            const dk = r.dateKey || '';
-            if (fromDate && dk < fromDate) return false;
-            if (toDate && dk > toDate) return false;
-            return true;
-        });
-
+        const sales = getSalesLog().filter(r => { if (!isOrderActiveForTotals(r)) return false; const dk = r.dateKey || ''; if (fromDate && dk < fromDate) return false; if (toDate && dk > toDate) return false; return true; });
         const pastaCounts = {}; const sauceCounts = {};
-        sales.forEach(order => {
-            (order.items || []).forEach(it => {
-                if (it.type === 'drink') return;
-                const qty = Number(it.qty || 1);
-                if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty;
-                if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) {
-                    it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; });
-                } else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[s] || 0) + qty;
-            });
-        });
+        sales.forEach(order => { (order.items || []).forEach(it => { if (it.type === 'drink') return; const qty = Number(it.qty || 1); if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty; if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; }); else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[it.sauce] || 0) + qty; }); });
 
-        const sortedPastas = Object.entries(pastaCounts).sort((a, b) => b[1] - a[1]);
-        const sortedSauces = Object.entries(sauceCounts).sort((a, b) => b[1] - a[1]);
-        const topPastaText = sortedPastas.length > 0 ? `${sortedPastas[0][0]} (${sortedPastas[0][1]})` : 'Sin datos';
-        const topSauceText = sortedSauces.length > 0 ? `${sortedSauces[0][0]} (${sortedSauces[0][1]})` : 'Sin datos';
-
+        const sortedPastas = Object.entries(pastaCounts).sort((a, b) => b[1] - a[1]); const sortedSauces = Object.entries(sauceCounts).sort((a, b) => b[1] - a[1]);
         let specificHtml = '';
         if (selectedSauce) specificHtml += `<div><strong>Salsa "${selectedSauce}" en período:</strong> ${sauceCounts[selectedSauce] || 0}</div>`;
         if (selectedPasta) specificHtml += `<div><strong>Pasta "${selectedPasta}" en período:</strong> ${pastaCounts[selectedPasta] || 0}</div>`;
 
-        const pastaListHtml = sortedPastas.length > 0 ? sortedPastas.map(([name, count]) => `<li>${name}: <strong>${count}</strong></li>`).join('') : '<li>Sin registros en el período</li>';
-        const sauceListHtml = sortedSauces.length > 0 ? sortedSauces.map(([name, count]) => `<li>${name}: <strong>${count}</strong></li>`).join('') : '<li>Sin registros en el período</li>';
-
         resEl.innerHTML = `
-            <div class="admin-stat-box">
-                <div><strong>Órdenes analizadas:</strong> ${sales.length}</div>
-                <div><strong>🍝 Pasta más vendida:</strong> ${topPastaText}</div>
-                <div><strong>🍅 Salsa más vendida:</strong> ${topSauceText}</div>
-                ${specificHtml}
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.8rem;">
-                <div class="admin-result-card" style="margin-top:0;"><strong>Pastas</strong><ul style="margin:6px 0 0 0;padding-left:18px;">${pastaListHtml}</ul></div>
-                <div class="admin-result-card" style="margin-top:0;"><strong>Salsas</strong><ul style="margin:6px 0 0 0;padding-left:18px;">${sauceListHtml}</ul></div>
-            </div>
+            <div class="admin-stat-box"><div><strong>Órdenes analizadas:</strong> ${sales.length}</div><div><strong>🍝 Pasta más vendida:</strong> ${sortedPastas.length > 0 ? `${sortedPastas[0][0]} (${sortedPastas[0][1]})` : 'Sin datos'}</div><div><strong>🍅 Salsa más vendida:</strong> ${sortedSauces.length > 0 ? `${sortedSauces[0][0]} (${sortedSauces[0][1]})` : 'Sin datos'}</div>${specificHtml}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.8rem;"><div class="admin-result-card" style="margin-top:0;"><strong>Pastas</strong><ul style="margin:6px 0 0 0;padding-left:18px;">${sortedPastas.length > 0 ? sortedPastas.map(([name, count]) => `<li>${name}: <strong>${count}</strong></li>`).join('') : '<li>Sin registros en el período</li>'}</ul></div><div class="admin-result-card" style="margin-top:0;"><strong>Salsas</strong><ul style="margin:6px 0 0 0;padding-left:18px;">${sortedSauces.length > 0 ? sortedSauces.map(([name, count]) => `<li>${name}: <strong>${count}</strong></li>`).join('') : '<li>Sin registros en el período</li>'}</ul></div></div>
         `;
     }
 
@@ -3579,13 +2288,8 @@
 
     function parseOrderStartMs(order) {
         if (order && typeof order.createdAtMs === 'number' && !isNaN(order.createdAtMs) && order.createdAtMs > 0) return order.createdAtMs;
-        if (order && order.id) {
-            const prefixMs = Number(String(order.id).split('-')[0]);
-            if (!isNaN(prefixMs) && prefixMs > 1700000000000) return prefixMs;
-        }
-        const nativeMs = Date.parse(order && order.date);
-        if (!isNaN(nativeMs)) return nativeMs;
-        return Date.now();
+        if (order && order.id) { const prefixMs = Number(String(order.id).split('-')[0]); if (!isNaN(prefixMs) && prefixMs > 1700000000000) return prefixMs; }
+        const nativeMs = Date.parse(order && order.date); return !isNaN(nativeMs) ? nativeMs : Date.now();
     }
 
     function getKitchenElapsedMinutes(order) {
@@ -3595,59 +2299,28 @@
     }
 
     function initKitchenMode() {
-        document.getElementById('posInterface').style.display = 'none';
-        document.getElementById('loaderOverlay').style.display = 'none';
-        document.body.innerHTML = `
-            <div class="kitchen-view">
-                <div class="kitchen-header"><h1 class="kitchen-brand">🍝 SOLO PASTAS</h1><div id="kitchenClock" class="kitchen-clock-center"></div><div></div></div>
-                <div class="kitchen-board">
-                    <div class="kitchen-col col-prep"><div class="col-title" style="color:var(--status-prep); font-size:1.5rem;">🔴 POR PREPARAR</div><div id="colPrepList"></div></div>
-                    <div class="kitchen-col col-ready"><div class="col-title" style="color:var(--status-ready); font-size:1.5rem;">🟡 LISTO</div><div id="colReadyList"></div></div>
-                    <div class="kitchen-col col-done"><div class="col-title" style="color:var(--status-done); font-size:1.5rem;">🟢 ENTREGADO</div><button type="button" class="btn-clear-delivered" onclick="clearDeliveredKitchenOrders()">🧹 LIMPIAR ENTREGADAS</button><div id="colDoneList"></div></div>
-                </div>
-            </div>`;
-        setInterval(() => {
-            const now = new Date();
-            const clock = document.getElementById('kitchenClock');
-            if(clock) clock.innerText = now.toLocaleTimeString('es-VE');
-            renderKitchenView();
-        }, 1000);
+        document.getElementById('posInterface').style.display = 'none'; document.getElementById('loaderOverlay').style.display = 'none';
+        document.body.innerHTML = `<div class="kitchen-view"><div class="kitchen-header"><h1 class="kitchen-brand">🍝 SOLO PASTAS</h1><div id="kitchenClock" class="kitchen-clock-center"></div><div></div></div><div class="kitchen-board"><div class="kitchen-col col-prep"><div class="col-title" style="color:var(--status-prep); font-size:1.5rem;">🔴 POR PREPARAR</div><div id="colPrepList"></div></div><div class="kitchen-col col-ready"><div class="col-title" style="color:var(--status-ready); font-size:1.5rem;">🟡 LISTO</div><div id="colReadyList"></div></div><div class="kitchen-col col-done"><div class="col-title" style="color:var(--status-done); font-size:1.5rem;">🟢 ENTREGADO</div><button type="button" class="btn-clear-delivered" onclick="clearDeliveredKitchenOrders()">🧹 LIMPIAR ENTREGADAS</button><div id="colDoneList"></div></div></div></div>`;
+        setInterval(() => { const now = new Date(); const clock = document.getElementById('kitchenClock'); if(clock) clock.innerText = now.toLocaleTimeString('es-VE'); renderKitchenView(); }, 1000);
         window.addEventListener('storage', function(e) { if (e.key === STORAGE_SALES_KEY) renderKitchenView(); });
         renderKitchenView();
     }
 
-    function clearDeliveredKitchenOrders() {
-        const sales = getSalesLog();
-        saveSalesLog(sales.map(s => s.status === 'delivered' ? { ...s, status: 'archived' } : s));
-        renderKitchenView();
-    }
+    function clearDeliveredKitchenOrders() { const sales = getSalesLog(); saveSalesLog(sales.map(s => s.status === 'delivered' ? { ...s, status: 'archived' } : s)); renderKitchenView(); }
 
     function renderKitchenView() {
-        const sales = getSalesLog();
-        const activeOrders = sales.filter(s => s.status !== 'archived' && s.status !== 'void').reverse();
+        const sales = getSalesLog(); const activeOrders = sales.filter(s => s.status !== 'archived' && s.status !== 'void').reverse();
         const prepList = document.getElementById('colPrepList'); const readyList = document.getElementById('colReadyList'); const doneList = document.getElementById('colDoneList');
         if(!prepList) return;
         prepList.innerHTML = ''; readyList.innerHTML = ''; doneList.innerHTML = '';
         if (activeOrders.length === 0) prepList.innerHTML = '<div style="text-align:center; color:#555; padding:20px; font-size:1.2rem;">✨ Sin pendientes</div>';
         activeOrders.forEach(s => {
-            const elapsedMin = getKitchenElapsedMinutes(s);
-            let timerLevelClass = ''; let alertText = `⏱ ${elapsedMin} min`;
-            if (s.status !== 'delivered') {
-                if (elapsedMin >= KITCHEN_ALERT_MINUTES) { timerLevelClass = 'timer-alert'; alertText = `🚨 ${elapsedMin} min (ALERTA)`; }
-                else if (elapsedMin >= KITCHEN_WARN_MINUTES) { timerLevelClass = 'timer-warn'; alertText = `⚠️ ${elapsedMin} min`; }
-            }
-            const itemsHtml = s.items.map(it => {
-                if (it.type === 'drink') return `<div class="kitchen-item">🥤 ${it.qty}x ${it.drink}</div>`;
-                const salsa = it.mode === 'single' ? it.sauce : `MIXTO(${it.mixtoList.join('+')})`;
-                const queso = it.cheese ? ' +QUESO' : '';
-                const maiz = it.corn ? ' +MAÍZ' : '';
-                return `<div class="kitchen-item">🍝 ${it.qty}x ${it.pasta} <span style="color:#aaa;">(${salsa})</span>${queso}${maiz}</div>`;
-            }).join('');
+            const elapsedMin = getKitchenElapsedMinutes(s); let timerLevelClass = ''; let alertText = `⏱ ${elapsedMin} min`;
+            if (s.status !== 'delivered') { if (elapsedMin >= KITCHEN_ALERT_MINUTES) { timerLevelClass = 'timer-alert'; alertText = `🚨 ${elapsedMin} min (ALERTA)`; } else if (elapsedMin >= KITCHEN_WARN_MINUTES) { timerLevelClass = 'timer-warn'; alertText = `⚠️ ${elapsedMin} min`; } }
+            const itemsHtml = s.items.map(it => { if (it.type === 'drink') return `<div class="kitchen-item">🥤 ${it.qty}x ${it.drink}</div>`; const salsa = it.mode === 'single' ? it.sauce : `MIXTO(${it.mixtoList.join('+')})`; return `<div class="kitchen-item">🍝 ${it.qty}x ${it.pasta} <span style="color:#aaa;">(${salsa})</span>${it.cheese ? ' +QUESO' : ''}${it.corn ? ' +MAÍZ' : ''}</div>`; }).join('');
             const notes = s.items.some(i => i.notes) ? `<div class="kitchen-note">⚠️ ${s.items.map(i=>i.notes).filter(n=>n).join(', ')}</div>` : '';
             const card = `<div class="kitchen-card ${timerLevelClass}"><div class="kitchen-top-row"><div class="kitchen-id">${s.orderId}</div><div class="kitchen-timer ${timerLevelClass}">${alertText}</div></div><div class="kitchen-time">${s.date.split(',')[1] || s.date} · ${s.client}</div>${itemsHtml}${notes}<div class="kitchen-btn-group">${getKitchenButtons(s)}</div></div>`;
-            if (s.status === 'preparing') prepList.innerHTML += card;
-            else if (s.status === 'ready') readyList.innerHTML += card;
-            else if (s.status === 'delivered') doneList.innerHTML += card;
+            if (s.status === 'preparing') prepList.innerHTML += card; else if (s.status === 'ready') readyList.innerHTML += card; else if (s.status === 'delivered') doneList.innerHTML += card;
         });
     }
 
@@ -3658,13 +2331,9 @@
     }
 
     function updateOrderStatus(saleId, newStatus) {
-        const sales = getSalesLog();
-        const idx = sales.findIndex(s => s.id === saleId);
-        if (idx === -1) return;
-        sales[idx].status = newStatus;
-        if (newStatus === 'delivered') sales[idx].deliveredAt = new Date().toISOString();
-        saveSalesLog(sales);
-        renderKitchenView();
+        const sales = getSalesLog(); const idx = sales.findIndex(s => s.id === saleId); if (idx === -1) return;
+        sales[idx].status = newStatus; if (newStatus === 'delivered') sales[idx].deliveredAt = new Date().toISOString();
+        saveSalesLog(sales); renderKitchenView();
     }
 
     window.addEventListener('storage', function(e) { if (e.key === STORAGE_SALES_KEY) updateLiveStatusList(); });
