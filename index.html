@@ -3058,7 +3058,7 @@
     function openDayFlowModal() {
         const todayKey = getDateKey();
         const displayToday = formatDdMmYyyyFromKey(todayKey);
-        const daySales = getSalesLog().filter(r => r.dateKey === todayKey);
+        const daySales = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived');
         const activeDaySales = daySales.filter(isOrderActiveForTotals);
         const paidDaySales = activeDaySales.filter(isOrderPaidForCashTotals);
         const dayGrossUSD = activeDaySales.reduce((a, r) => a + Number(r.totalUSD || 0), 0);
@@ -3096,8 +3096,14 @@
     function requestConfirmDayClose() {
         const todayKey = getDateKey();
         const displayToday = formatDdMmYyyyFromKey(todayKey);
-        const daySales = getSalesLog().filter(r => r.dateKey === todayKey && isOrderActiveForTotals(r));
+        const daySales = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived' && isOrderActiveForTotals(r));
         if (daySales.length === 0) return alert(`No hay órdenes válidas en el día ${displayToday} para cerrar.`);
+
+        const pendingKitchen = daySales.filter(r => r.status !== 'delivered');
+        if (pendingKitchen.length > 0) {
+            const codes = pendingKitchen.map(r => r.orderId).join(', ');
+            return alert(`No se puede cerrar el día: hay órdenes pendientes en cocina (${codes}). Todas deben estar ENTREGADAS.`);
+        }
 
         document.getElementById('closeConfirmationBox').innerHTML = `
             <div class="confirm-close-box">
@@ -3117,6 +3123,14 @@
     }
 
     async function executeConfirmedDayClose() {
+        const todayKey = getDateKey();
+        const activeToday = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived' && isOrderActiveForTotals(r));
+        const pendingKitchen = activeToday.filter(r => r.status !== 'delivered');
+        if (pendingKitchen.length > 0) {
+            const codes = pendingKitchen.map(r => r.orderId).join(', ');
+            return alert(`No se puede cerrar el día: hay órdenes pendientes en cocina (${codes}). Todas deben estar ENTREGADAS.`);
+        }
+
         const monthKey = getMonthKey();
         const monthOrders = getSalesLog().filter(r => r.monthKey === monthKey && isOrderActiveForTotals(r));
 
@@ -3157,12 +3171,22 @@
         const todayKey = getDateKey();
         const displayToday = formatDdMmYyyyFromKey(todayKey);
         const sales = getSalesLog();
-        const updated = sales.map(r => r.dateKey === todayKey ? { ...r, status: 'archived' } : r);
+        const existingBatches = sales
+            .filter(r => r.dateKey === todayKey && r.closeBatch)
+            .map(r => Number(r.closeBatch));
+        const nextBatch = (existingBatches.length ? Math.max(...existingBatches) : 0) + 1;
+        const closedAt = new Date().toISOString();
+
+        const updated = sales.map(r =>
+            (r.dateKey === todayKey && r.status !== 'archived')
+                ? { ...r, status: 'archived', closeBatch: nextBatch, closedAt }
+                : r
+        );
         saveSalesLog(updated);
 
         orderCount = 1; saveOrderSequence(); generateOrderId();
         updateLiveStatusList(); renderKitchenView(); closeCashModal();
-        alert(`✅ Cierre del día ${displayToday} confirmado y guardado en "${HISTORY_EXCEL_FILENAME}".`);
+        alert(`✅ Cierre #${nextBatch} del día ${displayToday} confirmado y guardado en "${HISTORY_EXCEL_FILENAME}".`);
     }
 
     function styleSheetCell(ws, r, c, styleObj) {
@@ -3197,7 +3221,8 @@
         const dataRows = activeOrders.map(r => {
             const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
             const exonAmts = getOrderExoneratedAmounts(r);
-            const stateLabel = (r.status || 'preparing').toUpperCase();
+            const batchLabel = r.closeBatch ? ` (Cierre #${r.closeBatch})` : '';
+            const stateLabel = `${(r.status || 'preparing').toUpperCase()}${batchLabel}`;
             return [
                 r.orderId,
                 timeOnly,
