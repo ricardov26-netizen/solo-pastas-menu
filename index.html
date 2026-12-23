@@ -377,6 +377,8 @@
         .close-order-link { background: none; border: none; color: var(--primary); font-weight: 800; cursor: pointer; padding: 0; text-decoration: underline; }
         .btn-void-order { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; border-radius: 6px; padding: 6px 10px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
         .confirm-close-box { margin-top: 10px; background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 8px; padding: 10px; font-size: 0.8rem; }
+        .day-lookup-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+        .day-lookup-bar input[type="date"] { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; font-family: inherit; }
         .month-summary-day-row { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; font-size: 0.8rem; }
         .month-summary-total { margin-top: 8px; padding: 8px 10px; background: var(--primary-soft); border: 1px solid #F3D1D6; border-radius: 8px; font-weight: 800; font-size: 0.82rem; color: var(--primary); }
 
@@ -798,6 +800,7 @@
     let activePreOrderRef = null;
     let selectedPaymentMethod = 'Efectivo Bs.';
     let exonerationReasonDraft = '';
+    let dayFlowSelectedDateKey = null;
     let splitDraft = {
         method1: 'Pago Móvil',
         method2: 'Efectivo Bs.',
@@ -1858,9 +1861,15 @@
         `;
     }
 
-    function openDayFlowModal() {
-        const todayKey = getDateKey(); const displayToday = formatDdMmYyyyFromKey(todayKey);
-        const daySales = getSalesLog().filter(r => r.dateKey === todayKey && r.status !== 'archived');
+    function openDayFlowModal(targetDateKey = null) {
+        const todayKey = getDateKey();
+        const activeDateKey = targetDateKey || dayFlowSelectedDateKey || todayKey;
+        dayFlowSelectedDateKey = activeDateKey;
+        const isToday = activeDateKey === todayKey;
+        const displayDate = formatDdMmYyyyFromKey(activeDateKey);
+
+        const allSales = getSalesLog();
+        const daySales = allSales.filter(r => r.dateKey === activeDateKey && (isToday ? r.status !== 'archived' : true));
         const activeDaySales = daySales.filter(isOrderActiveForTotals);
         const paidDaySales = activeDaySales.filter(isOrderPaidForCashTotals);
         const dayGrossUSD = activeDaySales.reduce((a, r) => a + Number(r.totalUSD || 0), 0);
@@ -1870,30 +1879,48 @@
         const dayNetBS = Math.max(0, dayGrossBS - exonDay.bs);
 
         const dayBreakdownHtml = daySales.length === 0
-            ? `<div style="color:#777;font-size:0.82rem;margin:6px 0 10px 0;">No hay órdenes registradas en el turno actual (${displayToday}).</div>`
+            ? `<div style="color:#777;font-size:0.82rem;margin:6px 0 10px 0;">No hay órdenes registradas para el día ${displayDate}.</div>`
             : `<div class="close-order-list">${daySales.map(r => {
                 const timeOnly = r.date && r.date.split(',')[1] ? r.date.split(',')[1].trim() : (r.date || '');
                 const isVoid = isOrderVoid(r);
                 const voidTag = isVoid ? ` <span style="color:#B91C1C;font-weight:800;">[ANULADA]</span>` : '';
-                const actionBtn = isVoid ? '' : `<button type="button" class="btn-void-order" style="padding:3px 7px;font-size:0.7rem;" onclick="voidOrder('${r.id}');openDayFlowModal();">Anular</button>`;
-                return `<div class="close-order-row" style="${isVoid ? 'opacity:0.65;' : ''}"><div><button type="button" class="close-order-link" onclick="showOrderDetail('${r.id}')">${r.orderId}</button>${voidTag}<span style="color:#555;"> · ${timeOnly} · ${r.client} · ${formatOrderPaymentLabel(r)}</span></div><div style="display:flex;align-items:center;gap:8px;"><div style="text-align:right;font-weight:700;"><div>Bs. ${Number(r.totalBS).toFixed(2)}</div><div style="font-size:0.74rem;color:#666;">$ ${Number(r.totalUSD).toFixed(2)}</div></div>${actionBtn}</div></div>`;
+                const batchTag = !isToday && r.closeBatch ? ` <span style="color:#0369A1;font-weight:700;">[Turno ${r.closeBatch}]</span>` : '';
+                const actionBtn = isVoid ? '' : `<button type="button" class="btn-void-order" style="padding:3px 7px;font-size:0.7rem;" onclick="voidOrder('${r.id}');openDayFlowModal('${activeDateKey}');">Anular</button>`;
+                return `<div class="close-order-row" style="${isVoid ? 'opacity:0.65;' : ''}"><div><button type="button" class="close-order-link" onclick="showOrderDetail('${r.id}')">${r.orderId}</button>${voidTag}${batchTag}<span style="color:#555;"> · ${timeOnly} · ${r.client} · ${formatOrderPaymentLabel(r)}</span></div><div style="display:flex;align-items:center;gap:8px;"><div style="text-align:right;font-weight:700;"><div>Bs. ${Number(r.totalBS).toFixed(2)}</div><div style="font-size:0.74rem;color:#666;">$ ${Number(r.totalUSD).toFixed(2)}</div></div>${actionBtn}</div></div>`;
             }).join('')}</div>`;
 
-        document.getElementById('cashModalTitle').innerText = `📋 Flujo de Órdenes del Día (${displayToday})`;
+        const closeButtonsHtml = isToday
+            ? `
+                <button type="button" class="btn-add-main" style="background:#0369A1;" onclick="requestConfirmClose('shift')">🔄 Cerrar turno (continúa correlativo)</button>
+                <button type="button" class="btn-pay" style="margin:0;" onclick="requestConfirmClose('day')">✅ Cerrar día (reinicia a ORD-001)</button>
+            `
+            : `<div class="admin-result-card" style="color:#475569;text-align:center;">Consulta histórica de <strong>${displayDate}</strong>. Los cierres solo están habilitados en el día actual.</div>`;
+
+        document.getElementById('cashModalTitle').innerText = `📋 Flujo de Órdenes del Día (${displayDate})`;
         document.getElementById('cashModalBody').innerHTML = `
             <div style="padding:4px;">
-                <p style="margin:4px 0 8px 0;font-size:0.85rem;">Turno actual <strong>${displayToday}</strong> · <strong>${activeDaySales.length}</strong> órdenes válidas (${paidDaySales.length} cobradas, ${exonDay.count} exoneradas) · Neto: <strong>Bs. ${dayNetBS.toFixed(2)}</strong> · <strong>$ ${dayNetUSD.toFixed(2)}</strong></p>
+                <div class="day-lookup-bar">
+                    <input type="date" id="dayFlowDateInput" value="${activeDateKey}">
+                    <button type="button" class="btn-excel-reload" style="padding:6px 10px;" onclick="consultDayFlowDate()">Consultar día</button>
+                    ${!isToday ? `<button type="button" class="status-search-clear" style="padding:6px 10px;" onclick="openDayFlowModal('${todayKey}')">Hoy</button>` : ''}
+                </div>
+                <p style="margin:4px 0 8px 0;font-size:0.85rem;">${isToday ? 'Turno actual' : 'Día consultado'} <strong>${displayDate}</strong> · <strong>${activeDaySales.length}</strong> órdenes válidas (${paidDaySales.length} cobradas, ${exonDay.count} exoneradas) · Neto: <strong>Bs. ${dayNetBS.toFixed(2)}</strong> · <strong>$ ${dayNetUSD.toFixed(2)}</strong></p>
                 ${dayBreakdownHtml}
                 ${buildPaymentBreakdownHtml(activeDaySales)}
                 <div class="admin-menu-list">
-                    <button type="button" class="btn-add-main" style="background:#0369A1;" onclick="requestConfirmClose('shift')">🔄 Cerrar turno (continúa correlativo)</button>
-                    <button type="button" class="btn-pay" style="margin:0;" onclick="requestConfirmClose('day')">✅ Cerrar día (reinicia a ORD-001)</button>
+                    ${closeButtonsHtml}
                     <button type="button" class="btn-management" onclick="openAdminMenuModal()">← Volver a Administrativo</button>
                 </div>
                 <div id="closeConfirmationBox"></div>
             </div>
         `;
         document.getElementById('cashModal').classList.add('open');
+    }
+
+    function consultDayFlowDate() {
+        const inp = document.getElementById('dayFlowDateInput');
+        const chosen = inp && inp.value ? inp.value.trim() : getDateKey();
+        openDayFlowModal(chosen);
     }
 
     function requestConfirmClose(closeType) {
@@ -2196,6 +2223,7 @@
     }
 
     function openAdminMenuModal() {
+        dayFlowSelectedDateKey = getDateKey();
         document.getElementById('cashModalTitle').innerText = '📊 Panel Administrativo';
         document.getElementById('cashModalBody').innerHTML = `<div class="admin-menu-list"><button type="button" class="admin-action-btn" onclick="openDayFlowModal()">📋 Flujo de Órdenes del Día</button><button type="button" class="admin-action-btn" onclick="openMonthSummaryView()">📅 Resumen del Mes</button><button type="button" class="admin-action-btn" onclick="openPastOrderLookupView()">🔎 Consultar orden pasada desde Excel</button><button type="button" class="admin-action-btn" onclick="openStatsView()">📈 Estadísticas (pastas y salsas por período)</button></div>`;
         document.getElementById('cashModal').classList.add('open');
@@ -2271,7 +2299,7 @@
 
         const sales = getSalesLog().filter(r => { if (!isOrderActiveForTotals(r)) return false; const dk = r.dateKey || ''; if (fromDate && dk < fromDate) return false; if (toDate && dk > toDate) return false; return true; });
         const pastaCounts = {}; const sauceCounts = {};
-        sales.forEach(order => { (order.items || []).forEach(it => { if (it.type === 'drink') return; const qty = Number(it.qty || 1); if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty; if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; }); else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[it.sauce] || 0) + qty; }); });
+        sales.forEach(order => { (order.items || []).forEach(it => { if (it.type === 'drink') return; const qty = Number(it.qty || 1); if (it.pasta) pastaCounts[it.pasta] = (pastaCounts[it.pasta] || 0) + qty; if (it.mode === 'mixto' && Array.isArray(it.mixtoList)) it.mixtoList.forEach(s => { if (s) sauceCounts[s] = (sauceCounts[s] || 0) + qty; }); else if (it.sauce) sauceCounts[it.sauce] = (sauceCounts[s] || 0) + qty; }); });
 
         const sortedPastas = Object.entries(pastaCounts).sort((a, b) => b[1] - a[1]); const sortedSauces = Object.entries(sauceCounts).sort((a, b) => b[1] - a[1]);
         let specificHtml = '';
